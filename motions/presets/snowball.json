@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"snowball","kids":true,"kind":"in","name":"Snowball","renderer":1,"tags":["snow","roll","winter"],"tracks":{"rot":[[0,360,"outCubic"],[1,0]],"s":[[0,0.3,"outCubic"],[1,1]],"tx":[[0,1,"outCubic"],[1,0]]}}

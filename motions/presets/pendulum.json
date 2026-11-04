@@ -1,0 +1,1 @@
+{"anchor":[0,-0.5],"category":"loop","format":1,"id":"pendulum","kind":"combo","name":"Pendulum","renderer":2,"tags":["pendulum","swing","clock"],"tracks":{},"waves":[{"amp":10,"ch":"rot","env":"none","freq":2,"phase":0,"shape":"sin"}]}

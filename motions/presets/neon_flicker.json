@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"neon_flicker","kind":"combo","name":"Neon flicker","renderer":1,"tags":["neon","flicker","light"],"tracks":{"alpha":[[0,0.85]]},"waves":[{"amp":0.15,"ch":"alpha","env":"none","freq":7,"phase":0,"shape":"square"}]}

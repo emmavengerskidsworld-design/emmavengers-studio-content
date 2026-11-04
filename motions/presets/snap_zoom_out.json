@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"snap_zoom_out","kind":"in","name":"Snap zoom out","renderer":1,"tags":["snap","zoom","fast"],"tracks":{"alpha":[[0,0,"outQuad"],[0.2,1]],"s":[[0,0.4,"outExpo"],[1,1]]}}

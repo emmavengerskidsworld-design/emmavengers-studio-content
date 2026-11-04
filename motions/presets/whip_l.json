@@ -1,0 +1,1 @@
+{"category":"cinematic","format":1,"id":"whip_l","kind":"in","motionBlur":true,"name":"Whip pan left","renderer":1,"tags":["whip","pan","fast","transition","left"],"tracks":{"blur":[[0,1,"outCubic"],[0.6,0]],"tx":[[0,1.1,"outExpo"],[1,0]],"ty":[[0,0.0,"outExpo"],[1,0]]}}

@@ -1,0 +1,1 @@
+{"anchor":[0.5,0],"category":"3d","format":1,"id":"page_turn_r","kind":"in","name":"Page turn back","renderer":2,"tags":["page","book","turn","flip"],"tracks":{"alpha":[[0,0,"hold"],[0.05,1,"linear"],[1,1]],"ry":[[0,100,"inOutCubic"],[1,0]]}}

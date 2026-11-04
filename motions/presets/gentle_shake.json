@@ -1,0 +1,1 @@
+{"category":"camera","format":1,"id":"gentle_shake","kind":"combo","name":"Gentle shake","renderer":2,"tags":["shake","subtle"],"tracks":{"s":[[0,1.04]]},"waves":[{"amp":0.006,"ch":"tx","env":"none","freq":8,"phase":3,"shape":"noise"},{"amp":0.006,"ch":"ty","env":"none","freq":7,"phase":6,"shape":"noise"}]}

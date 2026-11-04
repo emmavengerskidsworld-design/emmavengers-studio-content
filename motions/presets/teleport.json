@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"teleport","kids":true,"kind":"in","name":"Teleport","renderer":2,"tags":["teleport","zap","space"],"tracks":{"rgb":[[0,1,"outCubic"],[0.6,0]],"sx":[[0,0.05,"outExpo"],[0.6,1.1,"outCubic"],[1,1]],"sy":[[0,3,"outExpo"],[0.6,0.9,"outCubic"],[1,1]]}}

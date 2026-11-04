@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"sneeze","kids":true,"kind":"in","name":"Sneeze","renderer":1,"tags":["sneeze","funny","shake"],"tracks":{"s":[[0,0.9,"inQuad"],[0.4,1.1,"outExpo"],[0.55,0.95,"outCubic"],[1,1]]},"waves":[{"amp":0.03,"ch":"tx","env":"fadeOut","freq":6,"phase":0,"shape":"sin"}]}

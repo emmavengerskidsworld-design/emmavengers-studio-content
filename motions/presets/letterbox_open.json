@@ -1,0 +1,1 @@
+{"category":"cinematic","format":1,"id":"letterbox_open","kind":"in","name":"Letterbox open","renderer":1,"tags":["wipe","reveal","cinema"],"tracks":{"reveal":[[0,0,"inOutCubic"],[1,1]],"s":[[0,1.05,"outCubic"],[1,1]]},"wipe":[0,1]}

@@ -1,0 +1,1 @@
+{"category":"cinematic","format":1,"id":"epic_reveal","kind":"in","motionBlur":true,"name":"Epic reveal","renderer":1,"tags":["reveal","epic","trailer","zoom"],"tracks":{"alpha":[[0,0,"outQuad"],[0.3,1]],"blur":[[0,0.8,"outCubic"],[0.5,0]],"s":[[0,1.6,"outExpo"],[1,1]]}}

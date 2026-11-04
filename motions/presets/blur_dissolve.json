@@ -1,0 +1,1 @@
+{"category":"elegant","format":1,"id":"blur_dissolve","kind":"in","name":"Blur dissolve","renderer":1,"tags":["blur","dissolve","dreamy"],"tracks":{"alpha":[[0,0,"inOutSine"],[0.7,1]],"blur":[[0,1,"inOutSine"],[1,0]]}}

@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"glitch_loop","kind":"combo","name":"Glitch loop","renderer":2,"tags":["glitch","rgb","loop"],"tracks":{"s":[[0,1.03]]},"waves":[{"amp":0.7,"ch":"rgb","env":"none","freq":5,"phase":0,"shape":"pulse"},{"amp":0.015,"ch":"tx","env":"none","freq":5,"phase":11,"shape":"noise"}]}

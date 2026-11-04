@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"slide_blur_l","kind":"in","motionBlur":true,"name":"Speed slide left","renderer":1,"tags":["slide","speed","blur"],"tracks":{"blur":[[0,1,"outCubic"],[0.5,0]],"tx":[[0,0.6,"outExpo"],[1,0]]}}

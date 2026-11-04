@@ -1,0 +1,1 @@
+{"anchor":[0,-0.5],"category":"3d","format":1,"id":"cube_d","kind":"in","name":"Cube down","renderer":2,"tags":["cube","3d","rotate","down"],"tracks":{"rx":[[0,-80,"outCubic"],[1,0]],"s":[[0,0.85,"outCubic"],[1,1]]}}

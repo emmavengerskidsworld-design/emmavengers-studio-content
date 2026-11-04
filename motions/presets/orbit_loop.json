@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"orbit_loop","kind":"combo","name":"Orbit","renderer":1,"tags":["orbit","circle","loop"],"tracks":{"s":[[0,1.08]]},"waves":[{"amp":0.025,"ch":"tx","env":"none","freq":1,"phase":0,"shape":"sin"},{"amp":0.025,"ch":"ty","env":"none","freq":1,"phase":0.25,"shape":"sin"}]}

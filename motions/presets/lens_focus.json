@@ -1,0 +1,1 @@
+{"category":"cinematic","format":1,"id":"lens_focus","kind":"in","name":"Lens focus","renderer":1,"tags":["focus","blur","lens","rack"],"tracks":{"blur":[[0,1,"outCubic"],[1,0]],"s":[[0,1.1,"outCubic"],[1,1]]}}

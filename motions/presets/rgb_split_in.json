@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"rgb_split_in","kind":"in","name":"RGB split","renderer":2,"tags":["rgb","split","chromatic","glitch"],"tracks":{"rgb":[[0,1,"outCubic"],[1,0]],"s":[[0,1.1,"outCubic"],[1,1]]}}

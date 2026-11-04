@@ -1,0 +1,1 @@
+{"category":"kenburns","format":1,"id":"kb_drift_out","kind":"combo","name":"Ken Burns drift out","renderer":1,"tags":["ken burns","photo","pan","zoom","slideshow"],"tracks":{"s":[[0,1.25,"inOutSine"],[1,1.05]],"tx":[[0,-0.04,"inOutSine"],[1,0.03]],"ty":[[0,0.03,"inOutSine"],[1,-0.02]]}}

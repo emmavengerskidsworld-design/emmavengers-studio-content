@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Validates motions/catalog.json and every preset (schema + safety + rest-pose rules). Exit 1 on any problem."""
+import json, os, sys, hashlib, re
+R = os.path.join(os.path.dirname(__file__), '..', 'motions')
+EASES = set(json.load(open(os.path.join(R, 'schema.json')))['properties']['tracks']['patternProperties']['^(tx|ty|sx|sy|s|rot|rx|ry|alpha|blur|reveal|rgb)$']['items']['prefixItems'][2]['enum'])
+RANGE = {"tx": (-4, 4), "ty": (-4, 4), "sx": (-8, 8), "sy": (-8, 8), "s": (-8, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1), "reveal": (0, 1), "rgb": (0, 1)}
+REST = {"tx": 0, "ty": 0, "sx": 1, "sy": 1, "s": 1, "rot": 0, "rx": 0, "ry": 0, "alpha": 1, "blur": 0, "reveal": 1, "rgb": 0}
+errs = []
+def bad(m): errs.append(m)
+def check(p, where):
+    if p.get("format") != 1: bad(f"{where}: format")
+    if not re.fullmatch(r"[a-z0-9_\-]{1,48}", str(p.get("id"))): bad(f"{where}: id")
+    if p.get("kind") not in ("in", "combo"): bad(f"{where}: kind")
+    if not isinstance(p.get("name"), str) or len(p["name"]) > 40: bad(f"{where}: name")
+    tr = p.get("tracks", {}); wv = p.get("waves", [])
+    if not tr and not wv: bad(f"{where}: empty")
+    for ch, keys in tr.items():
+        if ch not in RANGE: bad(f"{where}: channel {ch}"); continue
+        if not 1 <= len(keys) <= 256: bad(f"{where}: {ch} key count")
+        last = -1
+        for kf in keys:
+            t, v = kf[0], kf[1]
+            if not (0 <= t <= 1) or t < last: bad(f"{where}: {ch} time {t}")
+            last = t
+            lo, hi = RANGE[ch]
+            if not (lo <= v <= hi): bad(f"{where}: {ch} value {v}")
+            if len(kf) > 2 and kf[2] not in EASES: bad(f"{where}: ease {kf[2]}")
+        if p.get("kind") == "in" and abs(keys[-1][1] - REST[ch]) > 1e-6: bad(f"{where}: In must end at rest ({ch}={keys[-1][1]})")
+    if len(wv) > 8: bad(f"{where}: waves")
+    for w in wv:
+        if w.get("ch") not in RANGE or not (0 <= w.get("freq", 1) <= 60): bad(f"{where}: wave {w}")
+        if p.get("kind") == "in" and w.get("env") not in ("fadeOut", "bell"): bad(f"{where}: In waves must fade out")
+    need = 2 if (p.get("anchor") or "rgb" in tr or any(w.get("shape") == "noise" for w in wv) or any(w.get("ch") == "rgb" for w in wv)) else 1
+    if p.get("renderer", 1) < need: bad(f"{where}: renderer should be >= {need}")
+cat = json.load(open(os.path.join(R, 'catalog.json')))
+if cat.get("schema") != 1: bad("catalog schema")
+seen = set()
+for e in cat["motions"]:
+    if e["id"] in seen: bad(f"duplicate {e['id']}")
+    seen.add(e["id"])
+    body = open(os.path.join(R, e["file"]), "rb").read()
+    if hashlib.sha256(body).hexdigest() != e["sha256"] or len(body) != e["bytes"]: bad(f"{e['id']}: sha/bytes mismatch (run generate.py)")
+    if len(body) > 128 * 1024: bad(f"{e['id']}: too big")
+    p = json.loads(body); check(p, e["file"])
+    for f in ("kind", "renderer", "category"):
+        if p.get(f, {"renderer": 1}.get(f)) != e[f]: bad(f"{e['id']}: {f} differs from catalog")
+print(f"{len(cat['motions'])} presets checked, {len(errs)} problems")
+for x in errs: print(" -", x)
+sys.exit(1 if errs else 0)

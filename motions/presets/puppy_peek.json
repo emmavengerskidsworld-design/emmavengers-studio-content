@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"puppy_peek","kids":true,"kind":"in","name":"Puppy peek","renderer":1,"tags":["peek","hide","cute"],"tracks":{"rot":[[0,0,"linear"],[0.4,0,"inOutSine"],[0.5,10,"inOutSine"],[0.6,0,"linear"],[1,0]],"ty":[[0,0.7,"outBack"],[0.4,0.25,"linear"],[0.6,0.25,"outBack"],[1,0]]}}

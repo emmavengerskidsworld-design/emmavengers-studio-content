@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"tumble","kind":"in","name":"Tumble","renderer":1,"tags":["tumble","3d","roll"],"tracks":{"alpha":[[0,0,"outCubic"],[0.5,1]],"rot":[[0,20,"outCubic"],[1,0]],"rx":[[0,60,"outCubic"],[1,0]],"ry":[[0,-45,"outCubic"],[1,0]]}}

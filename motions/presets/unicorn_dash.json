@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"unicorn_dash","kids":true,"kind":"in","name":"Unicorn dash","renderer":2,"tags":["unicorn","dash","rainbow","magic"],"tracks":{"rgb":[[0,0.7,"outCubic"],[0.7,0]],"tx":[[0,1.2,"outBack"],[1,0]]},"waves":[{"amp":-0.05,"ch":"ty","env":"fadeOut","freq":4,"phase":0,"shape":"abs"}]}

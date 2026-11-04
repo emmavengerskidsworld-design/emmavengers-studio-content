@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"shake_in2","kind":"in","name":"Impact shake","renderer":1,"tags":["shake","impact","hit"],"tracks":{"s":[[0,1.15,"outCubic"],[0.5,1]]},"waves":[{"amp":0.05,"ch":"tx","env":"fadeOut","freq":8,"phase":0,"shape":"sin"},{"amp":3,"ch":"rot","env":"fadeOut","freq":6,"phase":0.25,"shape":"sin"}]}

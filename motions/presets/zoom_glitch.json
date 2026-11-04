@@ -1,0 +1,1 @@
+{"category":"social","format":1,"id":"zoom_glitch","kind":"in","name":"Zoom glitch","renderer":2,"tags":["zoom","glitch","rgb"],"tracks":{"rgb":[[0,1,"outCubic"],[0.6,0]],"s":[[0,1.5,"outExpo"],[1,1]]},"waves":[{"amp":0.03,"ch":"tx","env":"fadeOut","freq":10,"phase":1,"shape":"noise"}]}

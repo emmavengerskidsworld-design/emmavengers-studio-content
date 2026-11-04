@@ -1,0 +1,1 @@
+{"category":"elegant","format":1,"id":"veil","kind":"in","name":"Veil","renderer":1,"tags":["veil","fade","wedding"],"tracks":{"alpha":[[0,0,"inOutSine"],[1,1]],"blur":[[0,0.5,"inOutSine"],[1,0]],"s":[[0,1.03,"outCubic"],[1,1]]}}

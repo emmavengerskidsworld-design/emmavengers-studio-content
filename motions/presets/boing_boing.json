@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"boing_boing","kids":true,"kind":"in","name":"Boing boing","renderer":1,"tags":["boing","bounce","spring","fun"],"tracks":{"sx":[[0,0.8,"linear"],[0.35,0.8,"outElastic"],[1,1]],"sy":[[0,1.3,"linear"],[0.35,1.3,"outElastic"],[1,1]],"ty":[[0,-0.7,"outBounce"],[1,0]]}}
