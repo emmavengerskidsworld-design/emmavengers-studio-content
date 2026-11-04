@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"shutter_slice","kind":"transition","name":"Shutter slices","renderer":1,"slices":{"axis":"y","n":8},"tags":["shutter","slices"],"tracks":{"alpha":[[0,1,"linear"],[0.7,1,"inQuad"],[1,0]],"slice":[[0,0,"inCubic"],[1,1]]}}

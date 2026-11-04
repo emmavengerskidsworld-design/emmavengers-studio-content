@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 2,
+ "version": 4,
  "updated": "2026-11-04",
  "minRenderer": 1,
  "categories": [
@@ -2246,6 +2246,1198 @@
    "file": "presets/kb_reveal.json",
    "bytes": 243,
    "sha256": "8df611e2399e0084451ae653476d14369e9129b5e8b7a585eaaa682e0f69bed9",
+   "added": "2026-11-04"
+  }
+ ],
+ "transitionCategories": [
+  "basic",
+  "slide",
+  "mask",
+  "zoom",
+  "3d",
+  "glitch",
+  "light",
+  "kids"
+ ],
+ "transitions": [
+  {
+   "id": "cross_soft",
+   "name": "Soft dissolve",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "dissolve",
+    "fade",
+    "cross"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/cross_soft.json",
+   "bytes": 185,
+   "sha256": "eacab615da1818dea53c0068f6051c39c852082afb08078678d2f2a06af81d6b",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "dip_black_fast",
+   "name": "Quick dip to black",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "dip",
+    "black",
+    "fade"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/dip_black_fast.json",
+   "bytes": 270,
+   "sha256": "b0c2de6e1b6d9a25f3bab7bf9266cf0df6692f20b213f8d885845b34d9e579c3",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "dip_white_soft",
+   "name": "Dip to white",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "dip",
+    "white",
+    "fade"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/dip_white_soft.json",
+   "bytes": 269,
+   "sha256": "d4f8977aaf42bede439c5803158e6a138abcc6bedba3660b32877cbf5bdaccf0",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "dip_gold",
+   "name": "Dip to gold",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "dip",
+    "gold",
+    "warm"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/dip_gold.json",
+   "bytes": 261,
+   "sha256": "6a6bca6d251803779cc6058f9c7cf05295e9d3934c6afc484b11ca82af17b2b4",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "blur_cross",
+   "name": "Blur dissolve",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "blur",
+    "dissolve",
+    "dreamy"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/blur_cross.json",
+   "bytes": 216,
+   "sha256": "ff0f210980516e609883b66b5c52865eb09934eba6c51abb3168e346288033b8",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "fade_zoom",
+   "name": "Fade zoom",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "fade",
+    "zoom",
+    "soft"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/fade_zoom.json",
+   "bytes": 208,
+   "sha256": "26ba0d91ae05a3ceb30c9f3bd8d78ba3dcb74388d2a1b19a38f8ce3848f58e6e",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "film_burn",
+   "name": "Film burn",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "film",
+    "burn",
+    "vintage",
+    "flash"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/film_burn.json",
+   "bytes": 289,
+   "sha256": "1ebbd4c641bc723aa25cf06cb23c99bc070b8b835dbe4a98178a2696e45aa25e",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "push_l",
+   "name": "Push left",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "push",
+    "slide",
+    "left"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/push_l.json",
+   "bytes": 204,
+   "sha256": "f432582f73c1913bec5a35250a661ec56d937ab3d8e74efe3e58a1dbfaa98c70",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "smooth_slide_l",
+   "name": "Smooth slide left",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "slide",
+    "smooth",
+    "left"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/smooth_slide_l.json",
+   "bytes": 259,
+   "sha256": "24aab1c4135637bc023c6b58ca9986811eadeb5f44e9b83e8b1d016bba6ad81f",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "whip_trail_l",
+   "name": "Whip trail left",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "whip",
+    "fast",
+    "trail",
+    "left"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/whip_trail_l.json",
+   "bytes": 310,
+   "sha256": "b26dc2ea606f42de9942e6cbe683909c249c687131eb3724aa77848786e3cd72",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "push_r",
+   "name": "Push right",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "push",
+    "slide",
+    "right"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/push_r.json",
+   "bytes": 205,
+   "sha256": "3058b412d7ed9d80a9e95a5b083483fce3f7de1ad6ec30aaade1c2aa40e9ef66",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "smooth_slide_r",
+   "name": "Smooth slide right",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "slide",
+    "smooth",
+    "right"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/smooth_slide_r.json",
+   "bytes": 260,
+   "sha256": "a8bbb1d35a275daa5f6bea19fccaa407f2c4940d032239ef2f41ca8093bf7f01",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "whip_trail_r",
+   "name": "Whip trail right",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "whip",
+    "fast",
+    "trail",
+    "right"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/whip_trail_r.json",
+   "bytes": 311,
+   "sha256": "12f53a84864abc30990b5b015afff21f558c24dadf0bf4471fd242aa8fbe8f8b",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "push_u",
+   "name": "Push up",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "push",
+    "slide",
+    "up"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/push_u.json",
+   "bytes": 200,
+   "sha256": "102cfdc747aa621b9d06068e0be5d3f359962c768443bc40057d38b89d79b6d7",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "smooth_slide_u",
+   "name": "Smooth slide up",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "slide",
+    "smooth",
+    "up"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/smooth_slide_u.json",
+   "bytes": 255,
+   "sha256": "7c525d7a2717d5b641b52d80aa29b675f66a575927f6160d2c92a3e9903ee3fa",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "whip_trail_u",
+   "name": "Whip trail up",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "whip",
+    "fast",
+    "trail",
+    "up"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/whip_trail_u.json",
+   "bytes": 306,
+   "sha256": "8d1606631de836778a19de08b0f8f18663f7dd5bea71c13d662526e1951cb9a7",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "push_d",
+   "name": "Push down",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "push",
+    "slide",
+    "down"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/push_d.json",
+   "bytes": 203,
+   "sha256": "2192d9877be66ff869a5b21a459a4ee3a823fba7c2bc51084c3363d081d475c9",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "smooth_slide_d",
+   "name": "Smooth slide down",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "slide",
+    "smooth",
+    "down"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/smooth_slide_d.json",
+   "bytes": 258,
+   "sha256": "726a6046fe223947c6a35dbe3d72ec048505b1d54838a07a485196ea62482291",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "whip_trail_d",
+   "name": "Whip trail down",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "whip",
+    "fast",
+    "trail",
+    "down"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/whip_trail_d.json",
+   "bytes": 309,
+   "sha256": "31f42618358bc7230b7fd97114b05fec0768c27ea03fb2727a5b525841899112",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "swoop_l",
+   "name": "Swoop",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "swoop",
+    "curve",
+    "slide"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/swoop_l.json",
+   "bytes": 250,
+   "sha256": "0e47eecdfc619751a4ce3ae722a10c168f71a7cf873101f924d1a3f04570d1de",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "card_slide",
+   "name": "Card slide",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "card",
+    "slide",
+    "shrink"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/card_slide.json",
+   "bytes": 226,
+   "sha256": "0a19fceb8c456c1a543a502f0a7c4b30adff4110acd37c62de04e580529cc0ca",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "mask_circle",
+   "name": "Iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "circle",
+    "iris",
+    "shape",
+    "reveal"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/mask_circle.json",
+   "bytes": 209,
+   "sha256": "249a5f4198031940dd7c5751a8dbcd75fb0006c4289841035ba31fe6c7dce9d8",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "mask_diamond",
+   "name": "Diamond iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "diamond",
+    "iris",
+    "shape",
+    "reveal"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/mask_diamond.json",
+   "bytes": 220,
+   "sha256": "7610a23557ed67b44af36fc1094c2ed43786d13565ea3eab5ea94fb50fdf7e51",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "mask_heart",
+   "name": "Heart iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "heart",
+    "iris",
+    "shape",
+    "reveal"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/mask_heart.json",
+   "bytes": 212,
+   "sha256": "f80e3763a1d0b6340252f53d3ee7d1d1d2b11114de5e4e82c3b0b8fa48be1537",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "mask_star",
+   "name": "Star iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "star",
+    "iris",
+    "shape",
+    "reveal"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/mask_star.json",
+   "bytes": 208,
+   "sha256": "098ff012829732a616e1b31f8c655cd830bf238c1b54982c923d2d9e50ade7c4",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "mask_rect",
+   "name": "Box open",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "rect",
+    "iris",
+    "shape",
+    "reveal"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/mask_rect.json",
+   "bytes": 207,
+   "sha256": "b2bad7fc22e4099e4c814c428207e76bf0e0dd4fe6cb7aa265df872e3d7dfece",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "mask_circle_corner",
+   "name": "Corner iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "circle",
+    "corner",
+    "iris"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/mask_circle_corner.json",
+   "bytes": 229,
+   "sha256": "0b734372ae415e4d4d198c58d558f2b529df6bd1394ca286389c14a9401d2329",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "blinds_v",
+   "name": "Vertical blinds",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "blinds",
+    "bars",
+    "stripes"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/blinds_v.json",
+   "bytes": 237,
+   "sha256": "01c6f02f31dd4027c59fc6530f939f24c3a327f02f875126af66cab50f21886f",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "blinds_h",
+   "name": "Shutters",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "blinds",
+    "shutter",
+    "stripes"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/blinds_h.json",
+   "bytes": 234,
+   "sha256": "b05c5d516df1bdb35a05cb4ea314c07fc9ca55dec48d186bfaf00b07b92f04d8",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "clock_wipe",
+   "name": "Clock wipe",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "clock",
+    "radial",
+    "wipe"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/clock_wipe.json",
+   "bytes": 200,
+   "sha256": "12031186da46e376475ad8f849b5ec7edca06fb0bb91af7e4567038e9a4ee3e5",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "diagonal_wipe",
+   "name": "Diagonal wipe",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "diagonal",
+    "wipe"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/diagonal_wipe.json",
+   "bytes": 207,
+   "sha256": "15938f6e12f26f78ab33593dafedcf024bc3035736788f254c759a51aa735706",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "soft_wipe_l",
+   "name": "Wipe left",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "wipe",
+    "left"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/soft_wipe_l.json",
+   "bytes": 185,
+   "sha256": "c5f0f438ed2266cfc7d7fec606cab29f9efa4905f255b1c6807640ccde68221a",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "soft_wipe_r",
+   "name": "Wipe right",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "wipe",
+    "right"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/soft_wipe_r.json",
+   "bytes": 186,
+   "sha256": "9079a9f7ad6810a266a2b9f52122ca8047e760613857de2e4e7a8b79d752187d",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "soft_wipe_u",
+   "name": "Wipe up",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "wipe",
+    "up"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/soft_wipe_u.json",
+   "bytes": 181,
+   "sha256": "b65f058e016ae9c855c1ebce18c255d7bf5487403f3f6804e3d769a0e13e981b",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "soft_wipe_d",
+   "name": "Wipe down",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "wipe",
+    "down"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/soft_wipe_d.json",
+   "bytes": 184,
+   "sha256": "0c9ecfab22c44039e7ff1c05cbef9698dc232c2a01ea21329e9ff6893123e444",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "zoom_punch",
+   "name": "Zoom punch",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "zoom",
+    "punch",
+    "fast"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/zoom_punch.json",
+   "bytes": 252,
+   "sha256": "915e18c3c0669ed5cd6186a213a3900b6ffd59a2373868e1b454c9d6d48861e4",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "zoom_away",
+   "name": "Zoom away",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "zoom",
+    "out",
+    "shrink"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/zoom_away.json",
+   "bytes": 202,
+   "sha256": "1645b3c654de71de547aca22638f9d5f849c494b40e2462d314a87ce5fdc1f2f",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "zoom_spin",
+   "name": "Zoom spin",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "zoom",
+    "spin",
+    "rotate"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/zoom_spin.json",
+   "bytes": 269,
+   "sha256": "f91241009c0a31bf114977169b4c41703f461d53831c3432631758e18031c199",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "spin_away",
+   "name": "Spin away",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "spin",
+    "rotate",
+    "away"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/spin_away.json",
+   "bytes": 202,
+   "sha256": "bed0047d1ad9c639fc42b2325f16bb0d3440c3faca38ddffbb871ecbfbf91c6a",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "warp_in",
+   "name": "Warp",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "warp",
+    "speed",
+    "zoom",
+    "blur"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/warp_in.json",
+   "bytes": 314,
+   "sha256": "0642cb2e4df8fe9435968bd28efdcd06ca39a8f6dcbce80ca081c9cf18b0ce68",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "pull_back",
+   "name": "Pull back",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "zoom",
+    "pull",
+    "camera"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/pull_back.json",
+   "bytes": 209,
+   "sha256": "12fe5b29c715425cfd61c2779d61a7ee3d1b054e03da8617f97d4818e198fab8",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "lens_zoom",
+   "name": "Lens zoom",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "lens",
+    "zoom",
+    "focus"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/lens_zoom.json",
+   "bytes": 240,
+   "sha256": "14087b0ec2f69c0137375a8fbe114f69d99ebb726059f8f205722ae725942a5a",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "cube_turn_l",
+   "name": "Cube turn left",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "cube",
+    "3d",
+    "rotate"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/cube_turn_l.json",
+   "bytes": 263,
+   "sha256": "5b608cdeeec987ea28b20e7354cf8912ef1f0e0c328736600408c958812f5d7f",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "cube_turn_r",
+   "name": "Cube turn right",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "cube",
+    "3d",
+    "rotate"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/cube_turn_r.json",
+   "bytes": 262,
+   "sha256": "0d2cccf09ae918ccc1f4b880ecdda90e38169ddf42290cc68a38fb16f299fd60",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "flip_away",
+   "name": "Flip",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "flip",
+    "3d",
+    "card"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/flip_away.json",
+   "bytes": 210,
+   "sha256": "3dd22df5aeee2268c41fea26a60249f7dccc970d26c95e61bbab8b7779fd2627",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "flip_down",
+   "name": "Flip down",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "flip",
+    "3d",
+    "vertical"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/flip_down.json",
+   "bytes": 220,
+   "sha256": "f15290f24ece90a84e20c43d236db7b9e0caba66c2125c7ac7d32698b7281ce1",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "page_peel",
+   "name": "Page peel",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "page",
+    "book",
+    "peel"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/page_peel.json",
+   "bytes": 289,
+   "sha256": "74c32eab41788b6b82f1b7e650818100216e486137a74c2fce4ce3bfc89089c4",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "tumble_away",
+   "name": "Tumble away",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "tumble",
+    "3d",
+    "fall"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/tumble_away.json",
+   "bytes": 234,
+   "sha256": "ba2fd680882156efc5c252b543aa08dea9acac5f2d95a9ea33db0de9f47cda95",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "door_open",
+   "name": "Door open",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "door",
+    "3d",
+    "open"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/door_open.json",
+   "bytes": 238,
+   "sha256": "4f6c9f602d70f7106ab678ef1930690f27f8a27076a08d78c2f6868728c03b93",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "glitch_slices",
+   "name": "Glitch slices",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "glitch",
+    "slices",
+    "digital"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/glitch_slices.json",
+   "bytes": 337,
+   "sha256": "2a9fb07b704ec6e7f479ad58b89bf9bcb205af46c16ee4cc3c56d6ce3296bb0d",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "rgb_shift",
+   "name": "RGB shift",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "rgb",
+    "split",
+    "chromatic"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/rgb_shift.json",
+   "bytes": 241,
+   "sha256": "5b15f149982f179bd3bb667d29a7e21b8f29e7f89814cb34fd6ffdca3d9d80a1",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "shutter_slice",
+   "name": "Shutter slices",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "shutter",
+    "slices"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/shutter_slice.json",
+   "bytes": 257,
+   "sha256": "d70207216ecf5a03b3f319b57518566d3709a1146ff3b999e7db229491c3e653",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "datamosh",
+   "name": "Data mosh",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "datamosh",
+    "glitch",
+    "blur"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/datamosh.json",
+   "bytes": 311,
+   "sha256": "9af449b6c8ede983bdb84440d5c1c7a15ed5bc914c6391cddc33c163680f6693",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "flash_cut",
+   "name": "Flash cut",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "flash",
+    "cut",
+    "beat"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/flash_cut.json",
+   "bytes": 241,
+   "sha256": "582a9b7f43740da7b7d96a3e93b50ea36f3c75db1219f14cae27b2f31ea9c440",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "strobe_cut",
+   "name": "Strobe",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "strobe",
+    "party",
+    "flash"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/strobe_cut.json",
+   "bytes": 286,
+   "sha256": "f3691ab90463181167c63b5225a5ca621d6774794e89666a4c9d5627a5eb5198",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "vhs_roll",
+   "name": "VHS roll",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "vhs",
+    "retro",
+    "roll"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/vhs_roll.json",
+   "bytes": 284,
+   "sha256": "12cfe04045fa761cc8791594adbde6aff5606b4a1b96824bce106a9e9afa6eee",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "light_leak_t",
+   "name": "Light leak",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "light",
+    "leak",
+    "warm",
+    "film"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/light_leak_t.json",
+   "bytes": 262,
+   "sha256": "24fafc68955190d094b048b67fe56601657f47a284d417b5fa5b25372b29a2f5",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "lens_flare",
+   "name": "Flare",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "flare",
+    "light",
+    "bright"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/lens_flare.json",
+   "bytes": 273,
+   "sha256": "13049dc0fb432ca5eb6a36d389fda034a2180eac3da2df7d5c3a3f803db5a12d",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "neon_flash",
+   "name": "Neon flash",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "neon",
+    "flash",
+    "pink"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/neon_flash.json",
+   "bytes": 280,
+   "sha256": "2a5196403476660f04bb80c48f21e17564918a49f1f51ad714272576690e38d4",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "cyan_glow",
+   "name": "Cyan glow",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "glow",
+    "cyan",
+    "cool"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/cyan_glow.json",
+   "bytes": 286,
+   "sha256": "88d49465ec60aac6027d04f8ad08dc17cf39e2710dd7965c67070c72dcc67111",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "sunburst",
+   "name": "Sunburst",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "sun",
+    "burst",
+    "bright"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/sunburst.json",
+   "bytes": 265,
+   "sha256": "913b16c87f3a58f81fb5dc85368c26267427fdb206a0b79a850f5cc75b620e1b",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "bubble_pop_t",
+   "name": "Bubble pop",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "bubble",
+    "pop",
+    "circle",
+    "fun"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/bubble_pop_t.json",
+   "bytes": 222,
+   "sha256": "9f9771e94345a934e1399691ba6c713121babaaf2376bef6355a9a8d45e91ade",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "heart_burst",
+   "name": "Heart burst",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "heart",
+    "love",
+    "burst"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/heart_burst.json",
+   "bytes": 282,
+   "sha256": "b713e4eb9548662e05ddeff0ff69f8ca9721b6bea86c802ecd8e18cc54a38637",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "star_zoom",
+   "name": "Star zoom",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "star",
+    "zoom",
+    "magic"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/star_zoom.json",
+   "bytes": 243,
+   "sha256": "617c77091ca3c4e42bdbfad07edabc7db9dff33f2b0880deaebcd9d9b0f24f6b",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "bouncy_drop",
+   "name": "Bouncy drop",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "bounce",
+    "drop",
+    "fun"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/bouncy_drop.json",
+   "bytes": 187,
+   "sha256": "77ffbda7fc397ea5a2a1a18aad2ad27bae9ec896e3f844fc2dd5f254a58b6dc8",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "cartoon_spin",
+   "name": "Cartoon spin",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "spin",
+    "cartoon",
+    "dizzy"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/cartoon_spin.json",
+   "bytes": 221,
+   "sha256": "3be8a61ca486874c64f1a4105ca1dbef881cd973a208a125b287644dc652cf91",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "rocket_up",
+   "name": "Rocket up",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "rocket",
+    "up",
+    "space"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/rocket_up.json",
+   "bytes": 255,
+   "sha256": "486dac059a18eb5de8a09822004c7b726ebe57b17d58d07a9f2bc0ac4716522f",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "jelly_wobble",
+   "name": "Jelly wobble",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "jelly",
+    "wobble",
+    "squish"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/jelly_wobble.json",
+   "bytes": 355,
+   "sha256": "da7af67137806e074310dba0607cbbdad61e7d2d76472754d3266648609d1e99",
+   "added": "2026-11-04"
+  },
+  {
+   "id": "rainbow_wipe",
+   "name": "Rainbow wipe",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "rainbow",
+    "wipe",
+    "colour"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/rainbow_wipe.json",
+   "bytes": 281,
+   "sha256": "e1aa7b8f32b6527f908357aae719f0f6ef8e6d90383ef97449438e6e56211758",
    "added": "2026-11-04"
   }
  ]

@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"page_peel","kind":"transition","name":"Page peel","renderer":1,"tags":["page","book","peel"],"tracks":{"alpha":[[0,1,"linear"],[0.9,1,"linear"],[1,0]],"ry":[[0,0,"inOutCubic"],[1,-80]],"s":[[0,1,"inOutCubic"],[1,0.9]],"tx":[[0,0,"inOutCubic"],[1,-0.45]]}}

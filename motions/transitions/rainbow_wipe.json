@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#A66BFF","format":1,"id":"rainbow_wipe","kids":true,"kind":"transition","name":"Rainbow wipe","renderer":1,"tags":["rainbow","wipe","colour"],"tracks":{"flash":[[0,0,"linear"],[0.5,0.35,"linear"],[1,0]],"reveal":[[0,1,"inOutCubic"],[1,0]]},"wipe":[1,0]}

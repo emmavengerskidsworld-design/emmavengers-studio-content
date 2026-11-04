@@ -1,0 +1,1 @@
+{"category":"light","flash":"#FFE066","format":1,"id":"sunburst","kind":"transition","mask":{"shape":"star"},"name":"Sunburst","renderer":1,"tags":["sun","burst","bright"],"tracks":{"flash":[[0,0,"inQuad"],[0.6,0.7,"outQuad"],[1,0]],"mask":[[0,0,"inCubic"],[1,1]]}}

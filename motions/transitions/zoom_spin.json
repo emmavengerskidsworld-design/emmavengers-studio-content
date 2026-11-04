@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"zoom_spin","kind":"transition","name":"Zoom spin","renderer":1,"tags":["zoom","spin","rotate"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"blur":[[0,0,"inOutCubic"],[1,0.7]],"rot":[[0,0,"inCubic"],[1,120]],"s":[[0,1,"inCubic"],[1,2]]}}

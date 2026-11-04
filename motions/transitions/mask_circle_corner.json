@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"mask_circle_corner","kind":"transition","mask":{"cx":0,"cy":1,"shape":"circle"},"name":"Corner iris","renderer":1,"tags":["circle","corner","iris"],"tracks":{"mask":[[0,0,"inOutCubic"],[1,1]]}}

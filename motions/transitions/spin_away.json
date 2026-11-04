@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"spin_away","kind":"transition","name":"Spin away","renderer":1,"tags":["spin","rotate","away"],"tracks":{"rot":[[0,0,"inCubic"],[1,-360]],"s":[[0,1,"inBack"],[1,0]]}}

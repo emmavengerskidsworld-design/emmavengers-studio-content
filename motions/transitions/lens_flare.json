@@ -1,0 +1,1 @@
+{"category":"light","flash":"#FFF6D8","format":1,"id":"lens_flare","kind":"transition","name":"Flare","renderer":1,"tags":["flare","light","bright"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"flash":[[0,0,"inExpo"],[0.5,1,"outExpo"],[1,0]],"s":[[0,1,"inOutCubic"],[1,1.1]]}}

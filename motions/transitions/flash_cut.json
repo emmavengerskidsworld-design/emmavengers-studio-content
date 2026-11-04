@@ -1,0 +1,1 @@
+{"category":"glitch","flash":"#FFFFFF","format":1,"id":"flash_cut","kind":"transition","name":"Flash cut","renderer":1,"tags":["flash","cut","beat"],"tracks":{"alpha":[[0,1,"hold"],[0.35,0]],"flash":[[0,0,"outQuad"],[0.3,1,"inQuad"],[1,0]]}}

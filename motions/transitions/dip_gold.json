@@ -1,0 +1,1 @@
+{"category":"basic","flash":"#FFCC33","format":1,"id":"dip_gold","kind":"transition","name":"Dip to gold","renderer":1,"tags":["dip","gold","warm"],"tracks":{"alpha":[[0,1,"linear"],[0.5,1,"hold"],[0.5,0]],"flash":[[0,0,"inOutSine"],[0.5,1,"inOutSine"],[1,0]]}}

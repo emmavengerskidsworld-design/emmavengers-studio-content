@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"vhs_roll","kind":"transition","name":"VHS roll","renderer":1,"slices":{"axis":"x","n":10},"tags":["vhs","retro","roll"],"tracks":{"rgb":[[0,0,"inOutCubic"],[1,0.8]],"slice":[[0,0,"linear"],[0.5,0.1,"linear"],[1,0]],"ty":[[0,0,"inCubic"],[1,-1]]}}

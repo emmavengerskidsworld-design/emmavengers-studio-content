@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"diagonal_wipe","kind":"transition","mask":{"shape":"diagonal"},"name":"Diagonal wipe","renderer":1,"tags":["diagonal","wipe"],"tracks":{"mask":[[0,0,"inOutCubic"],[1,1]]}}

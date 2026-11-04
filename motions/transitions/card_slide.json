@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"card_slide","kind":"transition","name":"Card slide","renderer":1,"tags":["card","slide","shrink"],"tracks":{"s":[[0,1,"outCubic"],[1,0.8]],"tx":[[0,0,"linear"],[0.3,0,"inCubic"],[1,-1.1]]}}

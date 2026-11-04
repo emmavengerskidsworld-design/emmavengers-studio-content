@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"glitch_slices","kind":"transition","name":"Glitch slices","renderer":1,"slices":{"axis":"x","n":12},"tags":["glitch","slices","digital"],"tracks":{"alpha":[[0,1,"linear"],[0.8,1,"hold"],[1,0]],"slice":[[0,0,"linear"],[0.3,0.15,"hold"],[0.45,-0.2,"hold"],[0.6,0.3,"hold"],[0.8,-0.4,"linear"],[1,0]]}}

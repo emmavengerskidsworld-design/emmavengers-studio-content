@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#FF7AA8","format":1,"id":"heart_burst","kids":true,"kind":"transition","mask":{"shape":"heart"},"name":"Heart burst","renderer":1,"tags":["heart","love","burst"],"tracks":{"flash":[[0,0,"linear"],[0.5,0.3,"linear"],[1,0]],"mask":[[0,0,"outBack"],[1,1]]}}

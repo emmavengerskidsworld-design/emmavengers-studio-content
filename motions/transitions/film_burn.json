@@ -1,0 +1,1 @@
+{"category":"basic","flash":"#FF8A3D","format":1,"id":"film_burn","kind":"transition","name":"Film burn","renderer":1,"tags":["film","burn","vintage","flash"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"blur":[[0,0,"inOutCubic"],[1,0.5]],"flash":[[0,0,"inQuad"],[0.45,0.9,"outQuad"],[1,0]]}}

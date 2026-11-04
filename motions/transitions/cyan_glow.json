@@ -1,0 +1,1 @@
+{"category":"light","flash":"#3DE0FF","format":1,"id":"cyan_glow","kind":"transition","name":"Cyan glow","renderer":1,"tags":["glow","cyan","cool"],"tracks":{"alpha":[[0,1,"inOutCubic"],[1,0]],"blur":[[0,0,"inOutCubic"],[1,0.8]],"flash":[[0,0,"inOutSine"],[0.5,0.6,"inOutSine"],[1,0]]}}

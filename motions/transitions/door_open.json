@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"door_open","kind":"transition","name":"Door open","renderer":1,"tags":["door","3d","open"],"tracks":{"ry":[[0,0,"inOutCubic"],[1,-95]],"s":[[0,1,"inOutCubic"],[1,0.8]],"tx":[[0,0,"inOutCubic"],[1,-0.5]]}}

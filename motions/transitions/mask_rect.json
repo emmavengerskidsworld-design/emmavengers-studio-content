@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"mask_rect","kind":"transition","mask":{"shape":"rect"},"name":"Box open","renderer":1,"tags":["rect","iris","shape","reveal"],"tracks":{"mask":[[0,0,"inOutCubic"],[1,1]]}}

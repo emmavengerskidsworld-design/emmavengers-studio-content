@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"ghosts":3,"id":"rocket_up","kids":true,"kind":"transition","name":"Rocket up","renderer":1,"tags":["rocket","up","space"],"tracks":{"sx":[[0,1,"inQuad"],[1,0.7]],"sy":[[0,1,"inQuad"],[1,1.4]],"ty":[[0,0,"inBack"],[1,-1.3]]}}

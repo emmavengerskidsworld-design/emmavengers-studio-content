@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"warp_in","kind":"transition","name":"Warp","renderer":1,"tags":["warp","speed","zoom","blur"],"tracks":{"alpha":[[0,1,"linear"],[0.6,1,"inQuad"],[1,0]],"blur":[[0,0,"inQuad"],[1,1]],"flash":[[0,0,"linear"],[0.8,0,"outQuad"],[0.9,0.6,"inQuad"],[1,0]],"s":[[0,1,"inExpo"],[1,3]]}}

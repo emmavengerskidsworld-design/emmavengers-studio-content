@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"swoop_l","kind":"transition","name":"Swoop","renderer":1,"tags":["swoop","curve","slide"],"tracks":{"rot":[[0,0,"inCubic"],[1,-12]],"tx":[[0,0,"inCubic"],[1,-1]],"ty":[[0,0,"outQuad"],[0.5,-0.12,"inQuad"],[1,0]]}}

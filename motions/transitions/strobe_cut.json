@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"strobe_cut","kind":"transition","name":"Strobe","renderer":1,"tags":["strobe","party","flash"],"tracks":{"alpha":[[0,1,"hold"],[0.2,0,"hold"],[0.4,1,"hold"],[0.6,0]],"flash":[[0,0,"hold"],[0.2,0.8,"hold"],[0.3,0,"hold"],[0.6,0.8,"outQuad"],[1,0]]}}

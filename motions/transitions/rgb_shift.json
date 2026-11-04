@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"rgb_shift","kind":"transition","name":"RGB shift","renderer":1,"tags":["rgb","split","chromatic"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"rgb":[[0,0,"inQuad"],[1,1]],"s":[[0,1,"inOutCubic"],[1,1.08]]}}

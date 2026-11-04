@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"cube_turn_r","kind":"transition","name":"Cube turn right","renderer":1,"tags":["cube","3d","rotate"],"tracks":{"alpha":[[0,1,"linear"],[0.85,1,"linear"],[1,0]],"ry":[[0,0,"inOutCubic"],[1,90]],"tx":[[0,0,"inOutCubic"],[1,0.5]]}}

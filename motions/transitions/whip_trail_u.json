@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"ghosts":4,"id":"whip_trail_u","kind":"transition","name":"Whip trail up","renderer":1,"tags":["whip","fast","trail","up"],"tracks":{"blur":[[0,0,"inQuad"],[1,0.6]],"ghost":[[0,0,"inQuad"],[0.6,1,"linear"],[1,1]],"tx":[[0,0,"inExpo"],[1,0.0]],"ty":[[0,0,"inExpo"],[1,-1.2]]}}

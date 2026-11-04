@@ -1,0 +1,1 @@
+{"category":"basic","flash":"#000000","format":1,"id":"dip_black_fast","kind":"transition","name":"Quick dip to black","renderer":1,"tags":["dip","black","fade"],"tracks":{"alpha":[[0,1,"linear"],[0.5,1,"hold"],[0.5,0]],"flash":[[0,0,"inQuad"],[0.5,1,"outQuad"],[1,0]]}}

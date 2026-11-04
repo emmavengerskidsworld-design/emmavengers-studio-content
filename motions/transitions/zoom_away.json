@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"zoom_away","kind":"transition","name":"Zoom away","renderer":1,"tags":["zoom","out","shrink"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"s":[[0,1,"inCubic"],[1,0.2]]}}

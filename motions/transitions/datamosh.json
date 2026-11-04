@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"datamosh","kind":"transition","name":"Data mosh","renderer":1,"slices":{"axis":"x","n":16},"tags":["datamosh","glitch","blur"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"blur":[[0,0,"inOutCubic"],[1,0.6]],"rgb":[[0,0,"inOutCubic"],[1,0.7]],"slice":[[0,0,"inQuad"],[1,0.5]]}}

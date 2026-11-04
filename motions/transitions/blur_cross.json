@@ -1,0 +1,1 @@
+{"category":"basic","format":1,"id":"blur_cross","kind":"transition","name":"Blur dissolve","renderer":1,"tags":["blur","dissolve","dreamy"],"tracks":{"alpha":[[0,1,"inCubic"],[1,0]],"blur":[[0,0,"outCubic"],[1,1]]}}

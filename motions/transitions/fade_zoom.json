@@ -1,0 +1,1 @@
+{"category":"basic","format":1,"id":"fade_zoom","kind":"transition","name":"Fade zoom","renderer":1,"tags":["fade","zoom","soft"],"tracks":{"alpha":[[0,1,"inOutCubic"],[1,0]],"s":[[0,1,"outCubic"],[1,1.15]]}}

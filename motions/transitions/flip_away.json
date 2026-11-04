@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"flip_away","kind":"transition","name":"Flip","renderer":1,"tags":["flip","3d","card"],"tracks":{"alpha":[[0,1,"linear"],[0.95,1,"linear"],[1,0]],"ry":[[0,0,"inCubic"],[1,90]]}}

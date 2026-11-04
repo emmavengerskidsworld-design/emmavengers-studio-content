@@ -1,0 +1,1 @@
+{"category":"light","flash":"#FF3DCB","format":1,"id":"neon_flash","kind":"transition","name":"Neon flash","renderer":1,"tags":["neon","flash","pink"],"tracks":{"alpha":[[0,1,"inQuad"],[1,0]],"flash":[[0,0,"inQuad"],[0.45,0.8,"outQuad"],[1,0]],"rgb":[[0,0,"inOutCubic"],[1,0.6]]}}

@@ -1,0 +1,1 @@
+{"category":"basic","format":1,"id":"cross_soft","kind":"transition","name":"Soft dissolve","renderer":1,"tags":["dissolve","fade","cross"],"tracks":{"alpha":[[0,1,"inOutSine"],[1,0]]}}

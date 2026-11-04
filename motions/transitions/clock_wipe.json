@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"clock_wipe","kind":"transition","mask":{"shape":"clock"},"name":"Clock wipe","renderer":1,"tags":["clock","radial","wipe"],"tracks":{"mask":[[0,0,"linear"],[1,1]]}}

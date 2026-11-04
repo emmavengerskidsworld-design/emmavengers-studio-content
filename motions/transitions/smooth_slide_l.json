@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"smooth_slide_l","kind":"transition","name":"Smooth slide left","renderer":1,"tags":["slide","smooth","left"],"tracks":{"alpha":[[0,1,"inOutSine"],[1,0]],"tx":[[0,0,"inOutSine"],[1,-0.35]],"ty":[[0,0,"inOutSine"],[1,0.0]]}}

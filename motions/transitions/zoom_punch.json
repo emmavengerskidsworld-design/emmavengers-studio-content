@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"zoom_punch","kind":"transition","name":"Zoom punch","renderer":1,"tags":["zoom","punch","fast"],"tracks":{"alpha":[[0,1,"linear"],[0.7,1,"inQuad"],[1,0]],"blur":[[0,0,"inQuad"],[1,0.8]],"s":[[0,1,"inExpo"],[1,2.5]]}}

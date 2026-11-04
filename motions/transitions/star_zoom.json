@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"star_zoom","kids":true,"kind":"transition","mask":{"shape":"star"},"name":"Star zoom","renderer":1,"tags":["star","zoom","magic"],"tracks":{"mask":[[0,0,"outCubic"],[1,1]],"rot":[[0,0,"inOutCubic"],[1,30]]}}

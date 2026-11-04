@@ -44,6 +44,33 @@ for e in cat["motions"]:
     p = json.loads(body); check(p, e["file"])
     for f in ("kind", "renderer", "category"):
         if p.get(f, {"renderer": 1}.get(f)) != e[f]: bad(f"{e['id']}: {f} differs from catalog")
+TCH = {"tx": (-4, 4), "ty": (-4, 4), "s": (0, 8), "sx": (0, 8), "sy": (0, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1),
+       "rgb": (0, 1), "reveal": (0, 1), "mask": (0, 1), "flash": (0, 1), "slice": (-1, 1), "ghost": (0, 1)}
+SHAPES = {"circle", "diamond", "heart", "star", "rect", "blinds", "bars", "clock", "diagonal"}
+def end(tr, ch, d): return tr[ch][-1][1] if ch in tr else d
+for e in cat.get("transitions", []):
+    if e["id"] in seen: bad(f"duplicate {e['id']}")
+    seen.add(e["id"])
+    body = open(os.path.join(R, e["file"]), "rb").read()
+    if hashlib.sha256(body).hexdigest() != e["sha256"] or len(body) != e["bytes"]: bad(f"{e['id']}: sha/bytes mismatch (run generate.py)")
+    p = json.loads(body); where = e["file"]
+    if p.get("kind") != "transition" or e["kind"] != "transition": bad(f"{where}: kind")
+    tr = p.get("tracks", {})
+    if not tr: bad(f"{where}: empty")
+    for ch, keys in tr.items():
+        if ch not in TCH: bad(f"{where}: channel {ch}"); continue
+        last = -1
+        for kf in keys:
+            if not (0 <= kf[0] <= 1) or kf[0] < last: bad(f"{where}: {ch} time")
+            last = kf[0]
+            if not (TCH[ch][0] <= kf[1] <= TCH[ch][1]): bad(f"{where}: {ch} value {kf[1]}")
+            if len(kf) > 2 and kf[2] not in EASES: bad(f"{where}: ease {kf[2]}")
+    if "mask" in p and p["mask"].get("shape") not in SHAPES: bad(f"{where}: mask shape")
+    # at p = 1 the outgoing clip must be gone, so the cut lands cleanly on B
+    gone = (end(tr, "alpha", 1) <= .01 or end(tr, "mask", 0) >= .99 or end(tr, "reveal", 1) <= .01 or abs(end(tr, "tx", 0)) >= 1 or abs(end(tr, "ty", 0)) >= 1
+            or end(tr, "s", 1) * min(end(tr, "sx", 1), end(tr, "sy", 1)) <= .05 or abs(end(tr, "ry", 0)) >= 89 or abs(end(tr, "rx", 0)) >= 89)
+    if not gone: bad(f"{where}: clip A is still visible at the end")
+print(f"{len(cat.get('transitions', []))} transitions checked")
 print(f"{len(cat['motions'])} presets checked, {len(errs)} problems")
 for x in errs: print(" -", x)
 sys.exit(1 if errs else 0)

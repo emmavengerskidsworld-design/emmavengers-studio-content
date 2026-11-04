@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"lens_zoom","kind":"transition","name":"Lens zoom","renderer":1,"tags":["lens","zoom","focus"],"tracks":{"alpha":[[0,1,"inCubic"],[1,0]],"blur":[[0,0,"inOutCubic"],[1,1]],"s":[[0,1,"inOutCubic"],[1,1.4]]}}

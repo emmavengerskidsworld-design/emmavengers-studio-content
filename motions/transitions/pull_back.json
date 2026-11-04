@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"pull_back","kind":"transition","name":"Pull back","renderer":1,"tags":["zoom","pull","camera"],"tracks":{"s":[[0,1,"inOutCubic"],[1,0.6]],"ty":[[0.4,0,"inCubic"],[1,-1.2]]}}

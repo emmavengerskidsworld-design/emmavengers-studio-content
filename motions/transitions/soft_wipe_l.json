@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"soft_wipe_l","kind":"transition","name":"Wipe left","renderer":1,"tags":["wipe","left"],"tracks":{"reveal":[[0,1,"inOutCubic"],[1,0]]},"wipe":[-1,0]}

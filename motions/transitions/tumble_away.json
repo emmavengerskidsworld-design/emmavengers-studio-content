@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"tumble_away","kind":"transition","name":"Tumble away","renderer":1,"tags":["tumble","3d","fall"],"tracks":{"rot":[[0,0,"inCubic"],[1,15]],"rx":[[0,0,"inCubic"],[1,60]],"ty":[[0,0,"inCubic"],[1,1.2]]}}

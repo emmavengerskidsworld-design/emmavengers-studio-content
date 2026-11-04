@@ -1,0 +1,1 @@
+{"category":"light","flash":"#FFB060","format":1,"id":"light_leak_t","kind":"transition","name":"Light leak","renderer":1,"tags":["light","leak","warm","film"],"tracks":{"alpha":[[0,1,"inOutSine"],[1,0]],"flash":[[0,0,"inOutSine"],[0.5,0.75,"inOutSine"],[1,0]]}}

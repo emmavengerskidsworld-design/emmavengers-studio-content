@@ -165,6 +165,82 @@ for id, name, s0, s1, x0, x1, y0, y1 in KB:
     if y0 or y1: t["ty"] = k((0, y0), (1, y1), e="inOutSine")
     m(id, "Ken Burns " + name.lower(), L, "kenburns", ["ken burns", "photo", "pan", "zoom", "slideshow"], t)
 
+
+# ================= TRANSITIONS (kind "transition"): the outgoing clip A animates away over the incoming B =================
+T = []
+def t(id, name, cat, tags, tracks, kids=False, **extra):
+    d = {"format": 1, "id": id, "name": name, "kind": "transition", "category": cat, "tags": tags, "renderer": 1, "tracks": tracks}
+    if kids: d["kids"] = True
+    d.update(extra); d["_added"] = "2026-11-04"; T.append(d)
+def lin(a, b, e="inOutCubic", t0=0, t1=1): return [[t0, a, e], [t1, b]]
+FADE = lambda e="inOutCubic": [[0, 1, e], [1, 0]]
+# basic
+t("cross_soft", "Soft dissolve", "basic", ["dissolve", "fade", "cross"], {"alpha": FADE("inOutSine")})
+t("dip_black_fast", "Quick dip to black", "basic", ["dip", "black", "fade"], {"alpha": [[0, 1, "linear"], [.5, 1, "hold"], [.5, 0]], "flash": [[0, 0, "inQuad"], [.5, 1, "outQuad"], [1, 0]]}, flash="#000000")
+t("dip_white_soft", "Dip to white", "basic", ["dip", "white", "fade"], {"alpha": [[0, 1, "linear"], [.5, 1, "hold"], [.5, 0]], "flash": [[0, 0, "inOutSine"], [.5, 1, "inOutSine"], [1, 0]]}, flash="#FFFFFF")
+t("dip_gold", "Dip to gold", "basic", ["dip", "gold", "warm"], {"alpha": [[0, 1, "linear"], [.5, 1, "hold"], [.5, 0]], "flash": [[0, 0, "inOutSine"], [.5, 1, "inOutSine"], [1, 0]]}, flash="#FFCC33")
+t("blur_cross", "Blur dissolve", "basic", ["blur", "dissolve", "dreamy"], {"blur": lin(0, 1, "outCubic"), "alpha": FADE("inCubic")})
+t("fade_zoom", "Fade zoom", "basic", ["fade", "zoom", "soft"], {"s": lin(1, 1.15, "outCubic"), "alpha": FADE()})
+t("film_burn", "Film burn", "basic", ["film", "burn", "vintage", "flash"], {"alpha": FADE("inQuad"), "flash": [[0, 0, "inQuad"], [.45, .9, "outQuad"], [1, 0]], "blur": lin(0, .5)}, flash="#FF8A3D")
+# slide & push
+for d, (x, y) in {"l": (-1, 0), "r": (1, 0), "u": (0, -1), "d": (0, 1)}.items():
+    nm = {"l": "left", "r": "right", "u": "up", "d": "down"}[d]
+    t(f"push_{d}", f"Push {nm}", "slide", ["push", "slide", nm], {"tx": lin(0, x), "ty": lin(0, y)})
+    t(f"smooth_slide_{d}", f"Smooth slide {nm}", "slide", ["slide", "smooth", nm], {"tx": lin(0, x * .35, "inOutSine"), "ty": lin(0, y * .35, "inOutSine"), "alpha": FADE("inOutSine")})
+    t(f"whip_trail_{d}", f"Whip trail {nm}", "slide", ["whip", "fast", "trail", nm], {"tx": lin(0, x * 1.2, "inExpo"), "ty": lin(0, y * 1.2, "inExpo"), "ghost": [[0, 0, "inQuad"], [.6, 1, "linear"], [1, 1]], "blur": lin(0, .6, "inQuad")}, ghosts=4)
+t("swoop_l", "Swoop", "slide", ["swoop", "curve", "slide"], {"tx": lin(0, -1, "inCubic"), "ty": [[0, 0, "outQuad"], [.5, -.12, "inQuad"], [1, 0]], "rot": lin(0, -12, "inCubic")})
+t("card_slide", "Card slide", "slide", ["card", "slide", "shrink"], {"s": lin(1, .8, "outCubic"), "tx": [[0, 0, "linear"], [.3, 0, "inCubic"], [1, -1.1]]})
+# masks & shapes
+for sh, nm in [("circle", "Iris"), ("diamond", "Diamond iris"), ("heart", "Heart iris"), ("star", "Star iris"), ("rect", "Box open")]:
+    t(f"mask_{sh}", nm, "mask", [sh, "iris", "shape", "reveal"], {"mask": lin(0, 1)}, mask={"shape": sh})
+t("mask_circle_corner", "Corner iris", "mask", ["circle", "corner", "iris"], {"mask": lin(0, 1)}, mask={"shape": "circle", "cx": 0, "cy": 1})
+t("blinds_v", "Vertical blinds", "mask", ["blinds", "bars", "stripes"], {"mask": lin(0, 1)}, mask={"shape": "bars"}, slices={"n": 10, "axis": "y"})
+t("blinds_h", "Shutters", "mask", ["blinds", "shutter", "stripes"], {"mask": lin(0, 1)}, mask={"shape": "blinds"}, slices={"n": 6, "axis": "x"})
+t("clock_wipe", "Clock wipe", "mask", ["clock", "radial", "wipe"], {"mask": lin(0, 1, "linear")}, mask={"shape": "clock"})
+t("diagonal_wipe", "Diagonal wipe", "mask", ["diagonal", "wipe"], {"mask": lin(0, 1)}, mask={"shape": "diagonal"})
+for d, w in {"l": [-1, 0], "r": [1, 0], "u": [0, -1], "d": [0, 1]}.items():
+    nm = {"l": "left", "r": "right", "u": "up", "d": "down"}[d]
+    t(f"soft_wipe_{d}", f"Wipe {nm}", "mask", ["wipe", nm], {"reveal": [[0, 1, "inOutCubic"], [1, 0]]}, wipe=w)
+# zoom
+t("zoom_punch", "Zoom punch", "zoom", ["zoom", "punch", "fast"], {"s": lin(1, 2.5, "inExpo"), "alpha": [[0, 1, "linear"], [.7, 1, "inQuad"], [1, 0]], "blur": lin(0, .8, "inQuad")})
+t("zoom_away", "Zoom away", "zoom", ["zoom", "out", "shrink"], {"s": lin(1, .2, "inCubic"), "alpha": FADE("inQuad")})
+t("zoom_spin", "Zoom spin", "zoom", ["zoom", "spin", "rotate"], {"s": lin(1, 2, "inCubic"), "rot": lin(0, 120, "inCubic"), "alpha": FADE("inQuad"), "blur": lin(0, .7)})
+t("spin_away", "Spin away", "zoom", ["spin", "rotate", "away"], {"s": lin(1, 0, "inBack"), "rot": lin(0, -360, "inCubic")})
+t("warp_in", "Warp", "zoom", ["warp", "speed", "zoom", "blur"], {"s": lin(1, 3, "inExpo"), "blur": lin(0, 1, "inQuad"), "alpha": [[0, 1, "linear"], [.6, 1, "inQuad"], [1, 0]], "flash": [[0, 0, "linear"], [.8, 0, "outQuad"], [.9, .6, "inQuad"], [1, 0]]})
+t("pull_back", "Pull back", "zoom", ["zoom", "pull", "camera"], {"s": lin(1, .6, "inOutCubic"), "ty": lin(0, -1.2, "inCubic", .4, 1)})
+t("lens_zoom", "Lens zoom", "zoom", ["lens", "zoom", "focus"], {"s": lin(1, 1.4, "inOutCubic"), "blur": lin(0, 1, "inOutCubic"), "alpha": FADE("inCubic")})
+# 3D
+t("cube_turn_l", "Cube turn left", "3d", ["cube", "3d", "rotate"], {"ry": lin(0, -90, "inOutCubic"), "tx": lin(0, -.5, "inOutCubic"), "alpha": [[0, 1, "linear"], [.85, 1, "linear"], [1, 0]]})
+t("cube_turn_r", "Cube turn right", "3d", ["cube", "3d", "rotate"], {"ry": lin(0, 90, "inOutCubic"), "tx": lin(0, .5, "inOutCubic"), "alpha": [[0, 1, "linear"], [.85, 1, "linear"], [1, 0]]})
+t("flip_away", "Flip", "3d", ["flip", "3d", "card"], {"ry": lin(0, 90, "inCubic"), "alpha": [[0, 1, "linear"], [.95, 1, "linear"], [1, 0]]})
+t("flip_down", "Flip down", "3d", ["flip", "3d", "vertical"], {"rx": lin(0, -90, "inCubic"), "alpha": [[0, 1, "linear"], [.95, 1, "linear"], [1, 0]]})
+t("page_peel", "Page peel", "3d", ["page", "book", "peel"], {"ry": lin(0, -80, "inOutCubic"), "tx": lin(0, -.45, "inOutCubic"), "s": lin(1, .9), "alpha": [[0, 1, "linear"], [.9, 1, "linear"], [1, 0]]})
+t("tumble_away", "Tumble away", "3d", ["tumble", "3d", "fall"], {"rx": lin(0, 60, "inCubic"), "ty": lin(0, 1.2, "inCubic"), "rot": lin(0, 15, "inCubic")})
+t("door_open", "Door open", "3d", ["door", "3d", "open"], {"ry": lin(0, -95, "inOutCubic"), "tx": lin(0, -.5, "inOutCubic"), "s": lin(1, .8)})
+# glitch & social
+t("glitch_slices", "Glitch slices", "glitch", ["glitch", "slices", "digital"], {"slice": [[0, 0, "linear"], [.3, .15, "hold"], [.45, -.2, "hold"], [.6, .3, "hold"], [.8, -.4, "linear"], [1, 0]], "alpha": [[0, 1, "linear"], [.8, 1, "hold"], [1, 0]]}, slices={"n": 12, "axis": "x"})
+t("rgb_shift", "RGB shift", "glitch", ["rgb", "split", "chromatic"], {"rgb": lin(0, 1, "inQuad"), "alpha": FADE("inQuad"), "s": lin(1, 1.08)})
+t("shutter_slice", "Shutter slices", "glitch", ["shutter", "slices"], {"slice": lin(0, 1, "inCubic"), "alpha": [[0, 1, "linear"], [.7, 1, "inQuad"], [1, 0]]}, slices={"n": 8, "axis": "y"})
+t("datamosh", "Data mosh", "glitch", ["datamosh", "glitch", "blur"], {"slice": [[0, 0, "inQuad"], [1, .5]], "blur": lin(0, .6), "rgb": lin(0, .7), "alpha": FADE("inQuad")}, slices={"n": 16, "axis": "x"})
+t("flash_cut", "Flash cut", "glitch", ["flash", "cut", "beat"], {"alpha": [[0, 1, "hold"], [.35, 0]], "flash": [[0, 0, "outQuad"], [.3, 1, "inQuad"], [1, 0]]}, flash="#FFFFFF")
+t("strobe_cut", "Strobe", "glitch", ["strobe", "party", "flash"], {"alpha": [[0, 1, "hold"], [.2, 0, "hold"], [.4, 1, "hold"], [.6, 0]], "flash": [[0, 0, "hold"], [.2, .8, "hold"], [.3, 0, "hold"], [.6, .8, "outQuad"], [1, 0]]})
+t("vhs_roll", "VHS roll", "glitch", ["vhs", "retro", "roll"], {"ty": lin(0, -1, "inCubic"), "rgb": lin(0, .8), "slice": [[0, 0, "linear"], [.5, .1, "linear"], [1, 0]]}, slices={"n": 10, "axis": "x"})
+# light
+t("light_leak_t", "Light leak", "light", ["light", "leak", "warm", "film"], {"alpha": FADE("inOutSine"), "flash": [[0, 0, "inOutSine"], [.5, .75, "inOutSine"], [1, 0]]}, flash="#FFB060")
+t("lens_flare", "Flare", "light", ["flare", "light", "bright"], {"s": lin(1, 1.1), "alpha": FADE("inQuad"), "flash": [[0, 0, "inExpo"], [.5, 1, "outExpo"], [1, 0]]}, flash="#FFF6D8")
+t("neon_flash", "Neon flash", "light", ["neon", "flash", "pink"], {"alpha": FADE("inQuad"), "rgb": lin(0, .6), "flash": [[0, 0, "inQuad"], [.45, .8, "outQuad"], [1, 0]]}, flash="#FF3DCB")
+t("cyan_glow", "Cyan glow", "light", ["glow", "cyan", "cool"], {"blur": lin(0, .8), "alpha": FADE(), "flash": [[0, 0, "inOutSine"], [.5, .6, "inOutSine"], [1, 0]]}, flash="#3DE0FF")
+t("sunburst", "Sunburst", "light", ["sun", "burst", "bright"], {"mask": lin(0, 1, "inCubic"), "flash": [[0, 0, "inQuad"], [.6, .7, "outQuad"], [1, 0]]}, mask={"shape": "star"}, flash="#FFE066")
+# kids
+t("bubble_pop_t", "Bubble pop", "kids", ["bubble", "pop", "circle", "fun"], {"mask": lin(0, 1, "outBack")}, kids=True, mask={"shape": "circle"})
+t("heart_burst", "Heart burst", "kids", ["heart", "love", "burst"], {"mask": lin(0, 1, "outBack"), "flash": [[0, 0, "linear"], [.5, .3, "linear"], [1, 0]]}, kids=True, mask={"shape": "heart"}, flash="#FF7AA8")
+t("star_zoom", "Star zoom", "kids", ["star", "zoom", "magic"], {"mask": lin(0, 1, "outCubic"), "rot": lin(0, 30)}, kids=True, mask={"shape": "star"})
+t("bouncy_drop", "Bouncy drop", "kids", ["bounce", "drop", "fun"], {"ty": lin(0, 1.2, "inBack")}, kids=True)
+t("cartoon_spin", "Cartoon spin", "kids", ["spin", "cartoon", "dizzy"], {"rot": lin(0, 720, "inCubic"), "s": lin(1, 0, "inBack")}, kids=True)
+t("rocket_up", "Rocket up", "kids", ["rocket", "up", "space"], {"ty": lin(0, -1.3, "inBack"), "sy": lin(1, 1.4, "inQuad"), "sx": lin(1, .7, "inQuad")}, kids=True, ghosts=3)
+t("jelly_wobble", "Jelly wobble", "kids", ["jelly", "wobble", "squish"], {"sx": [[0, 1, "inOutSine"], [.25, 1.2, "inOutSine"], [.5, .8, "inOutSine"], [.75, 1.3, "inQuad"], [1, 0]], "sy": [[0, 1, "inOutSine"], [.25, .8, "inOutSine"], [.5, 1.2, "inOutSine"], [.75, .7, "inQuad"], [1, 0]]}, kids=True)
+t("rainbow_wipe", "Rainbow wipe", "kids", ["rainbow", "wipe", "colour"], {"reveal": [[0, 1, "inOutCubic"], [1, 0]], "flash": [[0, 0, "linear"], [.5, .35, "linear"], [1, 0]]}, kids=True, wipe=[1, 0], flash="#A66BFF")
+
 def main():
     d = os.path.join(OUT, "presets"); os.makedirs(d, exist_ok=True)
     ids = set(); entries = []
@@ -180,13 +256,23 @@ def main():
         body = open(os.path.join(d, h + ".json"), "rb").read(); p = json.loads(body)
         entries.append({"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p.get("category", "basic"), "tags": p.get("tags", []), "kids": p.get("kids", False),
                         "renderer": p.get("renderer", 1), "file": "presets/" + h + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": p.get("added", "2026-11-04")})
+    td = os.path.join(OUT, "transitions"); os.makedirs(td, exist_ok=True)
+    tentries = []
+    for p in T:
+        assert p["id"] not in ids, p["id"]; ids.add(p["id"])
+        added = p.pop("_added")
+        body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
+        open(os.path.join(td, p["id"] + ".json"), "wb").write(body)
+        tentries.append({"id": p["id"], "name": p["name"], "kind": "transition", "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),
+                         "renderer": p["renderer"], "file": "transitions/" + p["id"] + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": added})
     old = {}
     try: old = json.load(open(os.path.join(OUT, "catalog.json")))
     except Exception: pass
-    version = old.get("version", 0) + (1 if [e["sha256"] for e in old.get("motions", [])] != [e["sha256"] for e in entries] else 0)
+    version = old.get("version", 0) + (1 if [e["sha256"] for e in old.get("motions", []) + old.get("transitions", [])] != [e["sha256"] for e in entries + tentries] else 0)
     cats = ["cinematic", "social", "elegant", "3d", "camera", "loop", "kenburns", "kids"]
-    cat = {"schema": 1, "version": max(version, 1), "updated": datetime.date.today().isoformat(), "minRenderer": 1, "categories": cats, "motions": entries}
+    cat = {"schema": 1, "version": max(version, 1), "updated": datetime.date.today().isoformat(), "minRenderer": 1, "categories": cats, "motions": entries,
+           "transitionCategories": ["basic", "slide", "mask", "zoom", "3d", "glitch", "light", "kids"], "transitions": tentries}
     json.dump(cat, open(os.path.join(OUT, "catalog.json"), "w"), indent=1)
-    print(len(entries), "motions, catalog version", cat["version"])
+    print(len(entries), "motions,", len(tentries), "transitions, catalog version", cat["version"])
 
 if __name__ == "__main__": main()

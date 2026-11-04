@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"soft_wipe_d","kind":"transition","name":"Wipe down","renderer":1,"tags":["wipe","down"],"tracks":{"reveal":[[0,1,"inOutCubic"],[1,0]]},"wipe":[0,1]}

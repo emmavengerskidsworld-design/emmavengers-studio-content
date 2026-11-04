@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"mask_heart","kind":"transition","mask":{"shape":"heart"},"name":"Heart iris","renderer":1,"tags":["heart","iris","shape","reveal"],"tracks":{"mask":[[0,0,"inOutCubic"],[1,1]]}}

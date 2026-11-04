@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"flip_down","kind":"transition","name":"Flip down","renderer":1,"tags":["flip","3d","vertical"],"tracks":{"alpha":[[0,1,"linear"],[0.95,1,"linear"],[1,0]],"rx":[[0,0,"inCubic"],[1,-90]]}}
