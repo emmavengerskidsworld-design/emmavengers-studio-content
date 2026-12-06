@@ -6,7 +6,10 @@ def renderer_for(d):
     r = 1
     if d.get("anchor") or "rgb" in tr or any(w.get("shape") == "noise" or w["ch"] == "rgb" for w in wv): r = 2
     if "glow" in tr or any(w["ch"] == "glow" for w in wv) or d.get("wipeShape"): r = 3
+    if d.get("fx") is not None or d.get("kind") == "out" or any(c in FX_CH for c in tr) or any(w["ch"] in FX_CH for w in wv): r = 4
     return r
+FX_CH = {"swirl", "ripple", "pinch", "wave", "zoomblur", "glitch", "scan", "dissolve", "sweep", "tint", "gray", "bloom",
+         "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak"}
 REG = []          # presets registered by the batch files that are loaded
 def reset(): REG.clear()
 def m(id, name, kind, cat, tags, tracks=None, waves=None, kids=False, wipe=None, anchor=None, blur=False, targets=None,
@@ -36,3 +39,25 @@ def w(ch, amp, freq, shape="sin", env="none", phase=0):
 A = lambda e="outCubic", f=.5: k((0, 0), (f, 1), e=e)   # alpha 0 -> 1 over the first f of the animation
 D = {"l": (1, 0), "r": (-1, 0), "u": (0, 1), "d": (0, -1)}
 DN = {"l": "left", "r": "right", "u": "up", "d": "down"}
+
+def fx(id, name, kind, cat, tags, tracks=None, waves=None, kids=False, keywords=None, added=None, dur=1000, trending=False, anchor=None, **effect):
+    """An effect animation (renderer 4): a layered scene described as data (see README "Effects").
+    kind: "in" (hidden -> rest), "out" (rest -> gone; listed in Out only) or "combo" (whole clip, loops).
+    effect keys: split, stagger, piece, clones, mask, curl, particles, overlay, tintColor, sweepColor, edgeColor, seed."""
+    d = {"format": 1, "id": id, "name": name, "kind": kind, "category": cat, "tags": list(tags) + list(keywords or []), "renderer": 4,
+         "tracks": tracks or {}, "targets": ["clip"], "fx": effect}
+    if waves: d["waves"] = waves
+    if kids: d["kids"] = True
+    if kind != "combo": d["dur"] = dur
+    if anchor: d["anchor"] = anchor
+    if trending: d["trending"] = True
+    d["renderer"] = renderer_for(d)
+    d["_added"] = added
+    REG.append(d)
+    return d
+def P(type, n, emit, **kw):
+    """A particle system: type dot|sparkle|star|heart|confetti|balloon|petal|smoke|drop|bubble|flower|ring."""
+    return dict(type=type, n=n, emit=emit, **kw)
+def O(type, **kw):
+    """An overlay: curtain|flare|rays|hole|smoke|rainbow|vignette|leak (its strength is the channel of the same name)."""
+    return dict(type=type, **kw)
