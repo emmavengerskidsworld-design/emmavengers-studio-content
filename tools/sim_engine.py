@@ -51,11 +51,13 @@ def sample(keys,u):
     e=a[2] if len(a)>2 else "linear"
     return a[1]+(b[1]-a[1])*ease(e,(u-a[0])/span)
 def _fl(x): return x-math.floor(x)
+F32=np.float32
 def noise(x,seed):
-    i=math.floor(x); f=x-i
+    """float32 arithmetic on purpose: the Kotlin engine hashes in Float, and the result of the hash is very sensitive to rounding."""
+    x=F32(x); i=F32(math.floor(x)); f=F32(x-i)
     def h(n):
-        s=math.sin((n+seed*57.13)*127.1)*43758.547; return (s-math.floor(s))*2-1
-    w=f*f*(3-2*f); return h(i)+(h(i+1)-h(i))*w
+        a=F32(F32(F32(n)+F32(F32(seed)*F32(57.13)))*F32(127.1)); s=F32(F32(math.sin(float(a)))*F32(43758.547)); return float(F32(F32(s-F32(math.floor(s)))*F32(2))-F32(1))
+    w=float(F32(f*f)*F32(F32(3)-F32(2)*f)); a=h(float(i)); b=h(float(i)+1); return a+(b-a)*w
 def wave(w,u):
     x=w.get("freq",1)*u+w.get("phase",0); sh=w.get("shape","sin")
     if sh=="abs": s=abs(math.sin(math.pi*x))
