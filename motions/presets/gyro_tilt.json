@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"gyro_tilt","kind":"combo","name":"Gyro tilt","renderer":1,"tags":["gyro","tilt","3d","hover","orbit","hologram","floating card","parallax"],"tracks":{"s":[[0,1.08]]},"waves":[{"amp":11,"ch":"rx","env":"none","freq":2,"phase":0,"shape":"sin"},{"amp":13,"ch":"ry","env":"none","freq":2,"phase":0.25,"shape":"sin"}]}

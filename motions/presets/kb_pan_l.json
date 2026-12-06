@@ -1,1 +1,1 @@
-{"category":"kenburns","format":1,"id":"kb_pan_l","kind":"combo","name":"Ken Burns pan left","renderer":1,"tags":["ken burns","photo","pan","zoom","slideshow"],"tracks":{"s":[[0,1.15,"inOutSine"],[1,1.15]],"tx":[[0,0.05,"inOutSine"],[1,-0.05]]}}
+{"category":"kenburns","format":1,"id":"kb_pan_l","kind":"combo","name":"Ken Burns pan left","renderer":1,"tags":["ken burns","photo","pan","zoom","slideshow","move"],"tracks":{"s":[[0,1.15,"inOutSine"],[1,1.15]],"tx":[[0,0.05,"inOutSine"],[1,-0.05]]}}

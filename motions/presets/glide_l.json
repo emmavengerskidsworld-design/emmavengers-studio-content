@@ -1,1 +1,0 @@
-{"category":"cinematic","format":1,"id":"glide_l","kind":"in","name":"Glide left","renderer":1,"tags":["glide","slide","smooth","left"],"tracks":{"alpha":[[0,0,"outCubic"],[0.5,1]],"tx":[[0,0.35,"outQuint"],[1,0]],"ty":[[0,0.0,"outQuint"],[1,0]]}}

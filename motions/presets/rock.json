@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"rock","kind":"combo","name":"Rock","renderer":1,"tags":["rock","tilt","rotate","metronome","see-saw","cradle","wiggle"],"tracks":{"s":[[0,1.12]]},"waves":[{"amp":7,"ch":"rot","env":"none","freq":2.5,"phase":0,"shape":"sin"}]}

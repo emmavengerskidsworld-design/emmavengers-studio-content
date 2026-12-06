@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"hop_loop","kids":true,"kind":"combo","name":"Hop","renderer":1,"tags":["hop","bounce","jump","bunny","bouncy","skip"],"tracks":{"s":[[0,1.0]]},"waves":[{"amp":0.08,"ch":"ty","env":"none","freq":4,"phase":0,"shape":"abs"},{"amp":-0.05,"ch":"sy","env":"none","freq":4,"phase":0.0,"shape":"abs"}]}

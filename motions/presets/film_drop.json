@@ -1,1 +1,0 @@
-{"category":"cinematic","format":1,"id":"film_drop","kind":"in","name":"Film drop","renderer":1,"tags":["drop","film","vintage"],"tracks":{"alpha":[[0,0,"hold"],[0.1,0.7,"hold"],[0.18,0.3,"hold"],[0.26,1,"linear"],[1,1]],"ty":[[0,-0.08,"outCubic"],[0.5,0.01,"inOutSine"],[1,0]]}}

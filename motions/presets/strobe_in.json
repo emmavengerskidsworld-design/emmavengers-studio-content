@@ -1,1 +1,1 @@
-{"category":"social","format":1,"id":"strobe_in","kind":"in","name":"Strobe","renderer":1,"tags":["strobe","flash","party"],"tracks":{"alpha":[[0,0,"hold"],[0.1,1,"hold"],[0.2,0,"hold"],[0.3,1,"hold"],[0.4,0,"hold"],[0.5,1,"linear"],[1,1]]}}
+{"category":"glitch","format":1,"id":"strobe_in","kind":"in","name":"Strobe","renderer":1,"tags":["strobe","flash","party","blink"],"tracks":{"alpha":[[0,0,"hold"],[0.1,1,"hold"],[0.2,0,"hold"],[0.3,1,"hold"],[0.4,0,"hold"],[0.5,1,"linear"],[1,1]]}}

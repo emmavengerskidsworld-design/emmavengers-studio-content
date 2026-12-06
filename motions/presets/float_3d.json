@@ -1,1 +1,0 @@
-{"category":"loop","format":1,"id":"float_3d","kind":"combo","name":"Float 3D","renderer":1,"tags":["float","3d","dreamy"],"tracks":{"s":[[0,1.06]]},"waves":[{"amp":6,"ch":"rx","env":"none","freq":1,"phase":0,"shape":"sin"},{"amp":6,"ch":"ry","env":"none","freq":1,"phase":0.25,"shape":"sin"},{"amp":0.015,"ch":"ty","env":"none","freq":1,"phase":0,"shape":"sin"}]}

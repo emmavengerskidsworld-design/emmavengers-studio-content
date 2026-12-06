@@ -1,1 +1,0 @@
-{"category":"elegant","format":1,"id":"bloom","kind":"in","name":"Bloom","renderer":1,"tags":["bloom","grow","flower"],"tracks":{"alpha":[[0,0,"outCubic"],[0.5,1]],"blur":[[0,0.4,"outCubic"],[0.6,0]],"s":[[0,0.85,"outBack"],[1,1]]}}

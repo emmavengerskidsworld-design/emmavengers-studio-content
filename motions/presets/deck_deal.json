@@ -1,1 +1,1 @@
-{"category":"3d","format":1,"id":"deck_deal","kind":"in","name":"Deal card","renderer":1,"tags":["card","deal","slide","3d"],"tracks":{"rot":[[0,25,"outQuint"],[1,0]],"rx":[[0,30,"outQuint"],[1,0]],"tx":[[0,0.8,"outQuint"],[1,0]]}}
+{"category":"3d","format":1,"id":"deck_deal","kind":"in","name":"Deal card","renderer":1,"tags":["card","deal","slide","3d","throw","casino"],"tracks":{"rot":[[0,25,"outQuint"],[1,0]],"rx":[[0,30,"outQuint"],[1,0]],"tx":[[0,0.8,"outQuint"],[1,0]]}}

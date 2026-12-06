@@ -1,1 +1,0 @@
-{"category":"cinematic","format":1,"id":"parallax_push","kind":"in","name":"Parallax push","renderer":1,"tags":["parallax","push","depth","zoom"],"tracks":{"alpha":[[0,0,"outCubic"],[0.5,1]],"blur":[[0,0.6,"outCubic"],[0.7,0]],"s":[[0,1.3,"outQuint"],[1,1]],"ty":[[0,0.08,"outCubic"],[1,0]]}}

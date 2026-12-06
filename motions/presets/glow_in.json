@@ -1,0 +1,1 @@
+{"category":"fade","format":1,"id":"glow_in","kind":"in","name":"Glow in","renderer":3,"tags":["glow","bloom","light","dreamy","soft","shine","radiant","angelic"],"tracks":{"alpha":[[0,0,"inOutSine"],[0.7,1]],"blur":[[0,0.5,"outCubic"],[0.8,0]],"glow":[[0,0.9,"inOutSine"],[1,0]]}}

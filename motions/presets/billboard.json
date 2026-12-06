@@ -1,1 +1,0 @@
-{"category":"3d","format":1,"id":"billboard","kind":"in","name":"Billboard","renderer":1,"tags":["billboard","rotate","3d","sign"],"tracks":{"alpha":[[0,0,"hold"],[0.5,1,"linear"],[1,1]],"ry":[[0,180,"outCubic"],[1,0]]}}

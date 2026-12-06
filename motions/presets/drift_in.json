@@ -1,1 +1,0 @@
-{"category":"elegant","format":1,"id":"drift_in","kind":"in","name":"Drift","renderer":1,"tags":["drift","float","calm"],"tracks":{"alpha":[[0,0,"outCubic"],[0.5,1]],"s":[[0,1.05,"outCubic"],[1,1]],"tx":[[0,0.05,"outCubic"],[1,0]],"ty":[[0,-0.05,"outCubic"],[1,0]]}}

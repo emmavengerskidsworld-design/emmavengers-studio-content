@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"float","kind":"combo","name":"Float","renderer":1,"tags":["float","hover","levitate","up","down","drift","bob","balloon"],"tracks":{"s":[[0,1.08]]},"waves":[{"amp":0.045,"ch":"ty","env":"none","freq":2,"phase":0,"shape":"sin"}]}

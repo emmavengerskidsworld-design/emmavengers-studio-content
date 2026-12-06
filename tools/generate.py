@@ -1,170 +1,31 @@
 #!/usr/bin/env python3
-"""Generates motions/presets/*.json and motions/catalog.json. All motions here are original.
-Add a motion: add a line in the right section below (or drop a hand-written JSON into motions/presets/),
-then run  python3 tools/generate.py && python3 tools/validate.py  and push."""
-import json, os, hashlib, datetime, glob
+"""Generates motions/presets/*.json, motions/catalog.json and the app bundle (app-bundle/builtin.json).
+How to add animations (a "batch"): copy tools/batches/002_online_batch.py to tools/batches/NNN_name.py, add m(...) lines,
+then run  python3 tools/generate.py && python3 tools/validate.py  and publish (see README.md). Nothing else to edit.
+All motions here are original."""
+import json, os, hashlib, datetime, glob, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import dsl
+from dsl import renderer_for
+OUT = os.path.join(HERE, '..', 'motions')
+BUNDLE = os.path.join(HERE, '..', 'app-bundle')
+IN_CATS = ["fade", "zoom", "slide", "spin", "3d", "reveal", "bounce", "glitch", "kids"]
+COMBO_CATS = ["loop", "kenburns"]
 
-OUT = os.path.join(os.path.dirname(__file__), '..', 'motions')
-P = []
-def m(id, name, kind, cat, tags, tracks=None, waves=None, kids=False, wipe=None, anchor=None, blur=False, targets=None, added=None):
-    d = {"format": 1, "id": id, "name": name, "kind": kind, "category": cat, "tags": tags, "renderer": 1, "tracks": tracks or {}}
-    if waves: d["waves"] = waves
-    if kids: d["kids"] = True
-    if wipe: d["wipe"] = wipe
-    if anchor: d["anchor"] = anchor
-    if blur: d["motionBlur"] = True
-    if targets: d["targets"] = targets
-    if anchor or "rgb" in d["tracks"] or any(w.get("shape") == "noise" or w["ch"] == "rgb" for w in (waves or [])): d["renderer"] = 2
-    d["_added"] = added or "2026-11-04"
-    P.append(d)
-def k(*pairs, e="outCubic"):  # k((0,a),(1,b)) -> keyframes with ease on every segment
-    return [[t, v, e] if i < len(pairs) - 1 else [t, v] for i, (t, v) in enumerate(pairs)]
-def kk(*trip):  # explicit [t, v, ease]
-    return [list(x) for x in trip]
-def w(ch, amp, freq, shape="sin", env="none", phase=0): return {"ch": ch, "amp": amp, "freq": freq, "phase": phase, "shape": shape, "env": env}
-A = lambda e="outCubic", f=.5: k((0, 0), (f, 1), e=e)  # alpha in
-
-D = {"l": (1, 0), "r": (-1, 0), "u": (0, 1), "d": (0, -1)}
-DN = {"l": "left", "r": "right", "u": "up", "d": "down"}
-
-# ---------------- cinematic (In) ----------------
-for d, (x, y) in D.items():
-    m(f"glide_{d}", f"Glide {DN[d]}", "in", "cinematic", ["glide", "slide", "smooth", DN[d]],
-      {"tx": k((0, .35 * x), (1, 0), e="outQuint"), "ty": k((0, .35 * y), (1, 0), e="outQuint"), "alpha": A()})
-    m(f"whip_{d}", f"Whip pan {DN[d]}", "in", "cinematic", ["whip", "pan", "fast", "transition", DN[d]],
-      {"tx": k((0, 1.1 * x), (1, 0), e="outExpo"), "ty": k((0, 1.1 * y), (1, 0), e="outExpo"), "blur": k((0, 1), (.6, 0), e="outCubic")}, blur=True)
-m("parallax_push", "Parallax push", "in", "cinematic", ["parallax", "push", "depth", "zoom"], {"s": k((0, 1.3), (1, 1), e="outQuint"), "ty": k((0, .08), (1, 0)), "blur": k((0, .6), (.7, 0)), "alpha": A()})
-m("dolly_zoom", "Dolly zoom", "in", "cinematic", ["dolly", "vertigo", "zoom", "3d"], {"s": k((0, 1.5), (1, 1), e="inOutCubic"), "rx": k((0, 8), (1, 0), e="inOutCubic")})
-m("light_leak", "Light leak flash", "in", "cinematic", ["flash", "light", "leak", "glow"], {"alpha": kk((0, 0, "outQuad"), (.12, 1, "inQuad"), (.25, .55, "outCubic"), (1, 1)), "s": k((0, 1.06), (1, 1))})
-m("cine_rise", "Cinematic rise", "in", "cinematic", ["rise", "up", "title", "epic"], {"ty": k((0, .15), (1, 0), e="outQuint"), "s": k((0, 1.08), (1, 1), e="outQuint"), "alpha": A()})
-m("lens_focus", "Lens focus", "in", "cinematic", ["focus", "blur", "lens", "rack"], {"blur": k((0, 1), (1, 0), e="outCubic"), "s": k((0, 1.1), (1, 1))})
-m("crane_down", "Crane down", "in", "cinematic", ["crane", "camera", "down", "tilt"], {"ty": k((0, -.25), (1, 0), e="inOutCubic"), "rx": k((0, -14), (1, 0), e="inOutCubic"), "alpha": A()})
-m("crane_up", "Crane up", "in", "cinematic", ["crane", "camera", "up", "tilt"], {"ty": k((0, .25), (1, 0), e="inOutCubic"), "rx": k((0, 14), (1, 0), e="inOutCubic"), "alpha": A()})
-m("fade_black", "Fade from black", "in", "cinematic", ["fade", "black", "dip"], {"alpha": k((0, 0), (1, 1), e="inOutSine")})
-m("epic_reveal", "Epic reveal", "in", "cinematic", ["reveal", "epic", "trailer", "zoom"], {"s": k((0, 1.6), (1, 1), e="outExpo"), "blur": k((0, .8), (.5, 0)), "alpha": A("outQuad", .3)}, blur=True)
-m("letterbox_open", "Letterbox open", "in", "cinematic", ["wipe", "reveal", "cinema"], {"reveal": k((0, 0), (1, 1), e="inOutCubic"), "s": k((0, 1.05), (1, 1))}, wipe=[0, 1])
-m("orbit_in", "Orbit in", "in", "cinematic", ["orbit", "3d", "rotate"], {"ry": k((0, -40), (1, 0), e="outQuint"), "tx": k((0, .3), (1, 0), e="outQuint"), "alpha": A()})
-m("slow_reveal_l", "Slow reveal left", "in", "cinematic", ["wipe", "reveal", "slow"], {"reveal": k((0, 0), (1, 1), e="inOutSine")}, wipe=[-1, 0])
-m("slow_reveal_r", "Slow reveal right", "in", "cinematic", ["wipe", "reveal", "slow"], {"reveal": k((0, 0), (1, 1), e="inOutSine")}, wipe=[1, 0])
-m("film_drop", "Film drop", "in", "cinematic", ["drop", "film", "vintage"], {"ty": kk((0, -.08, "outCubic"), (.5, .01, "inOutSine"), (1, 0)), "alpha": kk((0, 0, "hold"), (.1, .7, "hold"), (.18, .3, "hold"), (.26, 1, "linear"), (1, 1))})
-
-# ---------------- social (In) ----------------
-m("snap_zoom", "Snap zoom", "in", "social", ["snap", "zoom", "punch", "fast", "tiktok"], {"s": k((0, 2), (1, 1), e="outExpo")}, blur=True)
-m("snap_zoom_out", "Snap zoom out", "in", "social", ["snap", "zoom", "fast"], {"s": k((0, .4), (1, 1), e="outExpo"), "alpha": A("outQuad", .2)})
-m("glitch_in", "Glitch", "in", "social", ["glitch", "rgb", "digital", "error"], {"rgb": kk((0, 1, "hold"), (.2, .3, "hold"), (.35, .9, "hold"), (.55, .2, "outCubic"), (1, 0)), "alpha": A("hold", .1)},
-  waves=[w("tx", .04, 9, "noise", "fadeOut", 3), w("ty", .015, 7, "noise", "fadeOut", 9)])
-m("rgb_split_in", "RGB split", "in", "social", ["rgb", "split", "chromatic", "glitch"], {"rgb": k((0, 1), (1, 0), e="outCubic"), "s": k((0, 1.1), (1, 1))})
-m("beat_bounce", "Beat bounce", "in", "social", ["beat", "bounce", "music", "pop"], {"s": kk((0, .6, "outQuad"), (.35, 1.15, "inOutQuad"), (.6, .95, "inOutQuad"), (.8, 1.03, "inOutQuad"), (1, 1)), "alpha": A("outQuad", .2)})
-m("punch_in", "Punch in", "in", "social", ["punch", "zoom", "impact"], {"s": kk((0, 1.25, "outExpo"), (.4, .97, "outCubic"), (1, 1))})
-m("swipe_up", "Swipe up", "in", "social", ["swipe", "up", "story"], {"ty": k((0, 1), (1, 0), e="outExpo"), "s": k((0, .9), (1, 1), e="outExpo")}, blur=True)
-m("swipe_down", "Swipe down", "in", "social", ["swipe", "down", "story"], {"ty": k((0, -1), (1, 0), e="outExpo"), "s": k((0, .9), (1, 1), e="outExpo")}, blur=True)
-m("flash_pop", "Flash pop", "in", "social", ["flash", "pop", "beat"], {"alpha": kk((0, 0, "hold"), (.08, 1, "hold"), (.16, .2, "outCubic"), (1, 1)), "s": k((0, 1.2), (1, 1), e="outExpo")})
-m("shake_in2", "Impact shake", "in", "social", ["shake", "impact", "hit"], {"s": k((0, 1.15), (.5, 1), e="outCubic")}, waves=[w("tx", .05, 8, "sin", "fadeOut"), w("rot", 3, 6, "sin", "fadeOut", .25)])
-m("zoom_twist", "Zoom twist", "in", "social", ["zoom", "twist", "rotate", "spin"], {"s": k((0, 1.8), (1, 1), e="outExpo"), "rot": k((0, -30), (1, 0), e="outExpo")})
-m("stretch_in", "Stretch", "in", "social", ["stretch", "squash", "elastic"], {"sx": kk((0, 2.2, "outBack"), (1, 1)), "sy": kk((0, .3, "outBack"), (1, 1)), "alpha": A("outQuad", .2)})
-m("vhs_in", "VHS", "in", "social", ["vhs", "retro", "glitch", "rgb"], {"rgb": k((0, .8), (1, 0)), "alpha": kk((0, 0, "hold"), (.1, .6, "hold"), (.2, .2, "hold"), (.3, 1, "linear"), (1, 1))}, waves=[w("ty", .02, 12, "noise", "fadeOut", 5)])
-m("strobe_in", "Strobe", "in", "social", ["strobe", "flash", "party"], {"alpha": kk((0, 0, "hold"), (.1, 1, "hold"), (.2, 0, "hold"), (.3, 1, "hold"), (.4, 0, "hold"), (.5, 1, "linear"), (1, 1))})
-m("spin_snap", "Spin snap", "in", "social", ["spin", "snap", "rotate"], {"rot": k((0, 180), (1, 0), e="outExpo"), "s": k((0, .3), (1, 1), e="outExpo")}, blur=True)
-m("slide_blur_l", "Speed slide left", "in", "social", ["slide", "speed", "blur"], {"tx": k((0, .6), (1, 0), e="outExpo"), "blur": k((0, 1), (.5, 0))}, blur=True)
-m("slide_blur_r", "Speed slide right", "in", "social", ["slide", "speed", "blur"], {"tx": k((0, -.6), (1, 0), e="outExpo"), "blur": k((0, 1), (.5, 0))}, blur=True)
-m("drop_hit", "Drop hit", "in", "social", ["drop", "hit", "bass"], {"ty": k((0, -.4), (1, 0), e="outBounce"), "s": kk((0, 1, "linear"), (.35, 1, "outQuad"), (.45, 1.08, "outCubic"), (1, 1))})
-m("zoom_glitch", "Zoom glitch", "in", "social", ["zoom", "glitch", "rgb"], {"s": k((0, 1.5), (1, 1), e="outExpo"), "rgb": k((0, 1), (.6, 0))}, waves=[w("tx", .03, 10, "noise", "fadeOut", 1)])
-
-# ---------------- elegant (In) ----------------
-m("soft_rise", "Soft rise", "in", "elegant", ["soft", "rise", "gentle", "wedding"], {"ty": k((0, .06), (1, 0), e="inOutSine"), "alpha": k((0, 0), (1, 1), e="inOutSine")})
-m("blur_dissolve", "Blur dissolve", "in", "elegant", ["blur", "dissolve", "dreamy"], {"blur": k((0, 1), (1, 0), e="inOutSine"), "alpha": k((0, 0), (.7, 1), e="inOutSine")})
-m("luxury_zoom", "Luxury slow zoom", "in", "elegant", ["luxury", "zoom", "slow", "premium"], {"s": k((0, 1.15), (1, 1), e="inOutSine"), "alpha": k((0, 0), (.6, 1), e="inOutSine")})
-m("silk_l", "Silk left", "in", "elegant", ["silk", "slide", "smooth"], {"tx": k((0, .12), (1, 0), e="inOutSine"), "alpha": k((0, 0), (1, 1), e="inOutSine")})
-m("silk_r", "Silk right", "in", "elegant", ["silk", "slide", "smooth"], {"tx": k((0, -.12), (1, 0), e="inOutSine"), "alpha": k((0, 0), (1, 1), e="inOutSine")})
-m("petal", "Petal", "in", "elegant", ["petal", "float", "romantic"], {"rot": k((0, 8), (1, 0), e="inOutSine"), "ty": k((0, .08), (1, 0), e="inOutSine"), "alpha": A("inOutSine", .8)})
-m("drift_in", "Drift", "in", "elegant", ["drift", "float", "calm"], {"tx": k((0, .05), (1, 0), e="outCubic"), "ty": k((0, -.05), (1, 0), e="outCubic"), "s": k((0, 1.05), (1, 1)), "alpha": A()})
-m("haze", "Haze", "in", "elegant", ["haze", "fog", "dreamy", "blur"], {"blur": k((0, .7), (1, 0), e="outCubic"), "s": k((0, .95), (1, 1)), "alpha": A("inOutSine", .9)})
-m("bloom", "Bloom", "in", "elegant", ["bloom", "grow", "flower"], {"s": k((0, .85), (1, 1), e="outBack"), "alpha": A("outCubic", .5), "blur": k((0, .4), (.6, 0))})
-m("curtain", "Curtain", "in", "elegant", ["curtain", "wipe", "reveal"], {"reveal": k((0, 0), (1, 1), e="inOutCubic"), "ty": k((0, .03), (1, 0))}, wipe=[0, -1])
-m("veil", "Veil", "in", "elegant", ["veil", "fade", "wedding"], {"alpha": k((0, 0), (1, 1), e="inOutSine"), "blur": k((0, .5), (1, 0), e="inOutSine"), "s": k((0, 1.03), (1, 1))})
-m("grace_tilt", "Grace tilt", "in", "elegant", ["tilt", "3d", "gentle"], {"rx": k((0, 20), (1, 0), e="inOutSine"), "alpha": A("inOutSine", .7)})
-m("glow_fade", "Glow fade", "in", "elegant", ["glow", "fade", "light"], {"alpha": kk((0, 0, "outCubic"), (.4, .8, "inOutSine"), (1, 1)), "blur": k((0, .6), (.8, 0)), "s": k((0, 1.04), (1, 1))})
-m("pearl_pop", "Pearl pop", "in", "elegant", ["pop", "soft", "scale"], {"s": k((0, .9), (1, 1), e="outBack"), "alpha": A("outCubic", .4)})
-
-# ---------------- 3D (In) ----------------
-for d, (x, y) in D.items():
-    if x: m(f"cube_{d}", f"Cube {DN[d]}", "in", "3d", ["cube", "3d", "rotate", DN[d]], {"ry": k((0, -80 * x), (1, 0), e="outCubic"), "s": kk((0, .85, "outCubic"), (1, 1))}, anchor=[-.5 * x, 0])
-    else: m(f"cube_{d}", f"Cube {DN[d]}", "in", "3d", ["cube", "3d", "rotate", DN[d]], {"rx": k((0, 80 * y), (1, 0), e="outCubic"), "s": kk((0, .85, "outCubic"), (1, 1))}, anchor=[0, .5 * y])
-m("card_swing", "Card swing", "in", "3d", ["card", "swing", "hinge"], {"rx": k((0, -85), (1, 0), e="outElastic")}, anchor=[0, -.5])
-m("card_swing_side", "Card swing side", "in", "3d", ["card", "swing", "hinge"], {"ry": k((0, 85), (1, 0), e="outElastic")}, anchor=[-.5, 0])
-m("page_turn", "Page turn", "in", "3d", ["page", "book", "turn", "flip"], {"ry": k((0, -100), (1, 0), e="inOutCubic"), "alpha": kk((0, 0, "hold"), (.05, 1, "linear"), (1, 1))}, anchor=[-.5, 0])
-m("page_turn_r", "Page turn back", "in", "3d", ["page", "book", "turn", "flip"], {"ry": k((0, 100), (1, 0), e="inOutCubic"), "alpha": kk((0, 0, "hold"), (.05, 1, "linear"), (1, 1))}, anchor=[.5, 0])
-m("flip_y3d", "Vertical flip", "in", "3d", ["flip", "3d", "vertical"], {"rx": k((0, 90), (1, 0), e="outBack")})
-m("tumble", "Tumble", "in", "3d", ["tumble", "3d", "roll"], {"rx": k((0, 60), (1, 0), e="outCubic"), "ry": k((0, -45), (1, 0), e="outCubic"), "rot": k((0, 20), (1, 0)), "alpha": A()})
-m("swivel", "Swivel", "in", "3d", ["swivel", "3d", "turn"], {"ry": k((0, -60), (1, 0), e="outBack"), "tx": k((0, -.15), (1, 0))})
-m("fold_down", "Fold down", "in", "3d", ["fold", "3d", "paper"], {"rx": k((0, -90), (1, 0), e="outBounce")}, anchor=[0, -.5])
-m("fold_up", "Fold up", "in", "3d", ["fold", "3d", "paper"], {"rx": k((0, 90), (1, 0), e="outBounce")}, anchor=[0, .5])
-m("portal", "Portal", "in", "3d", ["portal", "3d", "zoom", "spin"], {"s": k((0, .1), (1, 1), e="outQuint"), "ry": k((0, 70), (1, 0), e="outQuint"), "rot": k((0, -90), (1, 0), e="outQuint")})
-m("deck_deal", "Deal card", "in", "3d", ["card", "deal", "slide", "3d"], {"tx": k((0, .8), (1, 0), e="outQuint"), "rot": k((0, 25), (1, 0), e="outQuint"), "rx": k((0, 30), (1, 0), e="outQuint")})
-m("billboard", "Billboard", "in", "3d", ["billboard", "rotate", "3d", "sign"], {"ry": kk((0, 180, "outCubic"), (1, 0)), "alpha": kk((0, 0, "hold"), (.5, 1, "linear"), (1, 1))})
-m("door_slam", "Door slam", "in", "3d", ["door", "3d", "hinge", "slam"], {"ry": k((0, -100), (1, 0), e="outBounce")}, anchor=[-.5, 0])
-
-# ---------------- kids (In) ----------------
-m("boing_boing", "Boing boing", "in", "kids", ["boing", "bounce", "spring", "fun"], {"ty": k((0, -.7), (1, 0), e="outBounce"), "sy": kk((0, 1.3, "linear"), (.35, 1.3, "outElastic"), (1, 1)), "sx": kk((0, .8, "linear"), (.35, .8, "outElastic"), (1, 1))}, kids=True)
-m("sneeze", "Sneeze", "in", "kids", ["sneeze", "funny", "shake"], {"s": kk((0, .9, "inQuad"), (.4, 1.1, "outExpo"), (.55, .95, "outCubic"), (1, 1))}, waves=[w("tx", .03, 6, "sin", "fadeOut")], kids=True)
-m("hop_in", "Hop", "in", "kids", ["hop", "jump", "bunny"], {"tx": k((0, .6), (1, 0), e="linear")}, waves=[w("ty", -.12, 3, "abs", "fadeOut")], kids=True)
-m("rocket_launch", "Rocket launch", "in", "kids", ["rocket", "space", "launch"], {"ty": k((0, 1.3), (1, 0), e="outBack"), "sy": k((0, 1.6), (1, 1), e="outBack"), "sx": k((0, .6), (1, 1), e="outBack")}, waves=[w("tx", .01, 15, "sin", "fadeOut")], kids=True, blur=True)
-m("gumball", "Gumball", "in", "kids", ["gum", "bubble", "pop"], {"s": k((0, 0), (1, 1), e="outElastic")}, kids=True)
-m("silly_spin", "Silly spin", "in", "kids", ["spin", "silly", "dizzy"], {"rot": k((0, 540), (1, 0), e="outBack"), "s": k((0, .2), (1, 1), e="outBack")}, kids=True)
-m("wiggle_worm", "Wiggle worm", "in", "kids", ["wiggle", "worm", "funny"], {"tx": k((0, -.5), (1, 0))}, waves=[w("rot", 15, 4, "sin", "fadeOut"), w("sy", .15, 4, "sin", "fadeOut", .25)], kids=True)
-m("trampoline", "Trampoline", "in", "kids", ["trampoline", "jump", "bounce"], {"ty": kk((0, .6, "outQuad"), (.3, -.3, "inQuad"), (.6, 0, "outQuad"), (.75, -.08, "inQuad"), (.9, 0, "linear"), (1, 0)), "sy": kk((0, 1, "linear"), (.58, 1, "outQuad"), (.62, .8, "outElastic"), (1, 1))}, kids=True)
-m("magic_poof", "Magic poof", "in", "kids", ["magic", "poof", "sparkle", "appear"], {"s": kk((0, 0, "outBack"), (.5, 1.2, "inOutQuad"), (1, 1)), "blur": k((0, 1), (.4, 0)), "rot": k((0, -45), (1, 0), e="outBack")}, kids=True)
-m("frog_jump", "Frog jump", "in", "kids", ["frog", "jump", "animal"], {"tx": k((0, -.8), (1, 0), e="outCubic"), "ty": kk((0, .3, "outQuad"), (.5, -.25, "inQuad"), (1, 0)), "rot": k((0, -20), (1, 0))}, kids=True)
-m("jack_box", "Jack in the box", "in", "kids", ["surprise", "box", "spring", "pop"], {"ty": k((0, .6), (1, 0), e="outElastic"), "sy": k((0, .2), (1, 1), e="outElastic")}, kids=True, anchor=[0, .5])
-m("cartoon_squash", "Cartoon squash", "in", "kids", ["squash", "stretch", "cartoon"], {"ty": kk((0, -1, "inQuad"), (.45, 0, "linear"), (1, 0)), "sy": kk((0, 1.3, "linear"), (.45, 1.3, "linear"), (.5, .65, "outElastic"), (1, 1)), "sx": kk((0, .8, "linear"), (.45, .8, "linear"), (.5, 1.3, "outElastic"), (1, 1))}, kids=True)
-m("balloon_float", "Balloon float", "in", "kids", ["balloon", "float", "party"], {"ty": k((0, 1), (1, 0), e="outCubic")}, waves=[w("rot", 8, 2, "sin", "fadeOut"), w("tx", .03, 2, "sin", "fadeOut", .25)], kids=True)
-m("teleport", "Teleport", "in", "kids", ["teleport", "zap", "space"], {"sx": kk((0, .05, "outExpo"), (.6, 1.1, "outCubic"), (1, 1)), "sy": kk((0, 3, "outExpo"), (.6, .9, "outCubic"), (1, 1)), "rgb": k((0, 1), (.6, 0))}, kids=True)
-m("snowball", "Snowball", "in", "kids", ["snow", "roll", "winter"], {"tx": k((0, 1), (1, 0), e="outCubic"), "rot": k((0, 360), (1, 0), e="outCubic"), "s": k((0, .3), (1, 1), e="outCubic")}, kids=True)
-m("puppy_peek", "Puppy peek", "in", "kids", ["peek", "hide", "cute"], {"ty": kk((0, .7, "outBack"), (.4, .25, "linear"), (.6, .25, "outBack"), (1, 0)), "rot": kk((0, 0, "linear"), (.4, 0, "inOutSine"), (.5, 10, "inOutSine"), (.6, 0, "linear"), (1, 0))}, kids=True)
-m("unicorn_dash", "Unicorn dash", "in", "kids", ["unicorn", "dash", "rainbow", "magic"], {"tx": k((0, 1.2), (1, 0), e="outBack"), "rgb": k((0, .7), (.7, 0))}, waves=[w("ty", -.05, 4, "abs", "fadeOut")], kids=True)
-m("dino_stomp", "Dino stomp", "in", "kids", ["dinosaur", "stomp", "shake"], {"ty": k((0, -.8), (.5, 0), e="inQuad")}, waves=[w("ty", .03, 8, "sin", "fadeOut"), w("rot", 2, 7, "sin", "fadeOut")], kids=True)
-
-# ---------------- camera / loop (Combo) ----------------
-L = "combo"
-m("handheld", "Handheld", L, "camera", ["handheld", "camera", "shake", "real"], {"s": [[0, 1.06]]}, waves=[w("tx", .012, 3, "noise", "none", 1), w("ty", .01, 2.5, "noise", "none", 7), w("rot", .8, 2, "noise", "none", 4)])
-m("handheld_walk", "Walking cam", L, "camera", ["walk", "handheld", "vlog", "camera"], {"s": [[0, 1.08]]}, waves=[w("ty", .015, 6, "abs"), w("tx", .01, 3, "sin"), w("rot", 1, 3, "noise", "none", 2)])
-m("earthquake", "Earthquake", L, "camera", ["earthquake", "shake", "strong"], {"s": [[0, 1.1]]}, waves=[w("tx", .03, 14, "noise", "none", 2), w("ty", .03, 12, "noise", "none", 5), w("rot", 2, 9, "noise", "none", 8)])
-m("gentle_shake", "Gentle shake", L, "camera", ["shake", "subtle"], {"s": [[0, 1.04]]}, waves=[w("tx", .006, 8, "noise", "none", 3), w("ty", .006, 7, "noise", "none", 6)])
-m("zoom_punch_loop", "Zoom punch", L, "camera", ["zoom", "punch", "beat"], {}, waves=[w("s", .12, 4, "pulse")])
-m("beat_pulse_100", "Beat pulse 100", L, "camera", ["beat", "pulse", "music", "bpm"], {}, waves=[w("s", .06, 6, "pulse")])
-m("beat_pulse_120", "Beat pulse 120", L, "camera", ["beat", "pulse", "music", "bpm"], {}, waves=[w("s", .06, 8, "pulse")])
-m("beat_pulse_140", "Beat pulse 140", L, "camera", ["beat", "pulse", "music", "bpm"], {}, waves=[w("s", .06, 10, "pulse")])
-m("bass_drop", "Bass drop", L, "camera", ["bass", "beat", "shake", "rgb"], {}, waves=[w("s", .08, 6, "pulse"), w("rgb", .6, 6, "pulse"), w("tx", .01, 6, "pulse", "none", .05)])
-m("drone_orbit", "Drone orbit", L, "camera", ["drone", "orbit", "3d"], {"s": [[0, 1.1]]}, waves=[w("ry", 10, 1, "sin"), w("tx", .03, 1, "sin", "none", .25)])
-m("dolly_creep", "Dolly creep", L, "camera", ["dolly", "push", "slow", "zoom"], {"s": k((0, 1), (1, 1.15), e="linear")})
-m("dolly_pull", "Dolly pull", L, "camera", ["dolly", "pull", "slow", "zoom"], {"s": k((0, 1.15), (1, 1), e="linear")})
-m("glitch_loop", "Glitch loop", L, "social", ["glitch", "rgb", "loop"], {"s": [[0, 1.03]]}, waves=[w("rgb", .7, 5, "pulse"), w("tx", .015, 5, "noise", "none", 11)])
-m("neon_flicker", "Neon flicker", L, "social", ["neon", "flicker", "light"], {"alpha": [[0, .85]]}, waves=[w("alpha", .15, 7, "square")])
-m("vibe_sway", "Vibe sway", L, "social", ["sway", "vibe", "music"], {}, waves=[w("rot", 3, 2, "sin"), w("s", .03, 4, "cos01")])
-m("orbit_loop", "Orbit", L, "loop", ["orbit", "circle", "loop"], {"s": [[0, 1.08]]}, waves=[w("tx", .025, 1, "sin"), w("ty", .025, 1, "sin", "none", .25)])
-m("pendulum", "Pendulum", L, "loop", ["pendulum", "swing", "clock"], {}, waves=[w("rot", 10, 2, "sin")], anchor=[0, -.5])
-m("float_3d", "Float 3D", L, "loop", ["float", "3d", "dreamy"], {"s": [[0, 1.06]]}, waves=[w("rx", 6, 1, "sin"), w("ry", 6, 1, "sin", "none", .25), w("ty", .015, 1, "sin")])
-m("breathe_glow", "Breathe glow", L, "elegant", ["breathe", "glow", "calm"], {}, waves=[w("s", .03, 2, "cos01"), w("blur", .15, 2, "cos01")])
-m("tilt_shift_loop", "Rocking chair", L, "loop", ["rock", "tilt", "slow"], {"s": [[0, 1.05]]}, waves=[w("rot", 2.5, 1.5, "sin")], anchor=[0, .5])
-m("jiggle", "Jiggle", L, "kids", ["jiggle", "jelly", "funny"], {}, waves=[w("sx", .05, 6, "sin"), w("sy", -.05, 6, "sin")], kids=True)
-m("hiccup", "Hiccup", L, "kids", ["hiccup", "jump", "funny"], {}, waves=[w("ty", -.05, 3, "pulse"), w("s", .05, 3, "pulse")], kids=True)
-m("happy_dance", "Happy dance", L, "kids", ["dance", "happy", "party"], {}, waves=[w("rot", 10, 4, "sin"), w("ty", -.04, 8, "abs")], kids=True)
-m("tick_tock", "Tick tock", L, "kids", ["clock", "tick", "swing"], {}, waves=[w("rot", 8, 4, "square")], kids=True, anchor=[0, .5])
-m("bubble_float", "Bubble float", L, "kids", ["bubble", "float", "underwater"], {"s": [[0, 1.05]]}, waves=[w("ty", .02, 1.5, "sin"), w("sx", .03, 3, "sin"), w("sy", -.03, 3, "sin")], kids=True)
-
-# ---------------- Ken Burns (photos) ----------------
-KB = [("kb_zoom_in", "Zoom in", 1, 1.2, 0, 0, 0, 0), ("kb_zoom_out", "Zoom out", 1.2, 1, 0, 0, 0, 0),
-      ("kb_pan_l", "Pan left", 1.15, 1.15, .05, -.05, 0, 0), ("kb_pan_r", "Pan right", 1.15, 1.15, -.05, .05, 0, 0),
-      ("kb_pan_u", "Pan up", 1.15, 1.15, 0, 0, .05, -.05), ("kb_pan_d", "Pan down", 1.15, 1.15, 0, 0, -.05, .05),
-      ("kb_tl", "Into top-left", 1, 1.2, 0, .06, 0, .06), ("kb_tr", "Into top-right", 1, 1.2, 0, -.06, 0, .06),
-      ("kb_bl", "Into bottom-left", 1, 1.2, 0, .06, 0, -.06), ("kb_br", "Into bottom-right", 1, 1.2, 0, -.06, 0, -.06),
-      ("kb_drift_out", "Drift out", 1.25, 1.05, -.04, .03, .03, -.02), ("kb_reveal", "Slow reveal", 1.3, 1.0, 0, 0, .05, 0)]
-for id, name, s0, s1, x0, x1, y0, y1 in KB:
-    t = {"s": k((0, s0), (1, s1), e="inOutSine")}
-    if x0 or x1: t["tx"] = k((0, x0), (1, x1), e="inOutSine")
-    if y0 or y1: t["ty"] = k((0, y0), (1, y1), e="inOutSine")
-    m(id, "Ken Burns " + name.lower(), L, "kenburns", ["ken burns", "photo", "pan", "zoom", "slideshow"], t)
-
+def load_library():
+    """Returns [(preset, core, added)]. Order: frozen legacy motions, then batches in file-name order (a later id replaces an earlier one)."""
+    lib = {}
+    for p in json.load(open(os.path.join(HERE, "legacy_kept.json"))):
+        p = dict(p); p["format"] = 1; p["renderer"] = renderer_for(p)
+        lib[p["id"]] = (p, True, "2026-11-04")
+    for f in sorted(glob.glob(os.path.join(HERE, "batches", "*.py"))):
+        dsl.reset(); env = {}
+        exec(compile(open(f).read(), f, "exec"), env)
+        core = bool(env.get("CORE", False)); added = env.get("ADDED", "2026-12-06")
+        for p in dsl.REG:
+            p = dict(p); p.pop("_added", None); lib[p["id"]] = (p, core, added)
+    return list(lib.values())
 
 # ================= TRANSITIONS (kind "transition"): the outgoing clip A animates away over the incoming B =================
 T = []
@@ -241,38 +102,52 @@ t("rocket_up", "Rocket up", "kids", ["rocket", "up", "space"], {"ty": lin(0, -1.
 t("jelly_wobble", "Jelly wobble", "kids", ["jelly", "wobble", "squish"], {"sx": [[0, 1, "inOutSine"], [.25, 1.2, "inOutSine"], [.5, .8, "inOutSine"], [.75, 1.3, "inQuad"], [1, 0]], "sy": [[0, 1, "inOutSine"], [.25, .8, "inOutSine"], [.5, 1.2, "inOutSine"], [.75, .7, "inQuad"], [1, 0]]}, kids=True)
 t("rainbow_wipe", "Rainbow wipe", "kids", ["rainbow", "wipe", "colour"], {"reveal": [[0, 1, "inOutCubic"], [1, 0]], "flash": [[0, 0, "linear"], [.5, .35, "linear"], [1, 0]]}, kids=True, wipe=[1, 0], flash="#A66BFF")
 
+def entry(p, folder, added, core=False, batch=None):
+    body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
+    e = {"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),
+         "renderer": p["renderer"], "file": folder + "/" + p["id"] + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": added}
+    return body, e
+
 def main():
-    d = os.path.join(OUT, "presets"); os.makedirs(d, exist_ok=True)
-    ids = set(); entries = []
-    hand = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(d, "*.json"))} - {p["id"] for p in P}
-    for p in P:
+    d = os.path.join(OUT, "presets"); td = os.path.join(OUT, "transitions")
+    os.makedirs(d, exist_ok=True); os.makedirs(td, exist_ok=True); os.makedirs(BUNDLE, exist_ok=True)
+    lib = load_library()
+    ids = set(); entries = []; keep = set(); core = []
+    for p, is_core, added in lib:
         assert p["id"] not in ids, p["id"]; ids.add(p["id"])
-        added = p.pop("_added")
-        body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
-        open(os.path.join(d, p["id"] + ".json"), "wb").write(body)
-        entries.append({"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),
-                        "renderer": p["renderer"], "file": "presets/" + p["id"] + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": added})
-    for h in sorted(hand):  # hand-written presets dropped into the folder
-        body = open(os.path.join(d, h + ".json"), "rb").read(); p = json.loads(body)
-        entries.append({"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p.get("category", "basic"), "tags": p.get("tags", []), "kids": p.get("kids", False),
-                        "renderer": p.get("renderer", 1), "file": "presets/" + h + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": p.get("added", "2026-11-04")})
-    td = os.path.join(OUT, "transitions"); os.makedirs(td, exist_ok=True)
-    tentries = []
+        p = dict(p, renderer=renderer_for(p))
+        body, e = entry(p, "presets", added)
+        open(os.path.join(d, p["id"] + ".json"), "wb").write(body); keep.add(p["id"] + ".json")
+        e["core"] = is_core
+        entries.append(e)
+        if is_core: core.append(p)
+    for f in os.listdir(d):  # a motion removed from the library disappears from the catalog and the folder
+        if f not in keep: os.remove(os.path.join(d, f))
+    tentries = []; tkeep = set()
     for p in T:
         assert p["id"] not in ids, p["id"]; ids.add(p["id"])
         added = p.pop("_added")
-        body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
-        open(os.path.join(td, p["id"] + ".json"), "wb").write(body)
-        tentries.append({"id": p["id"], "name": p["name"], "kind": "transition", "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),
-                         "renderer": p["renderer"], "file": "transitions/" + p["id"] + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": added})
+        body, e = entry(p, "transitions", added)
+        open(os.path.join(td, p["id"] + ".json"), "wb").write(body); tkeep.add(p["id"] + ".json")
+        tentries.append(e)
+    for f in os.listdir(td):
+        if f not in tkeep: os.remove(os.path.join(td, f))
+    aliases = json.load(open(os.path.join(HERE, "aliases.json")))
+    mids = {e["id"] for e in entries}
+    for a, b in aliases.items(): assert a not in mids and b in mids, (a, b)
     old = {}
     try: old = json.load(open(os.path.join(OUT, "catalog.json")))
     except Exception: pass
     version = old.get("version", 0) + (1 if [e["sha256"] for e in old.get("motions", []) + old.get("transitions", [])] != [e["sha256"] for e in entries + tentries] else 0)
-    cats = ["cinematic", "social", "elegant", "3d", "camera", "loop", "kenburns", "kids"]
+    cats = IN_CATS + COMBO_CATS
     cat = {"schema": 1, "version": max(version, 1), "updated": datetime.date.today().isoformat(), "minRenderer": 1, "categories": cats, "motions": entries,
+           "aliases": dict(sorted(aliases.items())),   # retired id -> the motion that replaces it (saved projects keep working)
            "transitionCategories": ["basic", "slide", "mask", "zoom", "3d", "glitch", "light", "kids"], "transitions": tentries}
     json.dump(cat, open(os.path.join(OUT, "catalog.json"), "w"), indent=1)
-    print(len(entries), "motions,", len(tentries), "transitions, catalog version", cat["version"])
+    # the offline set bundled inside the app: the core motions + the alias table
+    core.sort(key=lambda p: (p["kind"] != "in", (IN_CATS + COMBO_CATS).index(p["category"]), p["id"]))
+    json.dump({"presets": core, "aliases": dict(sorted(aliases.items()))}, open(os.path.join(BUNDLE, "builtin.json"), "w"), separators=(",", ":"), sort_keys=True)
+    n_in = sum(1 for e in entries if e["kind"] == "in"); n_co = len(entries) - n_in
+    print(len(entries), "motions (", n_in, "In,", n_co, "Combo ),", len(core), "bundled,", len(tentries), "transitions, catalog version", cat["version"])
 
 if __name__ == "__main__": main()

@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"sway","kind":"combo","name":"Sway","renderer":1,"tags":["sway","side","left right","drift","wave","ocean","boat"],"tracks":{"s":[[0,1.14]]},"waves":[{"amp":0.07,"ch":"tx","env":"none","freq":2,"phase":0,"shape":"sin"},{"amp":3,"ch":"rot","env":"none","freq":2,"phase":0.25,"shape":"sin"}]}

@@ -1,1 +1,0 @@
-{"category":"cinematic","format":1,"id":"light_leak","kind":"in","name":"Light leak flash","renderer":1,"tags":["flash","light","leak","glow"],"tracks":{"alpha":[[0,0,"outQuad"],[0.12,1,"inQuad"],[0.25,0.55,"outCubic"],[1,1]],"s":[[0,1.06,"outCubic"],[1,1]]}}

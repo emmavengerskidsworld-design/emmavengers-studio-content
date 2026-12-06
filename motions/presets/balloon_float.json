@@ -1,1 +1,0 @@
-{"category":"kids","format":1,"id":"balloon_float","kids":true,"kind":"in","name":"Balloon float","renderer":1,"tags":["balloon","float","party"],"tracks":{"ty":[[0,1,"outCubic"],[1,0]]},"waves":[{"amp":8,"ch":"rot","env":"fadeOut","freq":2,"phase":0,"shape":"sin"},{"amp":0.03,"ch":"tx","env":"fadeOut","freq":2,"phase":0.25,"shape":"sin"}]}

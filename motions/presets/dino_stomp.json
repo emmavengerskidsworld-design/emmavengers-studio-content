@@ -1,1 +1,0 @@
-{"category":"kids","format":1,"id":"dino_stomp","kids":true,"kind":"in","name":"Dino stomp","renderer":1,"tags":["dinosaur","stomp","shake"],"tracks":{"ty":[[0,-0.8,"inQuad"],[0.5,0]]},"waves":[{"amp":0.03,"ch":"ty","env":"fadeOut","freq":8,"phase":0,"shape":"sin"},{"amp":2,"ch":"rot","env":"fadeOut","freq":7,"phase":0,"shape":"sin"}]}

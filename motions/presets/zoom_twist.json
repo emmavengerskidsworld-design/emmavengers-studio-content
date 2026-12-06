@@ -1,1 +1,1 @@
-{"category":"social","format":1,"id":"zoom_twist","kind":"in","name":"Zoom twist","renderer":1,"tags":["zoom","twist","rotate","spin"],"tracks":{"rot":[[0,-30,"outExpo"],[1,0]],"s":[[0,1.8,"outExpo"],[1,1]]}}
+{"category":"spin","format":1,"id":"zoom_twist","kind":"in","name":"Zoom twist","renderer":1,"tags":["zoom","twist","spiral","rotate","spin","whirl","swirl","vortex"],"tracks":{"alpha":[[0,0,"outQuad"],[0.15,1]],"rot":[[0,-110,"outExpo"],[1,0]],"s":[[0,2.2,"outExpo"],[1,1]]}}

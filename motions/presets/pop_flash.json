@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"pop_flash","kind":"in","name":"Pop flash","renderer":3,"tags":["pop","flash","glow","burst","bright","sparkle","camera flash","shine"],"tracks":{"alpha":[[0,0,"outQuad"],[0.1,1]],"glow":[[0,0.9,"outCubic"],[0.8,0]],"s":[[0,0.4,"outBack"],[0.5,1.12,"inOutQuad"],[1,1]]}}

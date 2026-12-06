@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Validates motions/catalog.json and every preset (schema + safety + rest-pose rules). Exit 1 on any problem."""
 import json, os, sys, hashlib, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dsl import renderer_for
 R = os.path.join(os.path.dirname(__file__), '..', 'motions')
-EASES = set(json.load(open(os.path.join(R, 'schema.json')))['properties']['tracks']['patternProperties']['^(tx|ty|sx|sy|s|rot|rx|ry|alpha|blur|reveal|rgb)$']['items']['prefixItems'][2]['enum'])
-RANGE = {"tx": (-4, 4), "ty": (-4, 4), "sx": (-8, 8), "sy": (-8, 8), "s": (-8, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1), "reveal": (0, 1), "rgb": (0, 1)}
-REST = {"tx": 0, "ty": 0, "sx": 1, "sy": 1, "s": 1, "rot": 0, "rx": 0, "ry": 0, "alpha": 1, "blur": 0, "reveal": 1, "rgb": 0}
+EASES = set(json.load(open(os.path.join(R, 'schema.json')))['properties']['tracks']['patternProperties']['^(tx|ty|sx|sy|s|rot|rx|ry|alpha|blur|reveal|rgb|glow)$']['items']['prefixItems'][2]['enum'])
+RANGE = {"tx": (-4, 4), "ty": (-4, 4), "sx": (-8, 8), "sy": (-8, 8), "s": (-8, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1), "reveal": (0, 1), "rgb": (0, 1), "glow": (0, 1)}
+REST = {"tx": 0, "ty": 0, "sx": 1, "sy": 1, "s": 1, "rot": 0, "rx": 0, "ry": 0, "alpha": 1, "blur": 0, "reveal": 1, "rgb": 0, "glow": 0}
 errs = []
 def bad(m): errs.append(m)
 def check(p, where):
@@ -30,8 +32,10 @@ def check(p, where):
     for w in wv:
         if w.get("ch") not in RANGE or not (0 <= w.get("freq", 1) <= 60): bad(f"{where}: wave {w}")
         if p.get("kind") == "in" and w.get("env") not in ("fadeOut", "bell"): bad(f"{where}: In waves must fade out")
-    need = 2 if (p.get("anchor") or "rgb" in tr or any(w.get("shape") == "noise" for w in wv) or any(w.get("ch") == "rgb" for w in wv)) else 1
-    if p.get("renderer", 1) < need: bad(f"{where}: renderer should be >= {need}")
+    need = renderer_for(p)
+    if p.get("renderer", 1) != need: bad(f"{where}: renderer should be {need}")
+    if p.get("wipeShape") not in (None, "circle", "diamond", "splitx", "splity", "clock"): bad(f"{where}: wipeShape")
+    if len(p.get("tags", [])) > 16 or any(len(t) > 24 for t in p.get("tags", [])): bad(f"{where}: tags (max 16, 24 chars each)")
 cat = json.load(open(os.path.join(R, 'catalog.json')))
 if cat.get("schema") != 1: bad("catalog schema")
 seen = set()
@@ -44,6 +48,12 @@ for e in cat["motions"]:
     p = json.loads(body); check(p, e["file"])
     for f in ("kind", "renderer", "category"):
         if p.get(f, {"renderer": 1}.get(f)) != e[f]: bad(f"{e['id']}: {f} differs from catalog")
+ids = {e["id"] for e in cat["motions"]}
+for old, new in cat.get("aliases", {}).items():
+    if old in ids: bad(f"alias {old}: still exists as a motion")
+    if new not in ids: bad(f"alias {old} -> {new}: target missing")
+for e in cat["motions"]:
+    if e["category"] not in cat["categories"]: bad(f"{e['id']}: category {e['category']} not in catalog categories")
 TCH = {"tx": (-4, 4), "ty": (-4, 4), "s": (0, 8), "sx": (0, 8), "sy": (0, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1),
        "rgb": (0, 1), "reveal": (0, 1), "mask": (0, 1), "flash": (0, 1), "slice": (-1, 1), "ghost": (0, 1)}
 SHAPES = {"circle", "diamond", "heart", "star", "rect", "blinds", "bars", "clock", "diagonal"}
@@ -71,6 +81,10 @@ for e in cat.get("transitions", []):
             or end(tr, "s", 1) * min(end(tr, "sx", 1), end(tr, "sy", 1)) <= .05 or abs(end(tr, "ry", 0)) >= 89 or abs(end(tr, "rx", 0)) >= 89)
     if not gone: bad(f"{where}: clip A is still visible at the end")
 print(f"{len(cat.get('transitions', []))} transitions checked")
+import distinct
+dp, dw = distinct.check()
+for x in dp: bad(x)
+print(f"{len(dw)} close (not failing) pairs; run tools/distinct.py --report to list them")
 print(f"{len(cat['motions'])} presets checked, {len(errs)} problems")
 for x in errs: print(" -", x)
 sys.exit(1 if errs else 0)

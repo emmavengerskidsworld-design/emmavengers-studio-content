@@ -1,1 +1,1 @@
-{"category":"kids","format":1,"id":"magic_poof","kids":true,"kind":"in","name":"Magic poof","renderer":1,"tags":["magic","poof","sparkle","appear"],"tracks":{"blur":[[0,1,"outCubic"],[0.4,0]],"rot":[[0,-45,"outBack"],[1,0]],"s":[[0,0,"outBack"],[0.5,1.2,"inOutQuad"],[1,1]]}}
+{"category":"kids","format":1,"id":"magic_poof","kids":true,"kind":"in","name":"Magic poof","renderer":1,"tags":["magic","poof","sparkle","appear","puff"],"tracks":{"blur":[[0,1,"outCubic"],[0.4,0]],"rot":[[0,-45,"outBack"],[1,0]],"s":[[0,0,"outBack"],[0.5,1.2,"inOutQuad"],[1,1]]}}

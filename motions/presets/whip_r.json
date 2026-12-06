@@ -1,1 +1,1 @@
-{"category":"cinematic","format":1,"id":"whip_r","kind":"in","motionBlur":true,"name":"Whip pan right","renderer":1,"tags":["whip","pan","fast","transition","right"],"tracks":{"blur":[[0,1,"outCubic"],[0.6,0]],"tx":[[0,-1.1,"outExpo"],[1,0]],"ty":[[0,0.0,"outExpo"],[1,0]]}}
+{"category":"slide","format":1,"id":"whip_r","kind":"in","motionBlur":true,"name":"Whip pan right","renderer":1,"tags":["whip","pan","fast","transition","right","swipe","speed","blur"],"tracks":{"blur":[[0,1,"outCubic"],[0.6,0]],"tx":[[0,-1.1,"outExpo"],[1,0]],"ty":[[0,0.0,"outExpo"],[1,0]]}}

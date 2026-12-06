@@ -1,1 +1,1 @@
-{"anchor":[-0.5,0],"category":"3d","format":1,"id":"door_slam","kind":"in","name":"Door slam","renderer":2,"tags":["door","3d","hinge","slam"],"tracks":{"ry":[[0,-100,"outBounce"],[1,0]]}}
+{"anchor":[-0.5,0],"category":"3d","format":1,"id":"door_slam","kind":"in","name":"Door slam","renderer":2,"tags":["door","3d","hinge","slam","close","shut"],"tracks":{"ry":[[0,-100,"outBounce"],[1,0]]}}

@@ -1,1 +1,1 @@
-{"category":"kids","format":1,"id":"frog_jump","kids":true,"kind":"in","name":"Frog jump","renderer":1,"tags":["frog","jump","animal"],"tracks":{"rot":[[0,-20,"outCubic"],[1,0]],"tx":[[0,-0.8,"outCubic"],[1,0]],"ty":[[0,0.3,"outQuad"],[0.5,-0.25,"inQuad"],[1,0]]}}
+{"category":"kids","format":1,"id":"frog_jump","kids":true,"kind":"in","name":"Frog jump","renderer":1,"tags":["frog","jump","animal","leap"],"tracks":{"rot":[[0,-20,"outCubic"],[1,0]],"tx":[[0,-0.8,"outCubic"],[1,0]],"ty":[[0,0.3,"outQuad"],[0.5,-0.25,"inQuad"],[1,0]]}}

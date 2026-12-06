@@ -1,1 +1,0 @@
-{"category":"cinematic","format":1,"id":"orbit_in","kind":"in","name":"Orbit in","renderer":1,"tags":["orbit","3d","rotate"],"tracks":{"alpha":[[0,0,"outCubic"],[0.5,1]],"ry":[[0,-40,"outQuint"],[1,0]],"tx":[[0,0.3,"outQuint"],[1,0]]}}

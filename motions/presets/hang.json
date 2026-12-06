@@ -1,0 +1,1 @@
+{"anchor":[0,-0.5],"category":"spin","format":1,"id":"hang","kind":"in","name":"Hang swing","renderer":2,"tags":["hang","swing","pendulum","pivot","top","sign","dangle"],"tracks":{"alpha":[[0,0,"outQuad"],[0.2,1]],"rot":[[0,-75,"outElastic"],[1,0]],"ty":[[0,-0.15,"outCubic"],[1,0]]}}

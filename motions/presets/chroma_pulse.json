@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"chroma_pulse","kind":"combo","name":"Chroma pulse","renderer":2,"tags":["chroma","rgb","split","color","pulse","aberration","psychedelic","trippy"],"tracks":{"s":[[0,1.03]]},"waves":[{"amp":0.85,"ch":"rgb","env":"none","freq":3,"phase":0,"shape":"cos01"}]}

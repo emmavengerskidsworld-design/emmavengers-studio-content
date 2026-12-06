@@ -1,1 +1,1 @@
-{"category":"social","format":1,"id":"rgb_split_in","kind":"in","name":"RGB split","renderer":2,"tags":["rgb","split","chromatic","glitch"],"tracks":{"rgb":[[0,1,"outCubic"],[1,0]],"s":[[0,1.1,"outCubic"],[1,1]]}}
+{"category":"glitch","format":1,"id":"rgb_split_in","kind":"in","name":"RGB split","renderer":2,"tags":["rgb","split","chromatic","glitch","color","aberration","anaglyph","3d glasses"],"tracks":{"alpha":[[0,0,"outQuad"],[0.12,1]],"rgb":[[0,1,"hold"],[0.35,0.85,"outCubic"],[1,0]]},"waves":[{"amp":0.035,"ch":"tx","env":"fadeOut","freq":9,"phase":4,"shape":"noise"}]}

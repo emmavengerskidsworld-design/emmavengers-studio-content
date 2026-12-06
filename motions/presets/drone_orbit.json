@@ -1,1 +1,0 @@
-{"category":"camera","format":1,"id":"drone_orbit","kind":"combo","name":"Drone orbit","renderer":1,"tags":["drone","orbit","3d"],"tracks":{"s":[[0,1.1]]},"waves":[{"amp":10,"ch":"ry","env":"none","freq":1,"phase":0,"shape":"sin"},{"amp":0.03,"ch":"tx","env":"none","freq":1,"phase":0.25,"shape":"sin"}]}

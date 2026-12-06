@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"spin_loop","kids":true,"kind":"combo","name":"Spin","renderer":1,"tags":["spin","rotate","turn","wheel","roll","merry go round","roulette"],"tracks":{"rot":[[0,0,"linear"],[1,360]],"s":[[0,1.4]]}}

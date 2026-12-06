@@ -1,1 +1,0 @@
-{"category":"kenburns","format":1,"id":"kb_reveal","kind":"combo","name":"Ken Burns slow reveal","renderer":1,"tags":["ken burns","photo","pan","zoom","slideshow"],"tracks":{"s":[[0,1.3,"inOutSine"],[1,1.0]],"ty":[[0,0.05,"inOutSine"],[1,0]]}}

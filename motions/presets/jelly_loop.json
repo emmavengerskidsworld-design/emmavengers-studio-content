@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"jelly_loop","kids":true,"kind":"combo","name":"Jelly wobble","renderer":1,"tags":["jelly","wobble","squish","gelatin","squash","stretch","rubber"],"tracks":{},"waves":[{"amp":0.09,"ch":"sx","env":"none","freq":3,"phase":0,"shape":"sin"},{"amp":-0.09,"ch":"sy","env":"none","freq":3,"phase":0,"shape":"sin"}]}

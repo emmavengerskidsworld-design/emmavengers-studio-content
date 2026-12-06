@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"flip_loop","kind":"combo","name":"Coin flip","renderer":1,"tags":["flip","coin","turn","3d","spin","rotate","card","revolve"],"tracks":{"ry":[[0,-180]]},"waves":[{"amp":360,"ch":"ry","env":"none","freq":2,"phase":0.5,"shape":"saw"}]}

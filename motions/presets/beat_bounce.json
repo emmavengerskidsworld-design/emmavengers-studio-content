@@ -1,1 +1,1 @@
-{"category":"social","format":1,"id":"beat_bounce","kind":"in","name":"Beat bounce","renderer":1,"tags":["beat","bounce","music","pop"],"tracks":{"alpha":[[0,0,"outQuad"],[0.2,1]],"s":[[0,0.6,"outQuad"],[0.35,1.15,"inOutQuad"],[0.6,0.95,"inOutQuad"],[0.8,1.03,"inOutQuad"],[1,1]]}}
+{"category":"bounce","format":1,"id":"beat_bounce","kind":"in","name":"Beat bounce","renderer":1,"tags":["beat","bounce","music","pop","rhythm","pulse"],"tracks":{"alpha":[[0,0,"outQuad"],[0.2,1]],"s":[[0,0.6,"outQuad"],[0.35,1.15,"inOutQuad"],[0.6,0.95,"inOutQuad"],[0.8,1.03,"inOutQuad"],[1,1]]}}

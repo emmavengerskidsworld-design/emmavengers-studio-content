@@ -1,0 +1,1 @@
+{"category":"reveal","format":1,"id":"clock_open","kind":"in","name":"Clock open","renderer":3,"tags":["clock","radial","sweep","reveal","open","radar","pie","timer","round wipe"],"tracks":{"reveal":[[0,0,"inOutCubic"],[1,1]]},"wipeShape":"clock"}

@@ -1,0 +1,1 @@
+{"category":"reveal","format":1,"id":"shutter","kind":"in","name":"Shutter","renderer":3,"tags":["shutter","split","open","horizontal","cinema","blinds","letterbox"],"tracks":{"reveal":[[0,0,"inOutCubic"],[1,1]],"sy":[[0,1.1,"outCubic"],[1,1]]},"wipeShape":"splity"}

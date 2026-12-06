@@ -1,1 +1,1 @@
-{"category":"3d","format":1,"id":"portal","kind":"in","name":"Portal","renderer":1,"tags":["portal","3d","zoom","spin"],"tracks":{"rot":[[0,-90,"outQuint"],[1,0]],"ry":[[0,70,"outQuint"],[1,0]],"s":[[0,0.1,"outQuint"],[1,1]]}}
+{"category":"3d","format":1,"id":"portal","kind":"in","name":"Portal","renderer":1,"tags":["portal","3d","zoom","spin","vortex","warp","tunnel"],"tracks":{"rot":[[0,-90,"outQuint"],[1,0]],"ry":[[0,70,"outQuint"],[1,0]],"s":[[0,0.1,"outQuint"],[1,1]]}}

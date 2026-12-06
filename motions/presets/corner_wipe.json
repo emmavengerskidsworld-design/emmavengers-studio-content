@@ -1,0 +1,1 @@
+{"category":"reveal","format":1,"id":"corner_wipe","kind":"in","name":"Diagonal wipe","renderer":1,"tags":["diagonal","wipe","reveal","corner","slash","angle","corner wipe"],"tracks":{"reveal":[[0,0,"inOutCubic"],[1,1]]},"wipe":[0.7071,0.7071]}

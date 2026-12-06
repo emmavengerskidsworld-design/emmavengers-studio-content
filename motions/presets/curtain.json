@@ -1,1 +1,1 @@
-{"category":"elegant","format":1,"id":"curtain","kind":"in","name":"Curtain","renderer":1,"tags":["curtain","wipe","reveal"],"tracks":{"reveal":[[0,0,"inOutCubic"],[1,1]],"ty":[[0,0.03,"outCubic"],[1,0]]},"wipe":[0,-1]}
+{"category":"reveal","format":1,"id":"curtain","kind":"in","name":"Wipe down","renderer":1,"tags":["curtain","wipe","reveal","slide","mask"],"tracks":{"reveal":[[0,0,"inOutCubic"],[1,1]],"ty":[[0,0.03,"outCubic"],[1,0]]},"wipe":[0,-1]}

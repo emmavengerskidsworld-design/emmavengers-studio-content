@@ -1,1 +1,1 @@
-{"category":"social","format":1,"id":"drop_hit","kind":"in","name":"Drop hit","renderer":1,"tags":["drop","hit","bass"],"tracks":{"s":[[0,1,"linear"],[0.35,1,"outQuad"],[0.45,1.08,"outCubic"],[1,1]],"ty":[[0,-0.4,"outBounce"],[1,0]]}}
+{"category":"bounce","format":1,"id":"drop_hit","kind":"in","name":"Drop hit","renderer":1,"tags":["drop","hit","bass","impact","slam"],"tracks":{"s":[[0,1,"linear"],[0.35,1,"outQuad"],[0.45,1.08,"outCubic"],[1,1]],"ty":[[0,-0.4,"outBounce"],[1,0]]}}

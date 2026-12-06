@@ -1,0 +1,1 @@
+{"category":"loop","format":1,"id":"orbit_sway","kind":"combo","name":"Orbit sway","renderer":1,"tags":["orbit","3d","turn","left right","rotate","carousel","perspective"],"tracks":{"s":[[0,1.06]]},"waves":[{"amp":22,"ch":"ry","env":"none","freq":1.5,"phase":0,"shape":"sin"},{"amp":0.03,"ch":"tx","env":"none","freq":1.5,"phase":0.25,"shape":"sin"}]}

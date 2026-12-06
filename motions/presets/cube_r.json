@@ -1,1 +1,0 @@
-{"anchor":[0.5,0],"category":"3d","format":1,"id":"cube_r","kind":"in","name":"Cube right","renderer":2,"tags":["cube","3d","rotate","right"],"tracks":{"ry":[[0,80,"outCubic"],[1,0]],"s":[[0,0.85,"outCubic"],[1,1]]}}

@@ -1,1 +1,0 @@
-{"category":"camera","format":1,"id":"bass_drop","kind":"combo","name":"Bass drop","renderer":2,"tags":["bass","beat","shake","rgb"],"tracks":{},"waves":[{"amp":0.08,"ch":"s","env":"none","freq":6,"phase":0,"shape":"pulse"},{"amp":0.6,"ch":"rgb","env":"none","freq":6,"phase":0,"shape":"pulse"},{"amp":0.01,"ch":"tx","env":"none","freq":6,"phase":0.05,"shape":"pulse"}]}
