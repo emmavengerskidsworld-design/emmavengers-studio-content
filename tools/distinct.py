@@ -37,7 +37,8 @@ def combo_matrix(ps, n=96, shifts=12):
 def load():
     cat = json.load(open(os.path.join(R, 'catalog.json'))); out = []
     for e in cat['motions']:
-        p = json.load(open(os.path.join(R, e['file']))); out.append(p)
+        p = json.load(open(os.path.join(R, e['file'])))
+        if p.get('renderer', 1) < 4: out.append(p)   # effects (renderer 4) have their own gate: fx_distinct.py
     return out
 def check(report=False):
     lib = load(); problems = []; warns = []

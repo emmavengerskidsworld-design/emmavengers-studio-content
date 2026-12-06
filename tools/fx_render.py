@@ -7,7 +7,9 @@ from OpenGL import EGL, GLES2 as gl
 import fx_engine as fe
 
 APP = os.environ.get("EMMAV_APP", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "emmavengers-android"))
-GLSL = os.path.join(APP, "app", "src", "main", "resources", "motions", "fx.glsl")
+APP_GLSL = os.path.join(APP, "app", "src", "main", "resources", "motions", "fx.glsl")
+COPY_GLSL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shader", "fx.glsl")   # copy kept in sync by generate.py (used in CI)
+GLSL = APP_GLSL if os.path.exists(APP_GLSL) else COPY_GLSL
 
 def sections(path=GLSL):
     out = {}; name = None
@@ -44,7 +46,7 @@ class GL:
 
     def target(self, w, h):
         if self.size == (w, h): return
-        if self.fbo: gl.glDeleteFramebuffers(1, [self.fbo]); gl.glDeleteTextures([self.ctex])
+        if self.fbo: gl.glDeleteFramebuffers(1, [self.fbo]); gl.glDeleteTextures(1, [self.ctex])
         self.ctex = gl.glGenTextures(1); gl.glBindTexture(gl.GL_TEXTURE_2D, self.ctex)
         gl.glTexImage2D(gl.GL_TEXTURE_2D, 0, gl.GL_RGBA, w, h, 0, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE, None)
         self.fbo = gl.glGenFramebuffers(1); gl.glBindFramebuffer(gl.GL_FRAMEBUFFER, self.fbo)

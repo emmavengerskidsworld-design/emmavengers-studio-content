@@ -26,12 +26,31 @@ Out reuses the In list played backwards; Combo (loops, Ken Burns) replaces In an
 
 `CORE = True` additionally bundles a motion into the next APK build as an offline fallback (regenerates `app-bundle/builtin.json`). Keep the core small.
 
+## Effect animations (renderer 4)
+Effects are small layered scenes described as data, so new ones arrive online like any motion. One preset = keyframed `tracks`/`waves`
+(the simple channels plus effect channels: swirl ripple pinch wave zoomblur glitch scan dissolve sweep tint gray bloom curl mask frame clone cloneA
+curtain flare hole smoke rainbow vignette leak) and an `fx` block with the building blocks:
+* `split`: the picture as pieces (`grid`, `zag` rip, `shards`, `pie`), `stagger` (order + spread) and `piece` tracks (3D flips, bursts, jitter, spin)
+* `clones`: echoes, trails, radial copies, twins, fans; `mask`: circle, diamond, star, heart, hexagon, rounded (+ coloured frame)
+* `curl`: page curl; `particles`: procedural sparkles, stars, hearts, confetti, balloons, petals, smoke, drops, bubbles, flowers, rings
+* `overlay`: curtains, flare, light rays, black hole, smoke, rainbow, vignette, light leak
+Kinds: `in`, `out` (authored from rest to gone, listed in the Out tab only) and `combo`. Extra fields: `dur` (default length in ms), `trending`, `targets`.
+Write them in a batch with `fx(...)`, `P(...)` (particles) and `O(...)` (overlays); see `tools/batches/003_effects.py`.
+
+The app draws effects with `fx.glsl` (in the app project, copied to `tools/shader/`). The tools render that same shader headless
+(`tools/fx_engine.py` builds the scene, `tools/fx_render.py` draws it with Mesa GLES2 over EGL; needs `pip install PyOpenGL pillow numpy` and the Mesa EGL libraries).
+`generate.py` writes an **animated thumbnail** per effect: `motions/thumbs/<id>.webp`, a sprite sheet of 24 frames (6 per row, 112 px, played at 15 fps),
+listed as `thumb` in the catalog with its sha256; core effects are also copied to `app-bundle/thumbs/` for the APK.
+`validate.py` also checks the `fx` block, that an In effect ends (and an Out effect starts) on the untouched picture, thumbnails, and
+**that no two effects look alike** in each tab (`tools/fx_distinct.py --report` lists the closest pairs; In effects played backwards count in the Out tab).
+An effect may never reuse the id of a simple motion.
+
 ## Retire an animation (keeps old projects working)
 Delete its line, then add `"old_id": "replacement_id"` to `tools/aliases.json`. The catalog publishes the table as `aliases`; the app also ships a copy.
 A saved project that still names the old id plays the replacement.
 
 ## Renderer versions
-`renderer` is computed by the generator: 1 = tracks + waves, 2 = + anchor, rgb, noise, 3 = + `glow` channel and `wipeShape` (circle, diamond, splitx, splity, clock).
+`renderer` is computed by the generator: 1 = tracks + waves, 2 = + anchor, rgb, noise, 3 = + `glow` channel and `wipeShape` (circle, diamond, splitx, splity, clock), 4 = effect animations (fx block, effect channels, `out` kind).
 Older apps skip entries that need a newer renderer, so a new feature never breaks an old phone.
 
 ## Add a transition

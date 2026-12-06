@@ -83,9 +83,12 @@ fx("gem_frame", "Gem Frame", "in", "mask", ["diamond", "gem", "frame", "luxury",
 fx("velvet_curtains", "Velvet Curtains", "in", "mask", ["curtain", "theatre", "stage", "open", "show"],
    {"curtain": kk((0, 1, "linear"), (.12, 1, "inOutCubic"), (1, 0)), "s": k((0, 1.12), (1, 1), e="outCubic"), "vignette": k((0, .6), (1, 0))},
    overlay=[O("curtain", color="#B3122E"), O("vignette")], dur=1500, trending=True, keywords=["red curtain", "premiere", "opening", "drama"])
-fx("curtain_call", "Curtain Call", "out", "mask", ["curtain", "close", "theatre", "end", "finale"],
-   {"curtain": kk((0, 0, "inOutCubic"), (.88, 1, "linear"), (1, 1)), "s": k((0, 1), (1, 1.08), e="inQuad"), "vignette": k((0, 0), (1, .6))},
-   overlay=[O("curtain", color="#B3122E"), O("vignette")], dur=1500, keywords=["the end", "closing", "finale", "bow"])
+fx("pop_away", "Pop Away", "out", "particles", ["pop", "burst", "poof", "vanish", "sparkle"],
+   {"s": kk((0, 1, "inOutSine"), (.45, .82, "outBack"), (.62, 1.18, "inBack"), (.78, 0, "linear"), (1, 0)), "glow": kk((0, 0, "linear"), (.55, 0, "inQuad"), (.75, .9, "linear"), (1, .9)),
+    "alpha": kk((0, 1, "linear"), (.74, 1, "linear"), (.8, 0)), "sy": kk((0, 1, "linear"), (.45, .9, "outBack"), (.62, 1.06, "linear"), (1, 1))},
+   particles=[P("sparkle", 30, "burst", t=[.72, 1], life=1, speed=.55, size=[.04, .09], colors=["#FFFFFF", "#FFE680", "#9FE7FF"], seed=33),
+              P("ring", 3, "burst", t=[.72, 1], life=1, speed=.02, size=[.3, .7], grow="expand", opacity=.8, colors=["#FFFFFF"], seed=34)],
+   dur=1100, keywords=["poof", "magic trick", "disappear", "bubble pop"])
 fx("paper_rip", "Paper Rip", "in", "mask", ["rip", "tear", "paper", "torn", "zigzag"],
    {"glow": k((0, .2), (.5, 0))}, split=dict(type="zag", teeth=9, amp=.06),
    piece=dict(tracks={"tx": kk((0, 1.1, "outCubic"), (.75, -.015, "outBack"), (1, 0)), "rot": k((0, 9), (1, 0), e="outCubic")}, alt=["tx", "rot"]),
@@ -113,7 +116,7 @@ fx("phone_tilt", "Phone Tilt", "in", "3d", ["phone", "tilt", "3d", "screen", "de
 fx("box_turn", "Box Turn", "in", "3d", ["cube", "box", "turn", "3d", "rotate"],
    {"ry": k((0, -90), (1, 0), e="inOutCubic"), "tx": kk((0, .5, "inOutCubic"), (1, 0)), "s": kk((0, .82, "inOutSine"), (.5, .8, "inOutSine"), (1, 1)),
     "gray": k((0, .5), (1, 0))}, anchor=[-.5, 0], dur=1000, keywords=["cube", "dice", "spin box", "side"])
-fx("page_turn", "Page Turn", "in", "3d", ["page", "turn", "book", "curl", "paper"],
+fx("page_flip", "Page Flip", "in", "3d", ["page", "turn", "book", "curl", "paper"],
    {"curl": kk((0, 1, "outCubic"), (1, 0))}, curl=dict(angle=200, radius=.22), dur=1200, trending=True, keywords=["book", "story", "magazine", "flip page"])
 fx("page_away", "Page Away", "out", "3d", ["page", "curl", "away", "book", "peel"],
    {"curl": kk((0, 0, "inCubic"), (1, 1))}, curl=dict(angle=-35, radius=.22), dur=1200, keywords=["peel", "sticker", "next page", "story"])
@@ -147,7 +150,7 @@ fx("floating_tiles", "Floating Tiles", "combo", "3d", ["tiles", "float", "3d", "
 fx("beat_drop", "Beat Drop", "combo", "vibration", ["beat", "music", "bass", "pulse", "dance"],
    {"s": [[0, 1.03]]}, waves=[w("s", .12, 8, "pulse"), w("rgb", .9, 8, "pulse"), w("glow", .25, 8, "pulse"), w("zoomblur", .5, 8, "pulse"), w("tx", .012, 30, "noise")],
    trending=True, keywords=["edm", "drop", "bass boost", "tiktok"])
-fx("earthquake", "Earthquake", "in", "vibration", ["earthquake", "shake", "rumble", "heavy", "impact"],
+fx("ground_shake", "Ground Shake", "in", "vibration", ["earthquake", "shake", "rumble", "heavy", "impact"],
    {"s": kk((0, 1.25, "outExpo"), (.25, 1.04, "outCubic"), (1, 1)), "alpha": FADE_IN(.08), "blur": k((0, .6), (.6, 0))},
    waves=[w("tx", .05, 26, "noise", "fadeOut", 1), w("ty", .05, 22, "noise", "fadeOut", 5), w("rot", 3, 18, "noise", "fadeOut", 8)],
    particles=[P("dot", 40, "rain", t=[.05, 1], life=.6, speed=1.3, size=[.008, .02], colors=["#8A6A4A", "#B89A78", "#5E4A36"], seed=6)], dur=1100,
@@ -157,7 +160,7 @@ fx("rubber_drop", "Rubber Drop", "in", "vibration", ["bounce", "drop", "rubber",
     "sy": kk((0, 1.15, "linear"), (.3, 1.1, "outQuad"), (.36, .78, "outBack"), (.52, 1.06, "outQuad"), (.68, .92, "outBack"), (1, 1)),
     "sx": kk((0, .9, "linear"), (.3, .92, "outQuad"), (.36, 1.18, "outBack"), (.52, .96, "outQuad"), (.68, 1.06, "outBack"), (1, 1))},
    anchor=[0, .5], dur=1300, keywords=["ball", "jump", "boing", "elastic"])
-fx("heartbeat", "Heartbeat", "combo", "vibration", ["heartbeat", "pulse", "love", "heart", "throb"],
+fx("love_thump", "Love Thump", "combo", "vibration", ["heartbeat", "pulse", "love", "heart", "throb"],
    {"tint": [[0, .12]], "vignette": [[0, .35]]},
    waves=[w("s", .07, 3, "pulse"), w("s", .05, 3, "pulse", phase=.12), w("tint", .3, 3, "pulse"), w("vignette", .5, 3, "pulse")],
    overlay=[O("vignette")], tintColor="#FF5C7A", keywords=["pulse", "alive", "romantic", "tension"])
@@ -224,7 +227,7 @@ fx("snow_globe", "Snow Globe", "combo", "particles", ["snow", "winter", "christm
    {"vignette": [[0, .35]], "tint": [[0, .12]]}, waves=[w("rot", 1.5, 1, "sin"), w("s", .02, 1, "cos01")], tintColor="#CFE8FF", overlay=[O("vignette")],
    particles=[P("dot", 70, "rain", period=3.2, speed=.9, sway=1.5, size=[.008, .022], colors=["#FFFFFF", "#EAF4FF"], seed=91)],
    keywords=["snowfall", "xmas", "cold", "december"])
-fx("bubble_float", "Bubble Float", "combo", "particles", ["bubbles", "float", "underwater", "soap", "dreamy"],
+fx("bubble_drift", "Bubble Drift", "combo", "particles", ["bubbles", "float", "underwater", "soap", "dreamy"],
    {"wave": [[0, .25]]}, waves=[w("ty", .01, 2, "sin")],
    particles=[P("bubble", 22, "rise", period=4, speed=1, sway=1.2, size=[.04, .1], opacity=.85, colors=["#DFF6FF", "#FFE3F6", "#FFFFFF"], seed=101)],
    keywords=["sea", "soap bubbles", "aquarium", "under the sea"])
@@ -260,7 +263,7 @@ fx("magic_dust", "Magic Dust", "in", "kids", ["dust", "magic", "fairy", "form", 
    particles=[P("dot", 90, "float", t=[0, 1], life=.55, speed=.6, size=[.006, .016], colors=["#FFF4C2", "#FFFFFF", "#FFD36E"], grow="twinkle", seed=161),
               P("sparkle", 20, "float", t=[0, .9], life=.5, size=[.025, .05], colors=["#FFFFFF", "#FFE680"], grow="twinkle", seed=162)],
    seed=9, kids=True, dur=1400, keywords=["fairy dust", "pixie", "appear", "tinkerbell"])
-fx("rocket_launch", "Rocket Launch", "out", "kids", ["rocket", "launch", "blast off", "space", "up"],
+fx("blast_off", "Blast Off", "out", "kids", ["rocket", "launch", "blast off", "space", "up"],
    {"ty": kk((0, 0, "linear"), (.35, 0, "inExpo"), (1, -1.6)), "sy": kk((0, 1, "linear"), (.35, 1, "inQuad"), (1, 1.35)), "sx": kk((0, 1, "linear"), (.35, 1, "inQuad"), (1, .85)),
     "zoomblur": k((0, 0), (1, .6), e="inQuad")},
    waves=[w("tx", .015, 30, "noise", "fadeIn", 2)],

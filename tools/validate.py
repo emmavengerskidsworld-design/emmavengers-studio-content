@@ -3,6 +3,7 @@
 import json, os, sys, hashlib, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dsl import renderer_for
+import fx_validate
 R = os.path.join(os.path.dirname(__file__), '..', 'motions')
 EASES = set(json.load(open(os.path.join(R, 'schema.json')))['properties']['tracks']['patternProperties']['^(tx|ty|sx|sy|s|rot|rx|ry|alpha|blur|reveal|rgb|glow)$']['items']['prefixItems'][2]['enum'])
 RANGE = {"tx": (-4, 4), "ty": (-4, 4), "sx": (-8, 8), "sy": (-8, 8), "s": (-8, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1), "reveal": (0, 1), "rgb": (0, 1), "glow": (0, 1)}
@@ -12,29 +13,36 @@ def bad(m): errs.append(m)
 def check(p, where):
     if p.get("format") != 1: bad(f"{where}: format")
     if not re.fullmatch(r"[a-z0-9_\-]{1,48}", str(p.get("id"))): bad(f"{where}: id")
-    if p.get("kind") not in ("in", "combo"): bad(f"{where}: kind")
+    fxp = p.get("renderer", 1) >= 4          # effect animation: fx channels, Out kind, fx block, pixel rest test
+    if p.get("kind") not in (("in", "out", "combo") if fxp else ("in", "combo")): bad(f"{where}: kind")
     if not isinstance(p.get("name"), str) or len(p["name"]) > 40: bad(f"{where}: name")
     tr = p.get("tracks", {}); wv = p.get("waves", [])
     if not tr and not wv: bad(f"{where}: empty")
+    rng = dict(RANGE, **fx_validate.FXR) if fxp else RANGE
     for ch, keys in tr.items():
-        if ch not in RANGE: bad(f"{where}: channel {ch}"); continue
+        if ch not in rng: bad(f"{where}: channel {ch}"); continue
         if not 1 <= len(keys) <= 256: bad(f"{where}: {ch} key count")
         last = -1
         for kf in keys:
             t, v = kf[0], kf[1]
             if not (0 <= t <= 1) or t < last: bad(f"{where}: {ch} time {t}")
             last = t
-            lo, hi = RANGE[ch]
+            lo, hi = rng[ch]
             if not (lo <= v <= hi): bad(f"{where}: {ch} value {v}")
             if len(kf) > 2 and kf[2] not in EASES: bad(f"{where}: ease {kf[2]}")
-        if p.get("kind") == "in" and abs(keys[-1][1] - REST[ch]) > 1e-6: bad(f"{where}: In must end at rest ({ch}={keys[-1][1]})")
+        if ch in REST and p.get("kind") == "in" and abs(keys[-1][1] - REST[ch]) > 1e-6: bad(f"{where}: In must end at rest ({ch}={keys[-1][1]})")
+        if ch in REST and p.get("kind") == "out" and keys[0][0] == 0 and abs(keys[0][1] - REST[ch]) > 1e-6: bad(f"{where}: Out must start at rest ({ch}={keys[0][1]})")
     if len(wv) > 8: bad(f"{where}: waves")
     for w in wv:
-        if w.get("ch") not in RANGE or not (0 <= w.get("freq", 1) <= 60): bad(f"{where}: wave {w}")
+        if w.get("ch") not in rng or not (0 <= w.get("freq", 1) <= 60): bad(f"{where}: wave {w}")
         if p.get("kind") == "in" and w.get("env") not in ("fadeOut", "bell"): bad(f"{where}: In waves must fade out")
+        if p.get("kind") == "out" and w.get("env") not in ("fadeIn", "bell"): bad(f"{where}: Out waves must fade in")
     need = renderer_for(p)
     if p.get("renderer", 1) != need: bad(f"{where}: renderer should be {need}")
     if p.get("wipeShape") not in (None, "circle", "diamond", "splitx", "splity", "clock"): bad(f"{where}: wipeShape")
+    if fxp:
+        fx_validate.check_fx(p, where, bad); fx_validate.check_rest(p, where, bad)
+    elif p.get("fx") is not None: bad(f"{where}: fx block needs renderer 4")
     if len(p.get("tags", [])) > 16 or any(len(t) > 24 for t in p.get("tags", [])): bad(f"{where}: tags (max 16, 24 chars each)")
 cat = json.load(open(os.path.join(R, 'catalog.json')))
 if cat.get("schema") != 1: bad("catalog schema")
@@ -46,6 +54,13 @@ for e in cat["motions"]:
     if hashlib.sha256(body).hexdigest() != e["sha256"] or len(body) != e["bytes"]: bad(f"{e['id']}: sha/bytes mismatch (run generate.py)")
     if len(body) > 128 * 1024: bad(f"{e['id']}: too big")
     p = json.loads(body); check(p, e["file"])
+    if p.get("renderer", 1) >= 4:   # effects carry an animated thumbnail (sprite sheet) that must match the catalog entry
+        th = e.get("thumb")
+        if not th: bad(f"{e['id']}: effect without thumbnail (run generate.py)")
+        else:
+            tb = open(os.path.join(R, th["file"]), "rb").read()
+            if hashlib.sha256(tb).hexdigest() != th["sha256"] or len(tb) != th["bytes"]: bad(f"{e['id']}: thumbnail sha/bytes mismatch (run generate.py)")
+            if len(tb) > 160 * 1024 or th["frames"] > th["cols"] * 8: bad(f"{e['id']}: thumbnail too big")
     for f in ("kind", "renderer", "category"):
         if p.get(f, {"renderer": 1}.get(f)) != e[f]: bad(f"{e['id']}: {f} differs from catalog")
 ids = {e["id"] for e in cat["motions"]}
@@ -85,6 +100,11 @@ import distinct
 dp, dw = distinct.check()
 for x in dp: bad(x)
 print(f"{len(dw)} close (not failing) pairs; run tools/distinct.py --report to list them")
+import fx_distinct
+fxp_ = [json.loads(open(os.path.join(R, e["file"]), "rb").read()) for e in cat["motions"] if e["renderer"] >= 4]
+fp, fclose = fx_distinct.check(fxp_)
+for x in fp: bad(x)
+print(f"effects: {len(fxp_)} checked for distinctness ({len(fp)} too similar); run tools/fx_distinct.py --report for the closest pairs")
 print(f"{len(cat['motions'])} presets checked, {len(errs)} problems")
 for x in errs: print(" -", x)
 sys.exit(1 if errs else 0)

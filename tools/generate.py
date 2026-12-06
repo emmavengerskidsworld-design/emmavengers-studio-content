@@ -12,6 +12,10 @@ OUT = os.path.join(HERE, '..', 'motions')
 BUNDLE = os.path.join(HERE, '..', 'app-bundle')
 IN_CATS = ["fade", "zoom", "slide", "spin", "3d", "reveal", "bounce", "glitch", "kids"]
 COMBO_CATS = ["loop", "kenburns"]
+FX_CATS = ["light", "glitch", "mask", "3d", "vibration", "particles", "kids"]      # effect animations (renderer 4)
+# chips of the Animations sheet, in order ("trending" = entries flagged trending, "basic" = the simple motions, renderer 1-3)
+CHIPS = ["trending", "basic", "light", "glitch", "mask", "3d", "vibration", "particles", "kids"]
+ALL_CATS = list(dict.fromkeys(IN_CATS + COMBO_CATS + FX_CATS))
 
 def load_library():
     """Returns [(preset, core, added)]. Order: frozen legacy motions, then batches in file-name order (a later id replaces an earlier one)."""
@@ -24,7 +28,10 @@ def load_library():
         exec(compile(open(f).read(), f, "exec"), env)
         core = bool(env.get("CORE", False)); added = env.get("ADDED", "2026-12-06")
         for p in dsl.REG:
-            p = dict(p); p.pop("_added", None); lib[p["id"]] = (p, core, added)
+            p = dict(p); p.pop("_added", None)
+            old = lib.get(p["id"])   # an effect (renderer 4) must never take over a simple motion's id: saved projects and old apps rely on it
+            if old and (old[0].get("renderer", 1) >= 4) != (renderer_for(p) >= 4): raise SystemExit(f"{f}: id {p['id']} is already a motion of another generation; pick a new id")
+            lib[p["id"]] = (p, core, added)
     return list(lib.values())
 
 # ================= TRANSITIONS (kind "transition"): the outgoing clip A animates away over the incoming B =================
@@ -106,12 +113,21 @@ def entry(p, folder, added, core=False, batch=None):
     body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
     e = {"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),
          "renderer": p["renderer"], "file": folder + "/" + p["id"] + ".json", "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "added": added}
+    if p.get("targets") and set(p["targets"]) != {"clip", "text", "sticker"}: e["targets"] = p["targets"]
+    if p.get("dur"): e["dur"] = p["dur"]
+    if p.get("trending"): e["trending"] = True
     return body, e
 
 def main():
     d = os.path.join(OUT, "presets"); td = os.path.join(OUT, "transitions")
     os.makedirs(d, exist_ok=True); os.makedirs(td, exist_ok=True); os.makedirs(BUNDLE, exist_ok=True)
+    import fx_render, shutil
+    if os.path.exists(fx_render.APP_GLSL):   # the app's shader is the source of truth; keep the copy CI renders with in sync
+        os.makedirs(os.path.dirname(fx_render.COPY_GLSL), exist_ok=True); shutil.copyfile(fx_render.APP_GLSL, fx_render.COPY_GLSL)
     lib = load_library()
+    import thumbs
+    thd = os.path.join(OUT, "thumbs"); bth = os.path.join(BUNDLE, "thumbs"); os.makedirs(thd, exist_ok=True); os.makedirs(bth, exist_ok=True)
+    tkeep_ = set(); bkeep = set()
     ids = set(); entries = []; keep = set(); core = []
     for p, is_core, added in lib:
         assert p["id"] not in ids, p["id"]; ids.add(p["id"])
@@ -119,10 +135,18 @@ def main():
         body, e = entry(p, "presets", added)
         open(os.path.join(d, p["id"] + ".json"), "wb").write(body); keep.add(p["id"] + ".json")
         e["core"] = is_core
+        if p["renderer"] >= 4:   # effect: animated thumbnail (sprite sheet) next to the preset
+            sb = thumbs.sprite(p); fn = p["id"] + ".webp"
+            open(os.path.join(thd, fn), "wb").write(sb); tkeep_.add(fn)
+            e["thumb"] = thumbs.meta(sb, "thumbs/" + fn)
+            if is_core: open(os.path.join(bth, fn), "wb").write(sb); bkeep.add(fn)
         entries.append(e)
         if is_core: core.append(p)
     for f in os.listdir(d):  # a motion removed from the library disappears from the catalog and the folder
         if f not in keep: os.remove(os.path.join(d, f))
+    for folder, kp in ((thd, tkeep_), (bth, bkeep)):
+        for f in os.listdir(folder):
+            if f not in kp: os.remove(os.path.join(folder, f))
     tentries = []; tkeep = set()
     for p in T:
         assert p["id"] not in ids, p["id"]; ids.add(p["id"])
@@ -139,15 +163,17 @@ def main():
     try: old = json.load(open(os.path.join(OUT, "catalog.json")))
     except Exception: pass
     version = old.get("version", 0) + (1 if [e["sha256"] for e in old.get("motions", []) + old.get("transitions", [])] != [e["sha256"] for e in entries + tentries] else 0)
-    cats = IN_CATS + COMBO_CATS
-    cat = {"schema": 1, "version": max(version, 1), "updated": datetime.date.today().isoformat(), "minRenderer": 1, "categories": cats, "motions": entries,
+    cats = ALL_CATS
+    cat = {"schema": 1, "version": max(version, 1), "updated": datetime.date.today().isoformat(), "minRenderer": 1, "categories": cats, "chips": CHIPS,
+           "thumbSpec": {"frames": thumbs.FRAMES, "cols": thumbs.COLS, "fps": thumbs.FPS, "size": thumbs.SIZE}, "motions": entries,
            "aliases": dict(sorted(aliases.items())),   # retired id -> the motion that replaces it (saved projects keep working)
            "transitionCategories": ["basic", "slide", "mask", "zoom", "3d", "glitch", "light", "kids"], "transitions": tentries}
     json.dump(cat, open(os.path.join(OUT, "catalog.json"), "w"), indent=1)
     # the offline set bundled inside the app: the core motions + the alias table
-    core.sort(key=lambda p: (p["kind"] != "in", (IN_CATS + COMBO_CATS).index(p["category"]), p["id"]))
+    core.sort(key=lambda p: (p.get("renderer", 1) >= 4, ["in", "out", "combo"].index(p["kind"]), ALL_CATS.index(p["category"]), p["id"]))
     json.dump({"presets": core, "aliases": dict(sorted(aliases.items()))}, open(os.path.join(BUNDLE, "builtin.json"), "w"), separators=(",", ":"), sort_keys=True)
-    n_in = sum(1 for e in entries if e["kind"] == "in"); n_co = len(entries) - n_in
-    print(len(entries), "motions (", n_in, "In,", n_co, "Combo ),", len(core), "bundled,", len(tentries), "transitions, catalog version", cat["version"])
+    n_in = sum(1 for e in entries if e["kind"] == "in"); n_out = sum(1 for e in entries if e["kind"] == "out"); n_co = len(entries) - n_in - n_out
+    n_fx = sum(1 for e in entries if e["renderer"] >= 4)
+    print(len(entries), "motions (", n_in, "In,", n_out, "Out,", n_co, "Combo;", n_fx, "effects ),", len(core), "bundled,", len(tentries), "transitions, catalog version", cat["version"])
 
 if __name__ == "__main__": main()
