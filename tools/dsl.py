@@ -7,9 +7,10 @@ def renderer_for(d):
     if d.get("anchor") or "rgb" in tr or any(w.get("shape") == "noise" or w["ch"] == "rgb" for w in wv): r = 2
     if "glow" in tr or any(w["ch"] == "glow" for w in wv) or d.get("wipeShape"): r = 3
     if d.get("fx") is not None or d.get("kind") == "out" or any(c in FX_CH for c in tr) or any(w["ch"] in FX_CH for w in wv): r = 4
+    if (d.get("fx") or {}).get("props") or "pixel" in tr or any(w["ch"] == "pixel" for w in wv): r = 5     # scene props, pixelate
     return r
 FX_CH = {"swirl", "ripple", "pinch", "wave", "zoomblur", "glitch", "scan", "dissolve", "sweep", "tint", "gray", "bloom",
-         "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak"}
+         "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak", "pixel"}
 REG = []          # presets registered by the batch files that are loaded
 def reset(): REG.clear()
 def m(id, name, kind, cat, tags, tracks=None, waves=None, kids=False, wipe=None, anchor=None, blur=False, targets=None,
@@ -58,6 +59,10 @@ def fx(id, name, kind, cat, tags, tracks=None, waves=None, kids=False, keywords=
 def P(type, n, emit, **kw):
     """A particle system: type dot|sparkle|star|heart|confetti|balloon|petal|smoke|drop|bubble|flower|ring."""
     return dict(type=type, n=n, emit=emit, **kw)
+def Prop(kind, **kw):
+    """A scene prop (renderer 5): book|shadow|stage|balloon|news|print|table|phone|glass|envback|envfront|flap|rocket|paw|arcade|door|backdrop.
+    layer front|behind, attach frame|picture, pad/padw or box (+fit, off), pivot, tracks (tx ty sx sy s rot rx ry alpha p0..p3), colors, seed."""
+    return dict(kind=kind, **kw)
 def O(type, **kw):
     """An overlay: curtain|flare|rays|hole|smoke|rainbow|vignette|leak (its strength is the channel of the same name)."""
     return dict(type=type, **kw)

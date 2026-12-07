@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 10,
- "updated": "2026-12-06",
+ "version": 12,
+ "updated": "2026-12-07",
  "minRenderer": 1,
  "categories": [
   "fade",
@@ -15,6 +15,7 @@
   "kids",
   "loop",
   "kenburns",
+  "scenes",
   "light",
   "mask",
   "vibration",
@@ -22,6 +23,7 @@
  ],
  "chips": [
   "trending",
+  "scenes",
   "basic",
   "light",
   "glitch",
@@ -4192,44 +4194,6 @@
    }
   },
   {
-   "id": "balloon_lift",
-   "name": "Balloon Lift",
-   "kind": "out",
-   "category": "kids",
-   "tags": [
-    "balloons",
-    "fly",
-    "up",
-    "party",
-    "float",
-    "up up and away",
-    "birthday",
-    "fly away",
-    "goodbye"
-   ],
-   "kids": true,
-   "renderer": 4,
-   "file": "presets/balloon_lift.json",
-   "bytes": 566,
-   "sha256": "7ebacafc910420f6dc749e97e683ef1b2d6300fe810b60698cf7ee029b2765f4",
-   "added": "2026-12-06",
-   "targets": [
-    "clip"
-   ],
-   "dur": 1600,
-   "trending": true,
-   "core": true,
-   "thumb": {
-    "file": "thumbs/balloon_lift.webp",
-    "bytes": 35042,
-    "sha256": "3870c79830e410f66cb4c9a89a726c3d3cddea36e1a3c3962082f0ab0a010372",
-    "frames": 24,
-    "cols": 6,
-    "fps": 15,
-    "size": 112
-   }
-  },
-  {
    "id": "rainbow_arrive",
    "name": "Rainbow Arrive",
    "kind": "in",
@@ -4628,6 +4592,475 @@
     "file": "thumbs/water_world.webp",
     "bytes": 34106,
     "sha256": "c16494f7cd8043a7473835c67694aebe9ae10abbc296e02513cbe11803582b01",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "storybook_page",
+   "name": "Storybook Page",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "book",
+    "page",
+    "story",
+    "turn",
+    "read",
+    "storybook",
+    "fairy tale",
+    "once upon a time",
+    "bible story",
+    "chapter"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/storybook_page.json",
+   "bytes": 985,
+   "sha256": "2a51900a34932d919b75fbb2e569ad21cad0767e48798df7b554d869e70d477b",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/storybook_page.webp",
+    "bytes": 25324,
+    "sha256": "0736e211b86303b4594e166b950be0ac1688bf227e4b9b7853b4874266242ee7",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "stage_curtains",
+   "name": "Stage Curtains",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "stage",
+    "curtain",
+    "spotlight",
+    "show",
+    "theatre",
+    "curtain",
+    "premiere",
+    "show time",
+    "concert",
+    "play",
+    "recital"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/stage_curtains.json",
+   "bytes": 989,
+   "sha256": "08641fd5a28954b646b73327ecd4b3dbe17245be6d504d883407c9a462366fb8",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/stage_curtains.webp",
+    "bytes": 40354,
+    "sha256": "a51e26c2c9be98e8bb95fa246fb3092dab7dc3d511d7c08be053d86b8b1a8dcb",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "party_balloons",
+   "name": "Party Balloons",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "balloons",
+    "party",
+    "birthday",
+    "float",
+    "rise",
+    "birthday party",
+    "celebration",
+    "happy birthday",
+    "foil balloons",
+    "up"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/party_balloons.json",
+   "bytes": 2424,
+   "sha256": "41b1216a3b4ff1b1b682a010e4154dc863e413bf2e2980369fddde81cf030258",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/party_balloons.webp",
+    "bytes": 34620,
+    "sha256": "c967f97bbc70fbea1264762acf107155d1b0766ad620cb5dd44a7aaa987db08e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "balloon_lift",
+   "name": "Balloon Lift",
+   "kind": "out",
+   "category": "kids",
+   "tags": [
+    "balloons",
+    "fly",
+    "up",
+    "party",
+    "float",
+    "up up and away",
+    "birthday",
+    "fly away",
+    "goodbye"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/balloon_lift.json",
+   "bytes": 1599,
+   "sha256": "3b2dfa0a391d614c1f15a55d99718e4236730b9b9a680a015fae6b1b7144f6e6",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/balloon_lift.webp",
+    "bytes": 29786,
+    "sha256": "a3930ef1d60d8608542eaf2319529e9c3c81db78c0712ecf30e4d049abba85d5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "daily_news",
+   "name": "Daily News",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "newspaper",
+    "news",
+    "spin",
+    "headline",
+    "press",
+    "extra",
+    "breaking news",
+    "front page",
+    "headline",
+    "times"
+   ],
+   "kids": false,
+   "renderer": 5,
+   "file": "presets/daily_news.json",
+   "bytes": 664,
+   "sha256": "4a95b1a97fdcb34e4a44f0523b7625b4415a533f1e9c0bfe04be520cb0e5a1c4",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/daily_news.webp",
+    "bytes": 36120,
+    "sha256": "d5c814e5c0211b920b901f2755b5afc85eb40b8d8cc94ac49d7e6f671fe6660d",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "instant_photo",
+   "name": "Instant Photo",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "instant",
+    "print",
+    "photo",
+    "develop",
+    "retro",
+    "polaroid style",
+    "snapshot",
+    "film",
+    "memory",
+    "camera"
+   ],
+   "kids": false,
+   "renderer": 5,
+   "file": "presets/instant_photo.json",
+   "bytes": 1019,
+   "sha256": "c07efb1cf88157ec6bbaddb013cdbcb8f2951fc6895a398c6054827e99805529",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/instant_photo.webp",
+    "bytes": 37514,
+    "sha256": "8f58ee6ba876167d76afaa3ef113638e61444907db33a80245701c96dd7850fa",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "phone_screen",
+   "name": "Phone Screen",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "phone",
+    "screen",
+    "mobile",
+    "turn",
+    "zoom",
+    "smartphone",
+    "mobile",
+    "selfie",
+    "app",
+    "social"
+   ],
+   "kids": false,
+   "renderer": 5,
+   "file": "presets/phone_screen.json",
+   "bytes": 900,
+   "sha256": "b1000bd4bbb97f8460d33601ce900c2375a5fb9449b0a928eb44053999e61ab3",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/phone_screen.webp",
+    "bytes": 31126,
+    "sha256": "67309718c10387d109b1031d82248b762820fb844451f70ab6bb9fdcacecefa9",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "envelope_surprise",
+   "name": "Envelope Surprise",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "envelope",
+    "letter",
+    "surprise",
+    "hearts",
+    "open",
+    "love letter",
+    "mail",
+    "card",
+    "valentine",
+    "invitation",
+    "you've got mail"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/envelope_surprise.json",
+   "bytes": 2099,
+   "sha256": "2265ea45eb261497a6d34d8e91aab35c0c3b591d2efda29c9691892926f09326",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/envelope_surprise.webp",
+    "bytes": 27242,
+    "sha256": "654860cf421815515935a9f66601258dd2de1e0175298ecd231b8951262e63f5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "rocket_trail",
+   "name": "Rocket Trail",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "rocket",
+    "space",
+    "trail",
+    "blast",
+    "stars",
+    "space",
+    "astronaut",
+    "blast off",
+    "launch",
+    "galaxy"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/rocket_trail.json",
+   "bytes": 761,
+   "sha256": "61913f01a148476d292e5af5fafaee9c66f3a6990f04ae736d0de4049e3cc20c",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/rocket_trail.webp",
+    "bytes": 29426,
+    "sha256": "878ab2e6ad5964d5926cf6cf6b445891a19c13c3aab026a82e1dfd4822c6efdc",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "kitty_paw",
+   "name": "Kitty Paw",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "cat",
+    "paw",
+    "kitty",
+    "swipe",
+    "cute",
+    "kitten",
+    "meow",
+    "pet",
+    "cat swipe",
+    "funny"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/kitty_paw.json",
+   "bytes": 909,
+   "sha256": "8dd03df3ce76758c2fc19fa8e84acf860bd0530aaab61fa55e8ab3c548bfafd2",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/kitty_paw.webp",
+    "bytes": 31780,
+    "sha256": "9a2349c4ad38acf1d4b98a0ad290c03b383dbf3974879696ad23f44c27f6a882",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "press_start",
+   "name": "Press Start",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "game",
+    "retro",
+    "pixel",
+    "arcade",
+    "start",
+    "video game",
+    "8 bit",
+    "level up",
+    "player one",
+    "gamer"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/press_start.json",
+   "bytes": 781,
+   "sha256": "34f656edc3c2325a78154c5d4a80b5453fab0786560f25dcde205c1bd5990baf",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/press_start.webp",
+    "bytes": 40058,
+    "sha256": "19cfb040faf6215079766072163f0ae07c88340cd5345d9e3e491abaafb6a3ac",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "magic_door",
+   "name": "Magic Door",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "door",
+    "magic",
+    "portal",
+    "light",
+    "fantasy",
+    "portal",
+    "wonder",
+    "adventure",
+    "fairy door",
+    "imagination"
+   ],
+   "kids": true,
+   "renderer": 5,
+   "file": "presets/magic_door.json",
+   "bytes": 994,
+   "sha256": "167cafa96c8505d967cded0083de72bfd46f84d229f883ce2901857fe0fa286b",
+   "added": "2026-12-07",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/magic_door.webp",
+    "bytes": 29980,
+    "sha256": "4956d135ac3350cc0a9067afbb8989a599577a3ec58d5671e7a26d720f0579e1",
     "frames": 24,
     "cols": 6,
     "fps": 15,

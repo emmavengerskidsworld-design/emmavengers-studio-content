@@ -7,10 +7,10 @@ import math
 import sim_engine as se
 
 FX_CH = ["swirl", "ripple", "pinch", "wave", "zoomblur", "glitch", "scan", "dissolve", "sweep", "tint", "gray", "bloom",
-         "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak"]
-FX_REST = [0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-FX_MIN = [-30, 0, -2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0]
-FX_MAX = [30, 2, 2, 2, 1, 1, 1, 1, 2, 1, 1, 1.5, 1, 9, 1, 3, 1, 1, 2, 2, 1, 1, 1, 2]
+         "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak", "pixel"]
+FX_REST = [0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+FX_MIN = [-30, 0, -2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+FX_MAX = [30, 2, 2, 2, 1, 1, 1, 1, 2, 1, 1, 1.5, 1, 9, 1, 3, 1, 1, 2, 2, 1, 1, 1, 2, 1]
 PIECE_CH = ["tx", "ty", "sx", "sy", "s", "rot", "rx", "ry", "alpha", "burst", "jitter", "spin"]
 PIECE_REST = [0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]
 PIECE_MIN = [-4, -4, -8, -8, -8, -3600, -360, -360, 0, -4, -4, -3600]
@@ -20,6 +20,14 @@ MASK_K = [1.03, 1.45, 2.9, 3.3, 1.2, 1.12]      # mask size 1 = the shape just c
 PARTS = ["dot", "sparkle", "star", "heart", "confetti", "balloon", "petal", "smoke", "drop", "bubble", "flower", "ring"]
 OVERLAYS = {"curtain": 1, "flare": 2, "rays": 3, "hole": 4, "smoke": 5, "rainbow": 6, "vignette": 7, "frame": 8, "leak": 9}
 OVER_CH = {"curtain": "curtain", "flare": "flare", "rays": "flare", "hole": "hole", "smoke": "smoke", "rainbow": "rainbow", "vignette": "vignette", "leak": "leak"}
+# scene props (renderer 5): procedural objects drawn by fx.glsl PROP_FS (books, curtains, balloons, a phone...), each a posed rectangle
+PROP_CH = ["tx", "ty", "sx", "sy", "s", "rot", "rx", "ry", "alpha", "p0", "p1", "p2", "p3"]
+PROP_REST = [0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+PROP_MIN = [-4, -4, -8, -8, -8, -3600, -360, -360, 0, -50, -50, -50, -50]
+PROP_MAX = [4, 4, 8, 8, 8, 3600, 360, 360, 1, 50, 50, 50, 50]
+PROPS = {"book": 1, "shadow": 2, "stage": 3, "balloon": 4, "news": 5, "print": 6, "table": 7, "phone": 8, "glass": 9, "envback": 10,
+         "envfront": 11, "flap": 12, "rocket": 13, "paw": 14, "arcade": 15, "door": 16, "backdrop": 17}
+MAX_PROPS = 12
 ORDERS = ["index", "reverse", "center", "edges", "random", "lr", "rl", "tb", "bt", "angle"]
 MAX_PIECES = 64
 MAX_PARTICLES = 400
@@ -170,7 +178,7 @@ def scene(p, u, sec, aspect):
         "D2": [F["sweep"], F["tint"], F["gray"], clamp(P["glow"], 0, 1)],
         "D3": [clamp(P["alpha"], 0, 1), clamp(P["rgb"], 0, 1), clamp(P["blur"], 0, 1), sec],
         "D4": [As, seed, 1.0, float(mshape)],
-        "D5": [msize, F["bloom"], 0.0, 0.0],
+        "D5": [msize, F["bloom"], F["pixel"], clamp(float((fx.get("curl") or {}).get("paper", 0)), 0, 1)],
         "C0": hexcol(fx.get("tintColor", "#FFB347")), "C1": hexcol(fx.get("sweepColor", "#FFF4D6")), "C2": hexcol(fx.get("edgeColor", "#FF9A3C")),
     }
     overlays = fx.get("overlay", [])
@@ -191,7 +199,12 @@ def scene(p, u, sec, aspect):
             if bool(ps.get("front", True)) != front: continue
             q = particles(ps, sysi, u, As, sec)
             if q: draws.append({"kind": "parts", "quads": q})
-    over_draws(True); particle_draws(False)
+    def prop_draws(front):
+        for i, pr in enumerate(fx.get("props", [])[:MAX_PROPS]):
+            if (pr.get("layer", "front") == "front") != front: continue
+            d = prop_draw(pr, i, u, sec, As, P, Hg)
+            if d: draws.append(d)
+    over_draws(True); prop_draws(False); particle_draws(False)
     # clones (whole picture copies behind)
     cl = fx.get("clones")
     if cl and F["cloneA"] > 0.001:
@@ -267,12 +280,56 @@ def scene(p, u, sec, aspect):
             items.sort(key=lambda it: -it["depth"])
         draws.extend(items)
     draws.extend(clone_items)          # clones drawn over the picture ("front": ghost echoes)
+    prop_draws(True)
     over_draws(False)
     if mshape >= 0 and F["frame"] > 0.001 and msize > 0.02:
         fr = fx.get("mask", {})
         draws.append({"kind": "over", "O0": [8.0, F["frame"], As, sec], "O1": [.5, .5, 1.0, u], "O2": [float(mshape), msize, float(fr.get("width", .035)), 0.0], "OC": hexcol(fr.get("color", "#FFD54A"))})
     particle_draws(True)
     return draws
+
+def prop_rect(pr, As):
+    """Prop rectangle (x0, y0, x1, y1) in half-height units, y up (the frame spans x -As..As, y -1..1).
+    pad: [l, b, r, t] around the picture (+ padw: [l, r] in picture widths); box: [cx (frame half-widths), cy, hw, hh];
+    fit: [aspect, frac] sizes a box to fit frac of the frame keeping its aspect."""
+    if "pad" in pr:
+        l, b, r, t = [float(x) for x in pr["pad"]]; wl, wr = [float(x) for x in pr.get("padw", [0, 0])]
+        return (-As - l - wl * 2 * As, -1 - b, As + r + wr * 2 * As, 1 + t)
+    cx, cy, hw, hh = [float(x) for x in pr.get("box", [0, 0, .3, .3])]
+    if "fit" in pr:
+        ar, fr = [float(x) for x in pr["fit"]]; hh = min(fr, fr * As / ar); hw = hh * ar
+    ox, oy = [float(x) for x in pr.get("off", [0, 0])]     # off: extra offset in half-height units (e.g. a paw just right of the picture)
+    return (cx * As + ox - hw, cy + oy - hh, cx * As + ox + hw, cy + oy + hh)
+
+def prop_draw(pr, i, u, sec, As, P, Hg):
+    mode = PROPS.get(pr.get("kind"))
+    if mode is None: return None
+    v = dict(zip(PROP_CH, channels(pr.get("tracks", {}), pr.get("waves", []), PROP_CH, PROP_REST, PROP_MIN, PROP_MAX, u)))
+    att = pr.get("attach", "frame") == "picture"
+    alpha = v["alpha"] * (clamp(P["alpha"], 0, 1) if att else 1.0)
+    if alpha <= 0.001: return None
+    x0, y0, x1, y1 = prop_rect(pr, As)
+    if x1 - x0 <= 1e-6 or y1 - y0 <= 1e-6: return None
+    pv = pr.get("pivot", [0, 0])
+    xs = ((x0 + x1) / 2 + float(pv[0]) * (x1 - x0) / 2) / As; ys = (y0 + y1) / 2 + float(pv[1]) * (y1 - y0) / 2
+    Pp = pose_dict(tx=v["tx"], ty=v["ty"], sx=v["sx"] * v["s"], sy=v["sy"] * v["s"], rot=v["rot"], rx=v["rx"], ry=v["ry"], ax=xs / 2, ay=-ys / 2)
+    H = forward(Pp, As)
+    if att: H = mat_mul(Hg, H)
+    quad = [(x0 / As, y0, 0.0, 0.0), (x1 / As, y0, 1.0, 0.0), (x1 / As, y1, 1.0, 1.0), (x0 / As, y1, 0.0, 1.0)]
+    pts = [mat_apply(H, x, y) for (x, y, _, _) in quad]
+    if any(w <= 1e-4 for (_, _, w) in pts): return None
+    rx = v["rx"] + (P["rx"] if att else 0); ry = v["ry"] + (P["ry"] if att else 0)
+    shade = .72 + .28 * abs(math.cos(math.radians(rx)) * math.cos(math.radians(ry)))
+    W = x1 - x0; Hh = y1 - y0
+    ndc = [(x / w, y / w) for (x, y, w) in pts]
+    edge = lambda a, b: math.hypot((ndc[b][0] - ndc[a][0]) * As / 2, (ndc[b][1] - ndc[a][1]) / 2)
+    hfrac = max((edge(0, 3) + edge(1, 2)) / 2, 1e-3)      # prop height on screen, in frame heights (for antialiasing)
+    inner = [(-As - x0) / W * 2 - 1, (-1 - y0) / Hh * 2 - 1, (As - x0) / W * 2 - 1, (1 - y0) / Hh * 2 - 1]
+    cols = [hexcol(c) for c in (pr.get("colors") or [])[:3]]
+    cols += [[1.0, 1.0, 1.0]] * (3 - len(cols))
+    return {"kind": "prop", "verts": [(x, y, w, a, b) for (x, y, w), (_, _, a, b) in zip(pts, quad)],
+            "P0": [float(mode), alpha, W / Hh, sec], "P1": [v["p0"], v["p1"], v["p2"], v["p3"]], "P2": inner,
+            "P3": [float(pr.get("seed", i)), As, shade, hfrac], "PC0": cols[0], "PC1": cols[1], "PC2": cols[2]}
 
 def picture_draw(poly, H, look, alpha, shade, cull=False):
     if alpha <= 0.001: return None

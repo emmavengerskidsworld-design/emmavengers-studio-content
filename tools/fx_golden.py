@@ -9,6 +9,9 @@ def flat(d):
     k = d["kind"]; o = {"kind": k}
     if k in ("piece", "curl"):
         o["look"] = [r(x) for n in ("D0", "D1", "D2", "D3", "D4", "D5", "C0", "C1", "C2") for x in d[n]]
+    if k == "prop":
+        o["verts"] = [r(x) for v in d["verts"] for x in v]
+        o["prop"] = [r(x) for n in ("P0", "P1", "P2", "P3", "PC0", "PC1", "PC2") for x in d[n]]
     if k == "piece": o["verts"] = [r(x) for v in d["verts"] for x in v]
     if k == "curl": o["hi"] = [r(x) for x in d["Hi"]]; o["cu"] = [r(x) for x in d["CU"]]
     if k == "over": o["over"] = [r(x) for n in ("O0", "O1", "O2", "OC") for x in d[n]]

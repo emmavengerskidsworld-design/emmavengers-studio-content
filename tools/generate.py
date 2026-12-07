@@ -12,9 +12,9 @@ OUT = os.path.join(HERE, '..', 'motions')
 BUNDLE = os.path.join(HERE, '..', 'app-bundle')
 IN_CATS = ["fade", "zoom", "slide", "spin", "3d", "reveal", "bounce", "glitch", "kids"]
 COMBO_CATS = ["loop", "kenburns"]
-FX_CATS = ["light", "glitch", "mask", "3d", "vibration", "particles", "kids"]      # effect animations (renderer 4)
+FX_CATS = ["scenes", "light", "glitch", "mask", "3d", "vibration", "particles", "kids"]      # effect animations (renderers 4-5)
 # chips of the Animations sheet, in order ("trending" = entries flagged trending, "basic" = the simple motions, renderer 1-3)
-CHIPS = ["trending", "basic", "light", "glitch", "mask", "3d", "vibration", "particles", "kids"]
+CHIPS = ["trending", "scenes", "basic", "light", "glitch", "mask", "3d", "vibration", "particles", "kids"]
 ALL_CATS = list(dict.fromkeys(IN_CATS + COMBO_CATS + FX_CATS))
 
 def load_library():

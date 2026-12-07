@@ -1,4 +1,4 @@
-// Emmavengers Studio effect renderer (renderer 4). ONE source for the app (preview + export) and the catalog tools
+// Emmavengers Studio effect renderer (renderers 4 and 5). ONE source for the app (preview + export) and the catalog tools
 // (thumbnails, contact sheets, distinctness check), so every picture of an effect comes from the same shader code.
 // Sections start with "//@ NAME". GLSL ES 1.00. All original code.
 
@@ -59,7 +59,7 @@ uniform vec4 D1;   // zoom blur, glitch, scanlines, dissolve
 uniform vec4 D2;   // light sweep position, tint, grey, flash (glow)
 uniform vec4 D3;   // alpha, rgb split, blur, seconds
 uniform vec4 D4;   // aspect, seed, shade, mask shape (-1 = none)
-uniform vec4 D5;   // mask size, bloom, -, -
+uniform vec4 D5;   // mask size, bloom, pixelate, page-back paper (curl)
 uniform vec3 C0;   // tint colour
 uniform vec3 C1;   // sweep colour
 uniform vec3 C2;   // dissolve edge colour
@@ -130,6 +130,7 @@ void main() {
 #else
   uv = vUv;
 #endif
+  if (D5.z > 0.0001) { float cells = 4.0 + 150.0 * pow(1.0 - clamp(D5.z, 0.0, 1.0), 2.2); vec2 g = vec2(cells * D4.x, cells); uv = (floor(uv * g) + 0.5) / g; }   // pixelate
   vec2 du = distort(uv);
   vec4 c = look(du);
   if (c.a <= 0.0) { gl_FragColor = vec4(0.0); return; }
@@ -148,7 +149,7 @@ void main() {
   if (D2.x > -0.9) { float dd = dot(uv - 0.5, vec2(0.894, 0.447)) - (D2.x - 0.5) * 1.5; col += C1 * exp(-dd * dd / 0.0035) * 0.9; }
   if (D1.z > 0.0001) col *= 1.0 - D1.z * 0.45 * step(0.5, fract(sp.y * 180.0));
   col *= D4.z;
-  if (back > 0.0) col = mix(col, vec3(0.93, 0.92, 0.9), 0.55) * back;
+  if (back > 0.0) col = mix(col, vec3(0.93, 0.92, 0.9), 0.55 + 0.4 * D5.w) * mix(back, 0.55 + 0.45 * back, D5.w);
   col += (1.0 - col) * clamp(D2.w, 0.0, 1.0);
   if (D4.w > -0.5) {                                                           // shape mask (screen space)
     vec2 p = (sp - 0.5) * 2.0 * vec2(D4.x, 1.0);
@@ -257,4 +258,426 @@ void main() {
   }
   if (add > 0.5) gl_FragColor = vec4(col * a, 0.0);        // additive: blend ONE, ONE_MINUS_SRC_ALPHA with alpha 0
   else gl_FragColor = vec4(col * a, a);
+}
+
+//@ PROP_FS
+// Scene props (renderer 5): procedural, original artwork drawn on a posed rectangle (see tools/fx_engine.py prop_draw).
+uniform vec4 Vp;          // viewport (x, y, w, h) in pixels
+uniform vec4 P0;          // mode, alpha, prop aspect (w / h), seconds
+uniform vec4 P1;          // p0..p3 (meaning per mode)
+uniform vec4 P2;          // the picture's rectangle inside the prop (q units, -1..1)
+uniform vec4 P3;          // seed, frame aspect, shade, prop height on screen (fraction of the frame height)
+uniform vec3 PC0; uniform vec3 PC1; uniform vec3 PC2;
+varying vec2 vUv;
+float sdBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+float sdSeg(vec2 p, vec2 a, vec2 b) { vec2 pa = p - a; vec2 ba = b - a; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0); return length(pa - ba * h); }
+float fillA(float d, float w) { return 1.0 - smoothstep(-w, w, d); }
+vec2 rot2(vec2 p, float a) { float c = cos(a); float s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
+void lay(inout vec4 acc, vec3 c, float a) { acc.rgb = c * a + acc.rgb * (1.0 - a); acc.a = a + acc.a * (1.0 - a); }
+// 5x7 pixel font (original): column bit masks, bit r = row r from the top. Codes: 0 space, 1 A, 2 D, 3 E, 4 G, 5 I, 6 M, 7 N, 8 O, 9 R, 10 S, 11 T, 12 V, 13 Y, 14 ?, 15 !, 16 H, 17 >
+float gcol(float ch, float x) {
+  vec4 a = vec4(0.0); float b = 0.0;
+  if (ch < 1.5) { a = vec4(126.0, 9.0, 9.0, 9.0); b = 126.0; }
+  else if (ch < 2.5) { a = vec4(127.0, 65.0, 65.0, 65.0); b = 62.0; }
+  else if (ch < 3.5) { a = vec4(127.0, 73.0, 73.0, 73.0); b = 65.0; }
+  else if (ch < 4.5) { a = vec4(62.0, 65.0, 65.0, 73.0); b = 57.0; }
+  else if (ch < 5.5) { a = vec4(65.0, 65.0, 127.0, 65.0); b = 65.0; }
+  else if (ch < 6.5) { a = vec4(127.0, 2.0, 12.0, 2.0); b = 127.0; }
+  else if (ch < 7.5) { a = vec4(127.0, 2.0, 4.0, 8.0); b = 127.0; }
+  else if (ch < 8.5) { a = vec4(62.0, 65.0, 65.0, 65.0); b = 62.0; }
+  else if (ch < 9.5) { a = vec4(127.0, 9.0, 25.0, 41.0); b = 70.0; }
+  else if (ch < 10.5) { a = vec4(70.0, 73.0, 73.0, 73.0); b = 49.0; }
+  else if (ch < 11.5) { a = vec4(1.0, 1.0, 127.0, 1.0); b = 1.0; }
+  else if (ch < 12.5) { a = vec4(31.0, 32.0, 64.0, 32.0); b = 31.0; }
+  else if (ch < 13.5) { a = vec4(3.0, 4.0, 120.0, 4.0); b = 3.0; }
+  else if (ch < 14.5) { a = vec4(2.0, 1.0, 81.0, 9.0); b = 6.0; }
+  else if (ch < 15.5) { a = vec4(0.0, 0.0, 95.0, 0.0); b = 0.0; }
+  else if (ch < 16.5) { a = vec4(14.0, 31.0, 62.0, 31.0); b = 14.0; }
+  else if (ch < 17.5) { a = vec4(127.0, 62.0, 28.0, 8.0); b = 0.0; }
+  if (ch < 0.5) return 0.0;
+  return x < 0.5 ? a.x : x < 1.5 ? a.y : x < 2.5 ? a.z : x < 3.5 ? a.w : b;
+}
+// strings: 0 "EMMAVENGERS TIMES", 1 "READY?", 2 "GO!", 3 "HHH"
+float charAt(float s, float i) {
+  if (s < 0.5) {
+    if (i < 0.5) return 3.0;
+    else if (i < 1.5) return 6.0;
+    else if (i < 2.5) return 6.0;
+    else if (i < 3.5) return 1.0;
+    else if (i < 4.5) return 12.0;
+    else if (i < 5.5) return 3.0;
+    else if (i < 6.5) return 7.0;
+    else if (i < 7.5) return 4.0;
+    else if (i < 8.5) return 3.0;
+    else if (i < 9.5) return 9.0;
+    else if (i < 10.5) return 10.0;
+    else if (i < 11.5) return 0.0;
+    else if (i < 12.5) return 11.0;
+    else if (i < 13.5) return 5.0;
+    else if (i < 14.5) return 6.0;
+    else if (i < 15.5) return 3.0;
+    else if (i < 16.5) return 10.0;
+  }
+  else if (s < 1.5) {
+    if (i < 0.5) return 9.0;
+    else if (i < 1.5) return 3.0;
+    else if (i < 2.5) return 1.0;
+    else if (i < 3.5) return 2.0;
+    else if (i < 4.5) return 13.0;
+    else if (i < 5.5) return 14.0;
+  }
+  else if (s < 2.5) {
+    if (i < 0.5) return 4.0;
+    else if (i < 1.5) return 8.0;
+    else if (i < 2.5) return 15.0;
+  }
+  else if (s < 3.5) {
+    if (i < 0.5) return 16.0;
+    else if (i < 1.5) return 16.0;
+    else if (i < 2.5) return 16.0;
+  }
+  return 0.0;
+}
+float strLen(float s) { return s < 0.5 ? 17.0 : s < 1.5 ? 6.0 : s < 2.5 ? 3.0 : s < 3.5 ? 3.0 : 0.0; }
+// text in cell units: c.x to the right (6 cells per character), c.y down (rows 0..6)
+float txt(vec2 c, float s) {
+  float n = strLen(s);
+  if (c.x < 0.0 || c.y < 0.0 || c.y >= 7.0 || c.x >= n * 6.0 - 1.0) return 0.0;
+  float i = floor(c.x / 6.0); float x = c.x - i * 6.0; if (x >= 5.0) return 0.0;
+  float bits = gcol(charAt(s, i), floor(x));
+  return mod(floor(bits / exp2(floor(c.y))), 2.0);
+}
+// foil balloon body: 0 round, 1 heart, 2 star
+float balloonD(vec2 x, float k, float R) {
+  if (k < 0.5) { vec2 y = x / vec2(0.9, 1.04); if (y.y < 0.0) y.x *= 1.0 + 0.35 * clamp(-y.y / R, 0.0, 1.0); return (length(y) - R) * 0.92; }
+  if (k < 1.5) return sdShape(3.0, x * vec2(0.95, 1.0) - vec2(0.0, R * 0.08), R * 1.4);
+  return sdShape(2.0, rot2(x, 0.0), R * 1.18) - R * 0.07;
+}
+vec2 rocketPath(float t, float ar) { return vec2(mix(-ar - 0.4, ar + 0.4, t), -0.6 + 0.95 * t + 0.3 * sin(t * 3.14159)); }
+float pawD(vec2 p, float ar) {
+  vec2 c = vec2(-ar + 0.95, 0.0);
+  float d = sdSeg(p, c, vec2(ar + 0.6, -0.05)) - 0.5;
+  d = min(d, length((p - c) * vec2(1.0, 1.05)) - 0.8);
+  for (int i = 0; i < 4; i++) { float an = radians(132.0 + 32.0 * float(i)); d = min(d, length(p - c - 0.74 * vec2(cos(an), sin(an))) - 0.27); }
+  return d;
+}
+float doorD(vec2 p, float wd, float yb, float yt) {
+  float b = sdBox(p - vec2(0.0, (yb + yt) * 0.5), vec2(wd, (yt - yb) * 0.5), 0.0);
+  float c = length(p - vec2(0.0, yt)) - wd;
+  return p.y > yt ? c : b;
+}
+vec3 polka(vec2 p, vec3 a, vec3 b) { vec2 g = fract(p * 7.0) - 0.5; float d = length(g) - 0.17; return mix(a, b, 1.0 - smoothstep(-0.03, 0.03, d)); }
+void main() {
+  float m = P0.x; float ar = P0.z; float sec = P0.w; float seed = P3.x;
+  vec2 q = vUv * 2.0 - 1.0; vec2 p = vec2(q.x * ar, q.y);
+  float aa = 2.0 / max(P3.w * Vp.w, 4.0);          // about one pixel, in p units
+  vec4 acc = vec4(0.0); vec3 add = vec3(0.0);
+  vec4 pr = P2 * vec4(ar, 1.0, ar, 1.0);            // picture rectangle in p units (x0, y0, x1, y1)
+  vec2 pc = vec2(pr.x + pr.z, pr.y + pr.w) * 0.5; vec2 ph = vec2(pr.z - pr.x, pr.w - pr.y) * 0.5;
+  if (m < 1.5) {                                                        // 1 open storybook (the picture is its right page)
+    float sp = pr.x; float pw = pr.z - pr.x;
+    vec2 c = vec2(sp, pc.y); vec2 hb = vec2(pw, ph.y);
+    float dc = sdBox(p - c - vec2(0.0, -0.012), hb + vec2(0.07, 0.075), 0.05);
+    lay(acc, vec3(0.0), (1.0 - smoothstep(-0.05, 0.14, sdBox(p - c - vec2(0.04, -0.07), hb + vec2(0.07, 0.075), 0.06))) * 0.5);
+    vec3 cov = PC0 * (0.78 + 0.22 * fbm(p * 14.0 + seed)) * (0.82 + 0.18 * smoothstep(0.0, -0.05, dc));
+    cov = mix(cov, PC2, (1.0 - smoothstep(0.004, 0.01, abs(dc + 0.026))) * 0.9);
+    lay(acc, cov, fillA(dc, aa));
+    float dp = sdBox(p - c, hb, 0.008);
+    float stack = step(0.0, dp) * step(dp, 0.045) * step(abs(p.x - sp), pw - 0.002 + 0.045);
+    lay(acc, PC1 * (0.72 + 0.2 * step(0.5, fract(dp * 160.0))), stack * fillA(dc + 0.01, aa));
+    float gx = abs(p.x - sp);
+    vec3 paper = PC1 * (0.94 + 0.06 * vnoise(p * 45.0));
+    paper *= 0.6 + 0.4 * smoothstep(0.0, 0.25 * pw, gx);
+    paper *= 1.0 - 0.07 * smoothstep(0.75 * pw, pw, gx) + 0.05 * smoothstep(0.3 * pw, 0.6 * pw, gx);
+    if (p.x < sp) {                                                     // left page: soft lines (no real text) and a star doodle
+      vec2 lp = vec2((p.x - (sp - pw)) / pw, (p.y - pr.y) / (2.0 * ph.y));
+      float row = floor(lp.y * 24.0); float fy = fract(lp.y * 24.0);
+      float len = 0.5 + 0.4 * hash(vec2(row, 3.0 + seed));
+      float inl = step(0.12, lp.x) * step(lp.x, 0.12 + len * 0.72) * step(0.38, fy) * step(fy, 0.62) * step(0.08, lp.y) * step(lp.y, 0.56);
+      paper = mix(paper, PC1 * 0.45, inl * 0.5);
+      float ds = sdShape(2.0, p - vec2(sp - pw * 0.5, pr.y + ph.y * 1.5), min(pw, ph.y) * 0.28);
+      paper = mix(paper, mix(paper, PC2, 0.35), fillA(ds, aa));
+      paper = mix(paper, PC2 * 0.85, 1.0 - smoothstep(0.004, 0.009, abs(ds)));
+    }
+    lay(acc, paper, fillA(dp, aa));
+  } else if (m < 2.5) {                                                 // 2 soft shadow (p2 softness; p0, p1 = page-curl amount, radius)
+    float soft = P1.z > 0.0 ? P1.z : 0.05;
+    float d = sdBox(p, vec2(ar, 1.0) - 2.0 * soft, soft);
+    float a = (1.0 - smoothstep(-soft, soft, d)) * (P1.w > 0.0 ? P1.w : 0.5);
+    if (P1.y > 0.0) {
+      float xs = (q.x - P2.x) / (P2.z - P2.x) * 2.0 - 1.0; float As = P3.y;
+      float cut = 1.0 - P1.x * (2.0 + 3.14159 * P1.y / As) + P1.y / As;      // the edge of the rolling page; its shadow falls beyond it
+      a *= 1.0 - smoothstep(cut, cut + 0.4, xs);
+    }
+    acc = vec4(0.0, 0.0, 0.0, a);
+  } else if (m < 3.5) {                                                 // 3 theatre stage: p0 closed, p1 spotlight, p2 valance lift, p3 drapes
+    vec2 s = vUv; float cl = clamp(P1.x, 0.0, 1.0); float op = 1.0 - cl; float sa = aa / (2.0 * ar);
+    float left = step(s.x, 0.5); float side = left > 0.5 ? s.x : 1.0 - s.x;
+    float tie = exp(-pow((s.y - 0.36) / 0.2, 2.0));
+    float e = 0.5 * cl + 0.003 + P1.w * op * (0.12 - 0.06 * tie + 0.025 * (1.0 - s.y));
+    e += 0.005 * sin(sec * 2.4 + s.y * 5.0 + left * 2.0) * (0.4 + op);
+    float inC = 1.0 - smoothstep(e - sa, e + sa, side);
+    float f = side / max(e, 0.01);
+    float fo = pow(0.5 + 0.5 * cos(f * 6.2832 * (3.0 + 4.0 * cl) + 0.8), 0.85);
+    vec3 vel = PC0 * (0.25 + 0.95 * fo) * (0.7 + 0.3 * s.y) + PC0 * pow(fo, 7.0) * 0.4;
+    vel *= 0.9 + 0.1 * vnoise(vec2(f * 40.0, s.y * 260.0));
+    vel = mix(vel, vel * 1.4 + 0.04, smoothstep(e - 0.025, e, side) * 0.45);
+    vel = mix(vel, PC2 * (0.65 + 0.35 * step(0.5, fract(f * 22.0))), step(s.y, 0.04));
+    float rope = (1.0 - smoothstep(0.004, 0.009, abs(s.y - 0.36 - 0.025 * sin(f * 3.14159)))) * step(0.2, op) * step(0.25, f);
+    vel = mix(vel, PC2 * 1.1, rope);
+    vec2 sc = vec2(0.0, -0.05); float sr = 0.48 * min(ar, 1.0) + 0.08;
+    float light = P1.y * (1.0 - smoothstep(sr * 0.6, sr * 1.05, length(p - sc)));
+    vel = vel * (mix(1.0, 0.55, P1.y) + light * 0.55) + PC1 * light * (0.12 + 0.22 * fo);
+    lay(acc, vel, inC);
+    float vy = 0.875 + P1.z * 0.22; float fr = fract(s.x * 4.0);
+    float yb = vy - 0.045 * sin(fr * 3.14159);
+    float inV = 1.0 - smoothstep(-sa, sa, yb - s.y);
+    vec3 val = PC0 * 0.85 * (0.55 + 0.45 * sin(fr * 3.14159)) * (0.85 + 0.15 * cos((s.y - yb) * 60.0));
+    val = mix(val, PC2, (1.0 - smoothstep(0.008, 0.012, s.y - yb)) * inV);
+    val = mix(val, PC2 * 0.8, (1.0 - smoothstep(0.003, 0.005, abs(s.y - vy - 0.06))));
+    lay(acc, val * (mix(1.0, 0.7, P1.y)), inV);
+    vec2 tq = vec2((fract(s.x * 4.0 + 0.5) - 0.5) / 4.0 * 2.0 * ar, (s.y - (vy - 0.075)) * 2.0);
+    float tas = min(length(tq * vec2(1.0, 0.7)) - 0.028, sdSeg(tq, vec2(0.0), vec2(0.0, 0.09)) - 0.008);
+    lay(acc, PC2 * (0.8 + 0.3 * smoothstep(0.03, -0.03, tq.x)), fillA(tas, aa));
+    add = PC1 * light * 0.22 * (1.0 - acc.a);
+  } else if (m < 4.5) {                                                 // 4 foil balloon (p0 shape 0 round 1 heart 2 star), string below
+    float R = ar * 0.9; vec2 bc = vec2(0.0, 1.0 - R * 1.13);
+    float sw = sin(sec * 1.6 + seed * 2.1) * 0.06;
+    vec2 bp = rot2(p - bc, sw); float k = P1.x;
+    vec2 kn = bc + rot2(vec2(0.0, -R * (k < 0.5 ? 1.08 : k < 1.5 ? 1.02 : 0.98)), -sw);
+    if (p.y < kn.y) {
+      float xs = kn.x + sin(p.y * 7.0 + sec * 2.2 + seed) * 0.035 * clamp((kn.y - p.y) * 1.2, 0.0, 1.0);
+      lay(acc, PC2 * (0.75 + 0.25 * sin(p.y * 90.0)), fillA(abs(p.x - xs) - 0.006, aa));
+    }
+    lay(acc, PC0 * 0.7, fillA(sdBox(p - kn - vec2(0.0, -0.02), vec2(0.035, 0.03), 0.015), aa));
+    float d = balloonD(bp, k, R);
+    float t = clamp(-d / (R * 0.55), 0.0, 1.0); float e = R * 0.012;
+    vec2 g = vec2(balloonD(bp + vec2(e, 0.0), k, R) - balloonD(bp - vec2(e, 0.0), k, R), balloonD(bp + vec2(0.0, e), k, R) - balloonD(bp - vec2(0.0, e), k, R));
+    g = g / max(length(g), 1e-5);
+    g += (vec2(vnoise(bp * 26.0 / R * 0.2 + seed), vnoise(bp * 26.0 / R * 0.2 + 5.0 + seed)) - 0.5) * 0.5 * t;
+    vec3 n = normalize(vec3(g * (1.0 - t) * 1.5, 0.3 + t));
+    vec3 L = normalize(vec3(-0.45, 0.6, 0.66));
+    float dif = max(dot(n, L), 0.0); float spec = pow(max(reflect(-L, n).z, 0.0), 30.0);
+    float env = smoothstep(-0.2, 0.8, n.y) * 0.5 + 0.5 * pow(max(dot(n, normalize(vec3(0.6, -0.2, 0.75))), 0.0), 6.0);
+    vec3 col = PC0 * (0.25 + 0.7 * dif) + mix(PC0, PC1, 0.5) * env * 0.5 + vec3(1.0) * spec * 1.2;
+    col *= 1.0 - 0.3 * exp(-pow((-d - R * 0.07) / (R * 0.025), 2.0));
+    lay(acc, col, fillA(d, aa));
+  } else if (m < 5.5) {                                                 // 5 newspaper front page (our own masthead, column lines, no real text)
+    vec3 paper = PC0 * (0.93 + 0.07 * fbm(p * 26.0 + seed));
+    paper *= 1.0 - 0.12 * smoothstep(0.55, 1.0, max(abs(q.x), abs(q.y)));
+    vec3 ink = PC1; float mg = 0.07;
+    float top = 1.0 - mg; float mb = pr.w + 0.07;
+    float cell = min((2.0 * ar - 2.0 * mg) / 101.0, (top - mb - 0.05) / 7.0);
+    vec2 tc = vec2((p.x + 50.5 * cell) / cell, ((top + mb + 0.035) * 0.5 + 3.5 * cell - p.y) / cell);
+    float tx = txt(tc, 0.0);
+    paper = mix(paper, ink, tx);
+    float rule = (1.0 - smoothstep(0.002, 0.004, abs(p.y - (mb - 0.02)))) + (1.0 - smoothstep(0.004, 0.007, abs(p.y - (mb - 0.004))));
+    rule *= step(abs(p.x), ar - mg);
+    paper = mix(paper, ink, clamp(rule, 0.0, 1.0));
+    float dash = step(abs(p.y - (mb + 0.012)), 0.004) * step(abs(p.x), ar - mg) * step(0.5, fract(p.x * 30.0)) * step(cell * 7.0 + 0.09, top - mb);
+    paper = mix(paper, ink * 1.6, dash * 0.4);
+    vec2 cp = p; float inPic = step(abs(cp.x - pc.x), ph.x + 0.035) * step(abs(cp.y - pc.y), ph.y + 0.035);
+    float body = step(p.y, mb - 0.05) * step(-1.0 + mg, p.y) * step(abs(p.x), ar - mg) * (1.0 - inPic);
+    float colw = (2.0 * (ar - mg) + 0.04) / 3.0; float ci = floor((p.x + ar - mg) / colw); float cx = fract((p.x + ar - mg) / colw) * colw;
+    float lh = 0.034; float rowi = floor((mb - 0.05 - p.y) / lh); float fy = fract((mb - 0.05 - p.y) / lh);
+    float head = step(rowi, 1.5) * step(pr.y - 0.1, p.y) * 0.0;
+    float len = hash(vec2(rowi, ci + seed)) < 0.12 ? 0.45 : 1.0;
+    float ln = step(cx, (colw - 0.04) * len) * step(0.35, fy) * step(fy, 0.72);
+    float big = step(p.y, pr.y - 0.04) * step(pr.y - 0.04 - 2.0 * lh, p.y);
+    ln = mix(ln, step(cx, (colw - 0.04) * 0.85) * step(0.15, fy), big);
+    paper = mix(paper, ink, body * ln * mix(0.42, 0.85, big));
+    float cap = step(abs(p.y - (pr.y - 0.022)), 0.005) * step(abs(p.x - pc.x), ph.x * 0.6);
+    paper = mix(paper, ink, cap * 0.0);
+    lay(acc, paper, fillA(sdBox(p, vec2(ar, 1.0) - 0.004, 0.008), aa));
+  } else if (m < 6.5) {                                                 // 6 instant-print border
+    vec3 w = PC0 * (0.95 + 0.05 * vnoise(p * 70.0 + seed));
+    float dpic = sdBox(p - pc, ph, 0.0);
+    w *= 1.0 - 0.18 * exp(-max(dpic, 0.0) * 90.0);
+    w *= 0.93 + 0.07 * smoothstep(1.0, -0.6, q.x + q.y);
+    lay(acc, w, fillA(sdBox(p, vec2(ar, 1.0) - 0.004, 0.025), aa));
+  } else if (m < 7.5) {                                                 // 7 wooden table top
+    float k = p.x * 2.6 + 9.0; float plank = floor(k); float fx = fract(k);
+    vec3 wood = PC0 * (0.82 + 0.3 * hash(vec2(plank, seed + 1.0)));
+    float grain = fbm(vec2(p.x * 30.0 + plank * 7.3, p.y * 2.6 + plank));
+    wood *= 0.78 + 0.34 * grain;
+    wood *= 0.93 + 0.07 * sin((p.y * 5.0 + grain * 5.0 + plank * 1.7) * 3.0);
+    wood *= 0.5 + 0.5 * smoothstep(0.0, 0.025, fx) * smoothstep(1.0, 0.975, fx);
+    wood *= 0.55 + 0.6 * exp(-dot(p - vec2(-0.15 * ar, 0.35), p - vec2(-0.15 * ar, 0.35)) * 0.55);
+    acc = vec4(wood, 1.0);
+  } else if (m < 8.5) {                                                 // 8 phone body (the picture is its screen)
+    float R = 0.13 * min(1.0, ph.y * 1.6 / max(ph.x, 0.001) > 1.0 ? 1.0 : 1.0);
+    float d = sdBox(p, vec2(ar, 1.0) - 0.008, R);
+    vec3 body = PC0 * (0.75 + 0.4 * smoothstep(-1.0, 1.0, q.y * 0.6 - q.x * 0.4));
+    body = mix(body, PC1, exp(d * 70.0) * 0.75);
+    body = mix(body, PC0 * 0.5, exp(d * 22.0) * 0.25 * (1.0 - exp(d * 70.0)));
+    lay(acc, body, fillA(d, aa));
+    float db = sdBox(p - pc, ph + 0.03, 0.06);
+    lay(acc, vec3(0.02, 0.02, 0.03), fillA(db, aa));
+    float cy = pr.w + (1.0 - pr.w) * 0.5;
+    lay(acc, vec3(0.08, 0.09, 0.12), fillA(sdBox(p - vec2(0.0, cy), vec2(0.07, 0.008), 0.008), aa));
+    lay(acc, vec3(0.1, 0.16, 0.3), fillA(length(p - vec2(0.13, cy)) - 0.016, aa));
+    add += vec3(0.35, 0.5, 0.8) * fillA(length(p - vec2(0.124, cy + 0.006)) - 0.005, aa) * 0.6;
+  } else if (m < 9.5) {                                                 // 9 phone glass over the screen: round corners, camera hole, glare
+    float d = sdBox(p, vec2(ar, 1.0), 0.075);
+    lay(acc, PC0, smoothstep(-aa, aa, d));
+    lay(acc, PC0, fillA(length(p - vec2(0.0, 1.0 - 0.07)) - 0.022, aa));
+    float g = exp(-pow((q.x * 0.6 + q.y * 0.8 - (P1.y * 3.2 - 1.6)) / 0.22, 2.0)) + 0.4 * exp(-pow((q.x * 0.6 + q.y * 0.8 - (P1.y * 3.2 - 1.95)) / 0.06, 2.0));
+    add += vec3(1.0) * g * P1.x * 0.3 * (1.0 - smoothstep(-aa, aa, d));
+  } else if (m < 10.5) {                                                // 10 envelope back (inside, a polka-dot liner)
+    vec3 c = polka(p + seed, PC1 * 0.8, PC2) * (0.75 + 0.25 * smoothstep(-1.0, 1.0, q.y));
+    lay(acc, c, fillA(sdBox(p, vec2(ar, 1.0) - 0.01, 0.03), aa));
+  } else if (m < 11.5) {                                                // 11 envelope front pocket (top edge dips in a V)
+    float vy = 1.0 - 0.42 * (1.0 - abs(p.x) / ar);
+    float d = max(sdBox(p, vec2(ar, 1.0) - 0.01, 0.03), (p.y - vy) * 0.9);
+    vec3 c = PC0 * (0.95 + 0.05 * fbm(p * 30.0));
+    vec2 o = vec2(0.0, -0.05);
+    float bl = (p.y - o.y) - (abs(p.x) / ar) * (-1.0 - o.y) * -1.0;
+    float lower = step(p.y, o.y + (abs(p.x) / ar) * (1.0 + o.y) * -1.0 + 0.0);
+    float tri = step(p.y - (-1.0), (1.0 - abs(p.x) / ar) * 0.95);
+    c *= mix(0.9, 1.06, tri);
+    float crease = 1.0 - smoothstep(0.0, 0.012, abs(p.y + 1.0 - (1.0 - abs(p.x) / ar) * 0.95));
+    c *= 1.0 - 0.18 * crease;
+    lay(acc, c, fillA(d, aa));
+  } else if (m < 12.5) {                                                // 12 envelope flap (tip down); p1 >= 0.5 shows the inside
+    float w = ar * (q.y + 0.25) / 1.25;                                  // tip at q.y = -0.25, base along the top edge
+    float d = max((abs(p.x) - w) / sqrt(1.0 + ar * ar / 1.5625), -0.25 - q.y);
+    d = max(d, sdBox(p, vec2(ar, 1.0) - 0.01, 0.02));
+    vec3 c;
+    if (P1.y < 0.5) {
+      c = PC0 * (0.9 + 0.1 * smoothstep(-1.0, 1.0, q.y)) * (0.95 + 0.05 * fbm(p * 30.0));
+      c *= 1.0 - 0.25 * exp(d * 40.0);
+      float hd = sdShape(3.0, p - vec2(0.0, -0.02), 0.16);
+      c = mix(c, PC2 * (0.85 + 0.3 * smoothstep(0.1, -0.1, p.x + p.y + 0.02)), fillA(hd, aa));
+      c = mix(c, vec3(1.0), fillA(length(p - vec2(-0.05, 0.05)) - 0.022, aa) * 0.7);
+    } else c = polka(p + seed, PC1 * 0.8, PC2 * 0.9) * 0.9;
+    lay(acc, c, fillA(d, aa));
+  } else if (m < 13.5) {                                                // 13 night sky; a rocket flies and its exhaust trail opens onto the picture
+    float tc = P1.x;
+    float dm = 9.0; float tm = 0.0;
+    for (int i = 0; i < 28; i++) {
+      float a0 = tc * float(i) / 28.0; float a1 = tc * float(i + 1) / 28.0;
+      vec2 A = rocketPath(a0, ar); vec2 B = rocketPath(a1, ar);
+      vec2 pa = p - A; vec2 ba = B - A; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+      float dd = length(pa - ba * h); if (dd < dm) { dm = dd; tm = mix(a0, a1, h); }
+    }
+    float age = max(tc - tm, 0.0);
+    float r = (0.03 + 0.55 * age + P1.y * 3.0) * (0.8 + 0.4 * fbm(p * 4.0 + vec2(sec * 0.4, 0.0) + seed));
+    r *= smoothstep(0.0, 0.04, age + 0.015);
+    vec3 sky = mix(PC1, PC0, smoothstep(-1.0, 1.0, p.y));
+    vec2 sg = floor(p * 14.0); float sh = hash(sg + seed);
+    float tw = 0.6 + 0.4 * sin(sec * 5.0 + sh * 30.0);
+    sky += vec3(1.0, 0.97, 0.85) * step(0.88, sh) * (1.0 - smoothstep(0.0, 0.03, length(fract(p * 14.0) - 0.5) - 0.02)) * tw;
+    sky += PC2 * 0.18 * fbm(p * 1.5 + 3.0) * (1.0 - smoothstep(-0.5, 0.8, p.y));
+    float inT = smoothstep(r - 0.015, r + 0.015, dm);
+    lay(acc, sky, inT);
+    float puff = (1.0 - smoothstep(0.0, 0.05 + 0.04 * age, abs(dm - r - 0.01))) * (0.55 + 0.45 * vnoise(p * 18.0 + seed)) * step(0.001, tc) * (1.0 - smoothstep(1.5, 3.0, P1.y * 3.0 + age));
+    lay(acc, vec3(1.0, 0.98, 0.95), clamp(puff, 0.0, 1.0) * 0.95);
+    if (tc > 0.0 && tc < 1.3) {
+      vec2 R0 = rocketPath(tc, ar); vec2 dir = normalize(rocketPath(tc + 0.01, ar) - R0);
+      vec2 lp = vec2(dot(p - R0, dir), dot(p - R0, vec2(-dir.y, dir.x))) / 0.9;
+      float fl = 0.09 + 0.03 * sin(sec * 40.0) + 0.02 * vnoise(vec2(sec * 20.0, 0.0));
+      float flame = length((lp - vec2(-0.13 - fl * 0.5, 0.0)) / vec2(fl, 0.035)) - 1.0;
+      lay(acc, mix(vec3(1.0, 0.45, 0.1), vec3(1.0, 0.95, 0.5), smoothstep(0.0, -0.8, flame)), fillA(flame * 0.03, aa));
+      float fin = max(abs(lp.y) - 0.09 + (lp.x + 0.11) * 0.9, max(-lp.x - 0.13, lp.x + 0.02));
+      lay(acc, PC2 * 0.9, fillA(fin, aa));
+      float bd = length(lp / vec2(0.15, 0.055)) - 1.0; bd = max(bd, -0.0); bd = (length(lp / vec2(0.15, 0.055)) - 1.0) * 0.05;
+      vec3 bc = mix(vec3(0.96, 0.97, 1.0), vec3(0.7, 0.74, 0.85), smoothstep(-0.03, 0.06, -lp.y));
+      bc = mix(bc, PC2, step(0.085, lp.x));
+      lay(acc, bc, fillA(bd, aa));
+      float wd = length(lp - vec2(0.02, 0.0)) - 0.024;
+      lay(acc, vec3(0.35, 0.75, 1.0), fillA(wd, aa));
+      lay(acc, vec3(0.2, 0.25, 0.4), fillA(abs(wd) - 0.006, aa));
+      add += vec3(1.0, 0.6, 0.2) * exp(-dot(lp + vec2(0.2, 0.0), lp + vec2(0.2, 0.0)) * 60.0) * 0.5;
+    }
+  } else if (m < 14.5) {                                                // 14 cartoon cat paw (arm comes in from the right, palm to the viewer)
+    float d = pawD(p, ar);
+    vec2 c = vec2(-ar + 0.95, 0.0);
+    float an = atan(p.y - c.y, p.x - c.x);
+    float tuft = 0.025 * sin(an * 26.0) * smoothstep(-ar, ar, -p.x + 0.5);
+    float dt = d + tuft * step(p.x, c.x + 0.4);
+    lay(acc, vec3(0.3, 0.16, 0.08), fillA(dt, aa));
+    vec3 fur = PC0 * (0.85 + 0.2 * smoothstep(-0.5, 0.5, p.y));
+    fur = mix(fur, PC1, smoothstep(0.3, 0.6, sin(p.x * 5.5 + 0.4 * sin(p.y * 3.0))) * step(c.x + 0.7, p.x) * 0.85);
+    fur *= 0.9 + 0.1 * vnoise(p * vec2(40.0, 8.0));
+    lay(acc, fur, fillA(dt + 0.045, aa));
+    float pad = length((p - c - vec2(0.08, 0.0)) / vec2(0.32, 0.36)) - 1.0;
+    lay(acc, PC2, fillA(pad * 0.3, aa));
+    for (int i = 0; i < 4; i++) {
+      float a2 = radians(132.0 + 32.0 * float(i)); vec2 tcn = c + 0.68 * vec2(cos(a2), sin(a2));
+      float bean = length((p - tcn) / vec2(0.15, 0.13)) - 1.0;
+      lay(acc, PC2, fillA(bean * 0.13, aa));
+      lay(acc, vec3(1.0), fillA(length(p - tcn - vec2(-0.04, 0.05)) - 0.03, aa) * 0.75);
+    }
+    lay(acc, vec3(1.0), fillA(length(p - c - vec2(-0.02, 0.14)) - 0.06, aa) * 0.6);
+  } else if (m < 15.5) {                                                // 15 retro game screen: p0 0 READY? 1 GO!, p1 text on, p2 pixel dissolve, p3 flash
+    float rows = 26.0; float px = 2.0 / rows;
+    vec3 bg = PC0 * (0.75 + 0.35 * smoothstep(-1.0, 1.0, p.y));
+    vec2 sg = floor((p + vec2(0.0, sec * 0.25)) / (px * 0.5)); float sh = hash(sg + seed);
+    bg = mix(bg, vec3(0.9, 0.95, 1.0), step(0.985, sh) * (0.5 + 0.5 * step(0.5, fract(sec * 3.0 + sh * 7.0))));
+    float sid = P1.x < 0.5 ? 1.0 : 2.0; float n = sid < 1.5 ? 6.0 : 3.0;
+    float cs = min(2.0 * ar * 0.8 / (n * 6.0 - 1.0), sid < 1.5 ? 0.075 : 0.12);
+    vec2 to = vec2(-(n * 6.0 - 1.0) * cs * 0.5, 0.12 + 3.5 * cs);
+    float tsh = txt(vec2(p.x - to.x - cs * 0.6, to.y - p.y - cs * 0.6) / cs, sid);
+    float tt = txt(vec2(p.x - to.x, to.y - p.y) / cs, sid);
+    bg = mix(bg, PC2, tsh * P1.y); bg = mix(bg, PC1 * (0.85 + 0.15 * step(0.5, fract((to.y - p.y) / cs * 0.5))), tt * P1.y);
+    float hs = min(0.035, ar * 0.06);
+    float hh = txt(vec2(p.x + ar - 0.06, 1.0 - 0.06 - p.y) / hs, 3.0);
+    bg = mix(bg, vec3(1.0, 0.3, 0.45), hh);
+    float arw = txt(vec2(p.x + 2.5 * hs, -0.42 - p.y) / hs, 1.0) * 0.0;
+    float blk = step(0.5, fract(sec * 2.0));
+    float bar = step(abs(p.y + 0.45), 0.018) * step(abs(p.x), 0.25 * ar) * blk;
+    bg = mix(bg, PC1, bar * 0.8);
+    bg *= 0.82 + 0.18 * step(0.5, fract(vUv.y * Vp.w * P3.w * 0.25));
+    bg *= 1.0 - 0.35 * smoothstep(0.6, 1.4, length(q * vec2(0.9, 1.0)));
+    bg = mix(bg, vec3(1.0), clamp(P1.w, 0.0, 1.0));
+    vec2 bgc = floor(vec2(p.x + ar, p.y + 1.0) / (2.0 / 14.0)); float hb = hash(bgc + 3.1 + seed);
+    float keep = step(P1.z, hb);
+    vec3 col = mix(bg, PC1, step(hb, P1.z + 0.08) * step(0.001, P1.z));
+    lay(acc, col, keep);
+  } else if (m < 16.5) {                                                // 16 magic doorway: p0 opening, p1 light
+    float wd = min(0.3, ar * 0.42); float yb = -0.72; float yt = 0.22;
+    float dd = doorD(p, wd, yb, yt);
+    vec3 wall = mix(PC0 * 0.55, PC0, smoothstep(-1.0, 1.0, p.y));
+    vec2 sg = floor(p * 12.0); float sh = hash(sg + seed);
+    wall += vec3(1.0, 0.95, 0.8) * step(0.9, sh) * (1.0 - smoothstep(0.0, 0.03, length(fract(p * 12.0) - 0.5) - 0.015)) * (0.6 + 0.4 * sin(sec * 4.0 + sh * 40.0));
+    float floorY = yb; float fl = step(p.y, floorY);
+    wall = mix(wall, PC0 * 0.35 * (0.8 + 0.2 * smoothstep(-1.0, floorY, p.y)), fl);
+    float o = clamp(P1.x, 0.0, 1.0); float Lt = P1.y;
+    float spill = fl * step(abs(p.x), wd * o * (1.0 + (floorY - p.y) * 1.6)) * smoothstep(-1.2, floorY, p.y);
+    wall += PC2 * spill * 0.5 * Lt;
+    wall += PC2 * Lt * 0.45 * exp(-max(dd, 0.0) * 4.0) * (0.3 + 0.7 * o);
+    float an = atan(p.y - (yb + yt) * 0.5, p.x);
+    wall += PC2 * Lt * o * 0.25 * pow(0.5 + 0.5 * sin(an * 9.0 + sec * 1.5), 4.0) * exp(-max(dd, 0.0) * 1.5) * step(0.0, dd);
+    float fr = smoothstep(-aa, aa, dd) * (1.0 - smoothstep(0.06 - aa, 0.06 + aa, dd));
+    vec3 frc = mix(vec3(0.85, 0.7, 0.35), vec3(1.0, 0.88, 0.5), 0.5 + 0.5 * sin(an * 20.0)) * (0.8 + 0.2 * smoothstep(0.06, 0.0, dd));
+    lay(acc, wall, smoothstep(-aa, aa, dd));
+    lay(acc, frc, fr);
+    float inD = 1.0 - smoothstep(-aa, aa, dd);
+    float th = o * 1.35; float lw = wd * cos(th);
+    float ax = abs(p.x); float fx = (wd - ax) / max(lw, 1e-4);
+    float leaf = inD * step(fx, 1.0) * step(0.0, fx) * step(0.002, lw);
+    float grow = 1.0 + 0.25 * sin(th) * fx;
+    float yy = (p.y - (yb + yt) * 0.5) / grow + (yb + yt) * 0.5;
+    leaf *= 1.0 - step(0.0, doorD(vec2(p.x, yy), wd, yb, yt));
+    vec3 wood = PC1 * (0.8 + 0.25 * fbm(vec2(fx * 4.0, yy * 9.0) + seed)) * (0.55 + 0.45 * cos(th));
+    wood *= 0.75 + 0.25 * smoothstep(0.0, 0.04, abs(fract(fx * 3.0) - 0.5));
+    float st = sdShape(2.0, vec2(ax - wd + lw, yy - 0.0) * vec2(1.0, 1.0) + vec2(-0.0, 0.0), 0.09);
+    st = sdShape(2.0, vec2(wd - ax - lw, yy), 0.09) ;
+    wood = mix(wood, vec3(1.0, 0.85, 0.35), fillA(sdShape(2.0, vec2(p.x < 0.0 ? lw - (wd - ax) : (wd - ax) - lw, yy - 0.0) * vec2(1.0, 1.0), 0.09), aa) * step(o, 0.5) * 0.0);
+    wood = mix(wood, vec3(1.0, 0.85, 0.35), fillA(length(vec2(fx - 0.85, (yy + 0.2) * 3.0)) - 0.12, aa * 4.0) * 0.9);
+    lay(acc, wood, leaf);
+    float crack = inD * (1.0 - leaf) * (1.0 - smoothstep(0.0, 0.12, o));
+    add += PC2 * Lt * (inD * (1.0 - leaf)) * (0.1 + 0.5 * exp(dd * 7.0)) * (0.6 + 0.4 * (1.0 - o)) + PC2 * crack * 0.8;
+  } else {                                                              // 17 soft studio backdrop with drifting bokeh lights
+    vec3 c = mix(PC1, PC0, smoothstep(0.0, 1.4, length(q * vec2(1.0, 0.85))));
+    for (int i = 0; i < 8; i++) {
+      float fi = float(i);
+      vec2 bc = vec2((hash(vec2(fi, seed)) * 2.0 - 1.0) * ar, hash(vec2(seed, fi + 3.0)) * 2.0 - 1.0) + vec2(sin(sec * 0.5 + fi), cos(sec * 0.4 + fi * 1.3)) * 0.04;
+      float br = 0.07 + 0.12 * hash(vec2(fi * 1.7, seed + 9.0));
+      c += PC2 * 0.14 * (1.0 - smoothstep(br * 0.7, br, length(p - bc)));
+    }
+    acc = vec4(c, 1.0);
+  }
+  float al = clamp(P0.y, 0.0, 1.0);
+  gl_FragColor = vec4(acc.rgb * P3.z * al + add * al, acc.a * al);
 }

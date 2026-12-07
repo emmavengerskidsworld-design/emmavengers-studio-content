@@ -233,10 +233,7 @@ fx("bubble_drift", "Bubble Drift", "combo", "particles", ["bubbles", "float", "u
    keywords=["sea", "soap bubbles", "aquarium", "under the sea"])
 
 # ====================================== KIDS ======================================
-fx("balloon_lift", "Balloon Lift", "out", "kids", ["balloons", "fly", "up", "party", "float"],
-   {"ty": kk((0, 0, "linear"), (.25, .03, "inCubic"), (1, -1.35)), "rot": kk((0, 0, "inOutSine"), (.5, -4, "inOutSine"), (1, 3))},
-   particles=[P("balloon", 12, "rise", t=[0, 1], life=.95, speed=1.1, sway=.8, size=[.12, .2], colors=["#FF5C7A", "#FFD54A", "#4FC3F7", "#7CE37C", "#B388FF"], seed=111)],
-   kids=True, dur=1600, trending=True, keywords=["up up and away", "birthday", "fly away", "goodbye"])
+# balloon_lift: upgraded in place in batch 004 (foil balloon props, renderer 5); same id, so saved projects keep working
 fx("rainbow_arrive", "Rainbow Arrive", "in", "kids", ["rainbow", "colours", "happy", "sky", "magic"],
    {"rainbow": kk((0, 0, "outCubic"), (.45, 1, "linear"), (.7, 1, "inQuad"), (1, 0)), "s": kk((0, .4, "spring"), (1, 1)), "alpha": FADE_IN(.2)},
    overlay=[O("rainbow")],

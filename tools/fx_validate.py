@@ -13,7 +13,9 @@ GROWS = {"pop", "none", "expand", "twinkle"}
 CLONE_MODES = {"trail", "radial", "line", "stack", "twin", "fan"}
 PIVOTS = {"center", "top", "bottom", "left", "right", "inner", "frame"}
 TARGETS = {"clip", "text", "sticker"}
-FX_KEYS = {"split", "stagger", "piece", "clones", "mask", "curl", "particles", "overlay", "tintColor", "sweepColor", "edgeColor", "seed"}
+FX_KEYS = {"split", "stagger", "piece", "clones", "mask", "curl", "particles", "overlay", "tintColor", "sweepColor", "edgeColor", "seed", "props"}
+PRR = dict(zip(fe.PROP_CH, zip(fe.PROP_MIN, fe.PROP_MAX)))
+PROP_KEYS = {"kind", "layer", "attach", "pad", "padw", "box", "fit", "off", "pivot", "tracks", "waves", "colors", "seed"}
 REST_TOL = 0.006           # mean abs difference (0..1) allowed between the rest frame and the untouched picture
 
 def num(x, lo, hi): return isinstance(x, (int, float)) and not isinstance(x, bool) and lo <= x <= hi
@@ -64,6 +66,17 @@ def check_fx(p, where, bad):
     if len(ov) > 6: bad(f"{where}: too many overlays")
     for o in ov:
         if o.get("type") not in fe.OVERLAYS or ("color" in o and not HEX.match(o["color"])): bad(f"{where}: overlay {o.get('type')}")
+    pr = fx.get("props", [])
+    if len(pr) > fe.MAX_PROPS: bad(f"{where}: too many props")
+    for q in pr:
+        for k in q:
+            if k not in PROP_KEYS: bad(f"{where}: prop key {k}")
+        if q.get("kind") not in fe.PROPS or q.get("layer", "front") not in ("front", "behind") or q.get("attach", "frame") not in ("frame", "picture"): bad(f"{where}: prop {q.get('kind')}")
+        check_keys(q.get("tracks", {}), PRR, where + " prop", bad)
+        for c in q.get("colors", []):
+            if not HEX.match(c): bad(f"{where}: prop colour {c}")
+        for k, n in (("pad", 4), ("padw", 2), ("box", 4), ("fit", 2), ("off", 2), ("pivot", 2)):
+            if k in q and (len(q[k]) != n or not all(num(x, -20, 20) for x in q[k])): bad(f"{where}: prop {k}")
     if not set(p.get("targets", ["clip"])) <= TARGETS: bad(f"{where}: targets")
     if "dur" in p and not num(p["dur"], 200, 4000): bad(f"{where}: dur")
 

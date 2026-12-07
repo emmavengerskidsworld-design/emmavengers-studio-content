@@ -33,6 +33,7 @@ class GL:
         self.curl = self.prog(S["CURL_VS"], "#define CURL\n" + S["COMMON"] + "\n" + S["PIECE_FS"])
         self.part = self.prog(S["PART_VS"], S["COMMON"] + "\n" + S["PART_FS"])
         self.over = self.prog(S["OVER_VS"], S["COMMON"] + "\n" + S["OVER_FS"])
+        self.propp = self.prog(S["PIECE_VS"], S["COMMON"] + "\n" + S["PROP_FS"]) if "PROP_FS" in S else None
         self.fbo = None; self.size = None; self.tex = None; self.tex_img = None
 
     def prog(self, vs, fs):
@@ -102,6 +103,16 @@ class GL:
                     P = np.array([[x, y, 1] for x, y in full], np.float32); U = np.zeros((6, 2), np.float32)
                 l1 = self.attrib(prog, "aP", P, 3); l2 = self.attrib(prog, "aUv", U, 2)
                 gl.glDrawArrays(gl.GL_TRIANGLES, 0, len(P))
+                for l in (l1, l2):
+                    if l is not None: gl.glDisableVertexAttribArray(l)
+            elif k == "prop":
+                prog = self.propp; gl.glUseProgram(prog)
+                gl.glUniform4f(gl.glGetUniformLocation(prog, "Vp"), 0, 0, w, h)
+                self.uniforms(prog, d, ["P0", "P1", "P2", "P3", "PC0", "PC1", "PC2"])
+                v = d["verts"]; tri = [v[0], v[1], v[2], v[0], v[2], v[3]]
+                P = np.array([[x, y, ww] for (x, y, ww, _, _) in tri], np.float32); U = np.array([[a, b] for (_, _, _, a, b) in tri], np.float32)
+                l1 = self.attrib(prog, "aP", P, 3); l2 = self.attrib(prog, "aUv", U, 2)
+                gl.glDrawArrays(gl.GL_TRIANGLES, 0, 6)
                 for l in (l1, l2):
                     if l is not None: gl.glDisableVertexAttribArray(l)
             elif k == "over":
