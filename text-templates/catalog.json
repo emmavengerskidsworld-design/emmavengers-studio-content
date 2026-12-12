@@ -1,0 +1,919 @@
+{
+ "schema": 1,
+ "version": 1,
+ "updated": "2026-12-12",
+ "digest": "d9eb42359c1ae55bfbccbe0a8c2b5b13c70f8856d27fe01ebca80c43bde16850",
+ "categories": [
+  "titles",
+  "kids",
+  "social",
+  "news",
+  "neon",
+  "minimal",
+  "callouts"
+ ],
+ "templates": [
+  {
+   "id": "tt_epic_gold",
+   "name": "Epic Gold",
+   "category": "titles",
+   "tags": [
+    "movie",
+    "epic",
+    "gold",
+    "trailer",
+    "intro",
+    "cinematic",
+    "luxury"
+   ],
+   "trending": true,
+   "sampleText": "THE GREAT QUEST",
+   "font": "cinzel",
+   "size": 0.105,
+   "track": 0.12,
+   "tex": "gold",
+   "extrude": {
+    "color": "#3b2405",
+    "depth": 0.06,
+    "angle": 90
+   },
+   "shadow": {
+    "color": "#000000b3",
+    "dx": 0,
+    "dy": 0.05,
+    "blur": 0.18
+   },
+   "deco": {
+    "kind": "letterbox",
+    "color": "#000000d9"
+   },
+   "anim": {
+    "in": "cineFade",
+    "inMs": 1400,
+    "loop": "goldShimmer",
+    "loopMs": 2600
+   },
+   "cardBg": "#1a1408",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_chrome_impact",
+   "name": "Chrome Impact",
+   "category": "titles",
+   "tags": [
+    "gaming",
+    "action",
+    "metal",
+    "bold",
+    "level",
+    "power"
+   ],
+   "sampleText": "LEVEL UP",
+   "font": "blackopsone",
+   "size": 0.13,
+   "tex": "chrome",
+   "outline": {
+    "color": "#0b1a33",
+    "width": 0.1
+   },
+   "stroke2": {
+    "color": "#5ab4ff",
+    "width": 0.05
+   },
+   "shadow": {
+    "color": "#000000cc",
+    "dx": 0.03,
+    "dy": 0.06,
+    "blur": 0.04
+   },
+   "anim": {
+    "in": "blastDown",
+    "inMs": 700,
+    "loop": "pulse",
+    "loopMs": 1400
+   },
+   "cardBg": "#0c1424",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_sunset_script",
+   "name": "Sunset Script",
+   "category": "titles",
+   "tags": [
+    "travel",
+    "summer",
+    "vlog",
+    "script",
+    "handwritten",
+    "beach",
+    "warm"
+   ],
+   "trending": true,
+   "sampleText": "Summer Days",
+   "font": "pacifico",
+   "size": 0.11,
+   "fill": {
+    "colors": [
+     "#ffd23f",
+     "#ff7a59",
+     "#e0457b"
+    ],
+    "dir": "h"
+   },
+   "shadow": {
+    "color": "#5a1a3a99",
+    "dx": 0,
+    "dy": 0.04,
+    "blur": 0.16
+   },
+   "anim": {
+    "in": "letterFade",
+    "inMs": 1200,
+    "loop": "floatSoft",
+    "loopMs": 3000
+   },
+   "cardBg": "#2a1630",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_retro_stack",
+   "name": "Retro Stack",
+   "category": "titles",
+   "tags": [
+    "retro",
+    "80s",
+    "vintage",
+    "3d",
+    "block",
+    "throwback"
+   ],
+   "sampleText": "RETRO VIBES",
+   "font": "bungee",
+   "size": 0.1,
+   "color": "#ffde59",
+   "extrude": {
+    "color": "#e4572e",
+    "depth": 0.14,
+    "angle": 45
+   },
+   "outline": {
+    "color": "#2a1200",
+    "width": 0.06
+   },
+   "anim": {
+    "in": "stomp",
+    "inMs": 650,
+    "loop": "tilt",
+    "loopMs": 2200
+   },
+   "cardBg": "#1d3557",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_kids_bubblegum",
+   "name": "Bubblegum Pop",
+   "category": "kids",
+   "tags": [
+    "kids",
+    "cute",
+    "pink",
+    "hello",
+    "playful",
+    "children",
+    "fun"
+   ],
+   "trending": true,
+   "sampleText": "Hello Friends!",
+   "font": "fredoka",
+   "size": 0.11,
+   "color": "#ff6fb5",
+   "outline": {
+    "color": "#ffffff",
+    "width": 0.16
+   },
+   "stroke2": {
+    "color": "#7a2cff",
+    "width": 0.08
+   },
+   "anim": {
+    "in": "jellyPop",
+    "inMs": 800,
+    "loop": "jellyLoop",
+    "loopMs": 1800
+   },
+   "cardBg": "#2b1d4a",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_kids_storybook",
+   "name": "Storybook Start",
+   "category": "kids",
+   "tags": [
+    "kids",
+    "story",
+    "fairy tale",
+    "bedtime",
+    "book",
+    "once upon a time"
+   ],
+   "sampleText": "Once Upon a Time",
+   "font": "chewy",
+   "size": 0.1,
+   "color": "#fff3c4",
+   "outline": {
+    "color": "#6b3e00",
+    "width": 0.12
+   },
+   "shadow": {
+    "color": "#00000080",
+    "dx": 0,
+    "dy": 0.05,
+    "blur": 0.1
+   },
+   "deco": {
+    "kind": "stars",
+    "color": "#ffd23f"
+   },
+   "anim": {
+    "in": "waveIn",
+    "inMs": 900,
+    "loop": "floaty",
+    "loopMs": 2600
+   },
+   "cardBg": "#162447",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_kids_rainbow",
+   "name": "Rainbow Letters",
+   "category": "kids",
+   "tags": [
+    "kids",
+    "abc",
+    "alphabet",
+    "numbers",
+    "rainbow",
+    "learning",
+    "school",
+    "colorful"
+   ],
+   "trending": true,
+   "sampleText": "ABC 123",
+   "font": "luckiestguy",
+   "size": 0.13,
+   "fill": {
+    "colors": [
+     "#ff4d4d",
+     "#ff9f1c",
+     "#ffd23f",
+     "#3ddc84",
+     "#1fb6ff",
+     "#b14dff"
+    ],
+    "dir": "letters"
+   },
+   "outline": {
+    "color": "#222222",
+    "width": 0.12
+   },
+   "shadow": {
+    "color": "#00000099",
+    "dx": 0.02,
+    "dy": 0.05,
+    "blur": 0.02
+   },
+   "anim": {
+    "in": "bounceIn",
+    "inMs": 900,
+    "loop": "wave",
+    "loopMs": 1600
+   },
+   "cardBg": "#0e3b43",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_kids_jungle",
+   "name": "Jungle Explorer",
+   "category": "kids",
+   "tags": [
+    "kids",
+    "animals",
+    "jungle",
+    "safari",
+    "adventure",
+    "explore",
+    "nature",
+    "green"
+   ],
+   "sampleText": "Let's Explore!",
+   "font": "galindo",
+   "size": 0.1,
+   "fill": {
+    "colors": [
+     "#d9ff6b",
+     "#4cc94c"
+    ],
+    "dir": "v"
+   },
+   "outline": {
+    "color": "#0b3d1a",
+    "width": 0.14
+   },
+   "extrude": {
+    "color": "#0b3d1a",
+    "depth": 0.07,
+    "angle": 90
+   },
+   "anim": {
+    "in": "springLetters",
+    "inMs": 900,
+    "loop": "sway",
+    "loopMs": 2400
+   },
+   "cardBg": "#3a2a14",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_social_hook",
+   "name": "Hook Blast",
+   "category": "social",
+   "tags": [
+    "hook",
+    "tiktok",
+    "shorts",
+    "reels",
+    "viral",
+    "attention",
+    "caption",
+    "bold"
+   ],
+   "trending": true,
+   "sampleText": "WAIT FOR IT",
+   "font": "anton",
+   "size": 0.12,
+   "color": "#ffffff",
+   "track": 0.02,
+   "outline": {
+    "color": "#000000",
+    "width": 0.2
+   },
+   "shadow": {
+    "color": "#000000ff",
+    "dx": 0.04,
+    "dy": 0.06,
+    "blur": 0.0
+   },
+   "anim": {
+    "in": "g_slam",
+    "inMs": 600,
+    "loop": "beatZoom",
+    "loopMs": 1000
+   },
+   "cardBg": "#3b3b46",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_social_caption",
+   "name": "Pop Caption",
+   "category": "social",
+   "tags": [
+    "caption",
+    "subtitle",
+    "yellow",
+    "highlight",
+    "youtube",
+    "tiktok",
+    "words"
+   ],
+   "trending": true,
+   "sampleText": "Watch till the end",
+   "font": "poppins",
+   "size": 0.065,
+   "color": "#111111",
+   "bubble": {
+    "shape": "box",
+    "color": "#ffe600"
+   },
+   "anim": {
+    "in": "popWords",
+    "inMs": 700
+   },
+   "yPos": 0.72,
+   "cardBg": "#26323a",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_social_story",
+   "name": "Story Sticker",
+   "category": "social",
+   "tags": [
+    "story",
+    "instagram",
+    "post",
+    "new",
+    "sticker",
+    "clean",
+    "white"
+   ],
+   "sampleText": "New post today",
+   "font": "outfit",
+   "size": 0.07,
+   "color": "#111111",
+   "bubble": {
+    "shape": "pill",
+    "color": "#ffffffee",
+    "border": {
+     "color": "#ff4fa3",
+     "width": 0.05
+    }
+   },
+   "anim": {
+    "in": "riseWords",
+    "inMs": 700,
+    "loop": "breathe",
+    "loopMs": 2400
+   },
+   "cardBg": "#5b3f8c",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_social_glitch",
+   "name": "Glitch Drop",
+   "category": "social",
+   "tags": [
+    "glitch",
+    "music",
+    "drop",
+    "edit",
+    "techno",
+    "beat",
+    "rgb"
+   ],
+   "sampleText": "DROP IT",
+   "font": "spacegrotesk",
+   "size": 0.12,
+   "color": "#ffffff",
+   "track": 0.06,
+   "fx": [
+    {
+     "k": "glitch",
+     "a": "#00f0ff",
+     "b": "#ff2d75",
+     "d": 0.045
+    }
+   ],
+   "anim": {
+    "in": "glitchIn",
+    "inMs": 600,
+    "loop": "glitchLoop",
+    "loopMs": 1200
+   },
+   "cardBg": "#101018",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_news_breaking",
+   "name": "Breaking Bar",
+   "category": "news",
+   "tags": [
+    "news",
+    "breaking",
+    "headline",
+    "ticker",
+    "report",
+    "lower third",
+    "red"
+   ],
+   "trending": true,
+   "sampleText": "BREAKING NEWS",
+   "font": "oswald",
+   "size": 0.07,
+   "color": "#ffffff",
+   "track": 0.08,
+   "deco": {
+    "kind": "ticker",
+    "color": "#e01e37",
+    "color2": "#0a0a0ee6"
+   },
+   "anim": {
+    "in": "wipeIn",
+    "inMs": 700
+   },
+   "yPos": 0.82,
+   "cardBg": "#33404f",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_news_nameplate",
+   "name": "Name Plate",
+   "category": "news",
+   "tags": [
+    "name",
+    "lower third",
+    "interview",
+    "speaker",
+    "title",
+    "podcast",
+    "gold"
+   ],
+   "sampleText": "Your Name Here",
+   "font": "raleway",
+   "size": 0.065,
+   "color": "#fff4d6",
+   "align": "left",
+   "shadow": {
+    "color": "#00000080",
+    "dx": 0,
+    "dy": 0.02,
+    "blur": 0.1
+   },
+   "deco": {
+    "kind": "lower",
+    "color": "#ffcc33",
+    "color2": "#101018d9"
+   },
+   "anim": {
+    "in": "smoothSlide",
+    "inMs": 800
+   },
+   "yPos": 0.8,
+   "cardBg": "#4a5568",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_news_live",
+   "name": "Live Report",
+   "category": "news",
+   "tags": [
+    "live",
+    "report",
+    "update",
+    "today",
+    "news",
+    "broadcast",
+    "dot"
+   ],
+   "sampleText": "LIVE  Today's update",
+   "font": "leaguespartan",
+   "size": 0.06,
+   "color": "#ffffff",
+   "track": 0.04,
+   "bubble": {
+    "shape": "label",
+    "color": "#1b1b22d9"
+   },
+   "deco": {
+    "kind": "dot",
+    "color": "#ff3b30"
+   },
+   "anim": {
+    "in": "trackIn",
+    "inMs": 900,
+    "loop": "blinkWords",
+    "loopMs": 2400
+   },
+   "yPos": 0.12,
+   "cardBg": "#2d3b2f",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_neon_cyber",
+   "name": "Cyber Tube",
+   "category": "neon",
+   "tags": [
+    "neon",
+    "gaming",
+    "cyber",
+    "blue",
+    "glow",
+    "game",
+    "night"
+   ],
+   "trending": true,
+   "sampleText": "GAME ON",
+   "font": "righteous",
+   "size": 0.12,
+   "color": "#e0fbff",
+   "fx": [
+    {
+     "k": "neon",
+     "color": "#00e5ff",
+     "blur": 0.8
+    }
+   ],
+   "anim": {
+    "in": "neonIn",
+    "inMs": 900,
+    "loop": "neonFlicker",
+    "loopMs": 2400
+   },
+   "cardBg": "#05070f",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_neon_diner",
+   "name": "Diner Sign",
+   "category": "neon",
+   "tags": [
+    "neon",
+    "sign",
+    "pink",
+    "retro",
+    "night",
+    "party",
+    "glow"
+   ],
+   "sampleText": "OPEN LATE",
+   "font": "monoton",
+   "size": 0.1,
+   "color": "#ffe0f0",
+   "fx": [
+    {
+     "k": "neon",
+     "color": "#ff2d95",
+     "blur": 0.7
+    }
+   ],
+   "deco": {
+    "kind": "frame",
+    "color": "#ff2d95"
+   },
+   "anim": {
+    "in": "flickerIn",
+    "inMs": 1000,
+    "loop": "neonBuzz",
+    "loopMs": 2000
+   },
+   "cardBg": "#12060e",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_neon_arcade",
+   "name": "Player One",
+   "category": "neon",
+   "tags": [
+    "arcade",
+    "pixel",
+    "8bit",
+    "retro",
+    "gaming",
+    "green",
+    "neon",
+    "player"
+   ],
+   "sampleText": "PLAYER ONE",
+   "font": "pressstart2p",
+   "size": 0.06,
+   "color": "#fbffe0",
+   "fx": [
+    {
+     "k": "neon",
+     "color": "#9dff3d",
+     "blur": 0.6
+    },
+    {
+     "k": "scan",
+     "color": "#00000059"
+    }
+   ],
+   "anim": {
+    "in": "typewriter",
+    "inMs": 1000,
+    "loop": "glowPulse",
+    "loopMs": 1600
+   },
+   "cardBg": "#061006",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_min_subtitle",
+   "name": "Clean Subtitle",
+   "category": "minimal",
+   "tags": [
+    "subtitle",
+    "caption",
+    "clean",
+    "simple",
+    "white",
+    "dialogue",
+    "minimal"
+   ],
+   "sampleText": "A quiet moment worth sharing",
+   "font": "inter",
+   "size": 0.05,
+   "color": "#ffffff",
+   "shadow": {
+    "color": "#000000a6",
+    "dx": 0,
+    "dy": 0.03,
+    "blur": 0.16
+   },
+   "anim": {
+    "in": "fadeWords",
+    "inMs": 600
+   },
+   "yPos": 0.86,
+   "cardBg": "#5d6b78",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_min_editorial",
+   "name": "Editorial Serif",
+   "category": "minimal",
+   "tags": [
+    "serif",
+    "elegant",
+    "editorial",
+    "chapter",
+    "classy",
+    "wedding",
+    "lines"
+   ],
+   "sampleText": "Chapter One",
+   "font": "dmserifdisplay",
+   "size": 0.09,
+   "color": "#f5efe6",
+   "track": 0.02,
+   "deco": {
+    "kind": "lines",
+    "color": "#f5efe6",
+    "len": 0.6
+   },
+   "anim": {
+    "in": "riseSoft",
+    "inMs": 1100
+   },
+   "cardBg": "#3a3330",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_min_wide",
+   "name": "Wide Spaced",
+   "category": "minimal",
+   "tags": [
+    "minimal",
+    "spaced",
+    "fashion",
+    "aesthetic",
+    "brand",
+    "modern"
+   ],
+   "sampleText": "ESSENTIALS",
+   "font": "josefinsans",
+   "size": 0.06,
+   "color": "#ffffff",
+   "track": 0.5,
+   "anim": {
+    "in": "trackOut",
+    "inMs": 1200,
+    "loop": "breathe",
+    "loopMs": 3200
+   },
+   "cardBg": "#8a7f72",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_call_speech",
+   "name": "Speech Pop",
+   "category": "callouts",
+   "tags": [
+    "speech",
+    "bubble",
+    "talk",
+    "comic",
+    "dialogue",
+    "say",
+    "callout"
+   ],
+   "trending": true,
+   "sampleText": "Hi there!",
+   "font": "patrickhand",
+   "size": 0.08,
+   "color": "#1a1a1a",
+   "bubble": {
+    "shape": "speech",
+    "color": "#ffffff",
+    "border": {
+     "color": "#111111",
+     "width": 0.06
+    }
+   },
+   "anim": {
+    "in": "pop",
+    "inMs": 600,
+    "loop": "swing",
+    "loopMs": 2200
+   },
+   "cardBg": "#3c6e71",
+   "minSchema": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "id": "tt_call_thought",
+   "name": "Big Idea",
+   "category": "callouts",
+   "tags": [
+    "thought",
+    "idea",
+    "think",
+    "bubble",
+    "cloud",
+    "wonder",
+    "callout"
+   ],
+   "sampleText": "I have an idea...",
+   "font": "gochihand",
+   "size": 0.075,
+   "color": "#3d2a00",
+   "bubble": {
+    "shape": "thought",
+    "color": "#fff7d6",
+    "border": {
+     "color": "#f0a500",
+     "width": 0.05
+    }
+   },
+   "anim": {
+    "in": "g_bubbleUp",
+    "inMs": 800,
+    "loop": "float",
+    "loopMs": 2600
+   },
+   "cardBg": "#284b63",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  },
+  {
+   "id": "tt_call_burst",
+   "name": "Wow Burst",
+   "category": "callouts",
+   "tags": [
+    "wow",
+    "burst",
+    "exclaim",
+    "comic",
+    "cool",
+    "amazing",
+    "pink",
+    "callout"
+   ],
+   "sampleText": "SO COOL!",
+   "font": "bowlbyone",
+   "size": 0.085,
+   "color": "#ffffff",
+   "bubble": {
+    "shape": "burst",
+    "color": "#ff3b8b",
+    "border": {
+     "color": "#ffffff",
+     "width": 0.06
+    }
+   },
+   "anim": {
+    "in": "jellyPop",
+    "inMs": 700,
+    "loop": "shake",
+    "loopMs": 900
+   },
+   "cardBg": "#1f2b4d",
+   "minSchema": 1,
+   "added": "2026-12-12",
+   "trending": false
+  }
+ ]
+}

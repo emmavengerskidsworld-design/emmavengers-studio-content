@@ -57,3 +57,10 @@ Older apps skip entries that need a newer renderer, so a new feature never break
 Add a `t(...)` line in the TRANSITIONS section of `tools/generate.py`. Channels: tx ty s sx sy rot rx ry alpha blur rgb reveal mask flash slice ghost;
 extras: `mask={"shape": circle|diamond|heart|star|rect|blinds|bars|clock|diagonal, "cx", "cy"}`, `wipe=[x, y]`, `flash="#RRGGBB"`, `slices={"n", "axis"}`, `ghosts=n`.
 At p = 1 the outgoing clip must be gone (the validator checks this).
+
+## Text templates
+* Catalog: text-templates/catalog.json (schema 1, templates inline - they are tiny). The app reads it from the same site as the motions and
+  merges it with its bundled starter set (app-bundle/text-templates.json -> app resources/text-templates/builtin.json).
+* Edit tools/text_templates.py (one T(...) per template), then: python3 tools/text_templates.py. It validates ids, categories, colours
+  (#rrggbb / #rrggbbaa), fonts and animation ids (read from the app project next to this repo), limits, and that no two templates look alike.
+  The catalog version goes up by itself when the content changes. A template needing a newer app sets minSchema; older apps skip it.
