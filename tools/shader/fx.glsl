@@ -73,11 +73,20 @@ varying vec2 vUv;
 vec4 tap(vec2 uv) { if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return vec4(0.0); return vec4(texture2D(T, uv).rgb, 1.0); }
 vec2 distort(vec2 uv) {
   float as = D4.x; vec2 c = (uv - 0.5) * vec2(as, 1.0); float r = length(c);
+#ifndef NO_SWIRL
   if (abs(D0.x) > 0.0001) { float k = 1.0 - smoothstep(0.0, 0.75, r); float a = D0.x * k * k; float cs = cos(a); float sn = sin(a); c = vec2(c.x * cs - c.y * sn, c.x * sn + c.y * cs); }
+#endif
+#ifndef NO_PINCH
   if (abs(D0.z) > 0.0001) { float rr = length(c); if (rr > 0.0) c *= pow(clamp(rr / 0.75, 0.0001, 4.0), D0.z * 0.9); }
+#endif
+#ifndef NO_RIPPLE
   if (D0.y > 0.0001) { float rr = length(c); c += (rr > 0.0 ? c / rr : vec2(0.0)) * sin(rr * 42.0 - D3.w * 9.0) * D0.y * 0.025 * (1.0 - smoothstep(0.2, 0.9, rr)); }
+#endif
   uv = c / vec2(as, 1.0) + 0.5;
+#ifndef NO_WAVE
   if (D0.w > 0.0001) uv.x += sin(uv.y * 13.0 + D3.w * 7.0) * D0.w * 0.035;
+#endif
+#ifndef NO_GLITCH
   if (D1.y > 0.0001) {
     float st = floor(D3.w * 18.0);
     float band = floor(uv.y * 22.0);
@@ -86,11 +95,13 @@ vec2 distort(vec2 uv) {
     float blk = hash(floor(uv * vec2(7.0, 11.0)) + st * 1.31);
     if (blk < D1.y * 0.18) uv += (vec2(hash(vec2(st, blk)), hash(vec2(blk, st))) - 0.5) * 0.12 * D1.y;
   }
+#endif
   return uv;
 }
 vec4 look(vec2 uv) {
   float zb = D1.x; float b = D3.z * 0.025;
   vec4 c;
+#ifndef NO_BLUR
   if (zb > 0.0001 || b > 0.0001) {
     c = vec4(0.0);
     for (int k = 0; k < 9; k++) {
@@ -98,21 +109,25 @@ vec4 look(vec2 uv) {
       c += tap(uv + (vec2(0.5) - uv) * zb * 0.22 * f + b * f * vec2(cos(ang), sin(ang)));
     }
     c /= 9.0;
-  } else c = tap(uv);
+  } else
+#endif
+  c = tap(uv);
+#ifndef NO_RGB
   float g = D3.y * 0.02 + D1.y * 0.012;
   if (g > 0.00001) { vec4 a = tap(uv + vec2(g, 0.0)); vec4 bb = tap(uv - vec2(g, 0.0)); c.r = a.r; c.b = bb.b; c.a = max(c.a, max(a.a, bb.a)); }
+#endif
   return c;
 }
 void main() {
   vec2 uv;
-  float back = 0.0;
+  float back = 0.0; float occ = 1.0;
   vec2 sp = (gl_FragCoord.xy - Vp.xy) / Vp.zw;   // 0..1 over the frame, y up
 #ifdef CURL
   vec3 s = Hi * vec3(vN, 1.0);
   if (s.z <= 0.0) { gl_FragColor = vec4(0.0); return; }
   vec2 o = s.xy / s.z; float as = D4.x; vec2 q = vec2(o.x * as, o.y);
   vec2 n = CU.xy; float R = CU.z; float d = dot(q, n) - CU.w;
-  vec2 src = vec2(99.0); float PI = 3.14159265;
+  vec2 src = vec2(99.0); float PI = 3.14159265; occ = 1.0;
   if (d > R) { gl_FragColor = vec4(0.0); return; }
   if (d >= 0.0) {
     float t1 = asin(clamp(d / R, -1.0, 1.0));
@@ -124,18 +139,21 @@ void main() {
     vec2 q3 = q - n * (d - (PI * R - d));
     vec2 u3 = vec2(q3.x / as, q3.y) * 0.5 + 0.5;
     if (u3.x >= 0.0 && u3.y >= 0.0 && u3.x <= 1.0 && u3.y <= 1.0) { src = u3; back = 0.65; }
-    else src = vec2(q.x / as, q.y) * 0.5 + 0.5;
+    else { src = vec2(q.x / as, q.y) * 0.5 + 0.5; occ = 1.0 - 0.38 * D5.w * exp(d / (R * 0.7)); }
   }
   uv = src;
 #else
   uv = vUv;
 #endif
+#ifndef NO_PIXEL
   if (D5.z > 0.0001) { float cells = 4.0 + 150.0 * pow(1.0 - clamp(D5.z, 0.0, 1.0), 2.2); vec2 g = vec2(cells * D4.x, cells); uv = (floor(uv * g) + 0.5) / g; }   // pixelate
+#endif
   vec2 du = distort(uv);
   vec4 c = look(du);
   if (c.a <= 0.0) { gl_FragColor = vec4(0.0); return; }
   vec3 col = c.rgb;
   float a = c.a * clamp(D3.x, 0.0, 1.0);
+#ifndef NO_DISSOLVE
   if (D1.w > 0.0001) {                                                         // noise dissolve with glowing edges
     float nn = fbm(uv * vec2(D4.x, 1.0) * 5.0 + D4.y);
     float th = D1.w * 1.12 - 0.06;
@@ -143,19 +161,36 @@ void main() {
     float e = 1.0 - smoothstep(0.0, 0.07, nn - th);
     col = mix(col, C2 * 1.4, e * step(0.001, D1.w));
   }
+#endif
+#ifndef NO_BLOOM
   if (D5.y > 0.0001) { vec3 hi = max(col - 0.55, 0.0); col += hi * hi * 3.0 * D5.y + col * 0.25 * D5.y; }   // bloom
+#endif
+#ifndef NO_TINT
   if (D2.y > 0.0001) col = mix(col, col * C0 * 1.5 + C0 * 0.15, D2.y);
+#endif
+#ifndef NO_GREY
   if (D2.z > 0.0001) col = mix(col, vec3(dot(col, vec3(0.299, 0.587, 0.114))), D2.z);
+#endif
+#ifndef NO_SWEEP
   if (D2.x > -0.9) { float dd = dot(uv - 0.5, vec2(0.894, 0.447)) - (D2.x - 0.5) * 1.5; col += C1 * exp(-dd * dd / 0.0035) * 0.9; }
+#endif
+#ifndef NO_SCAN
   if (D1.z > 0.0001) col *= 1.0 - D1.z * 0.45 * step(0.5, fract(sp.y * 180.0));
+#endif
   col *= D4.z;
-  if (back > 0.0) col = mix(col, vec3(0.93, 0.92, 0.9), 0.55 + 0.4 * D5.w) * mix(back, 0.55 + 0.45 * back, D5.w);
+  if (back > 0.0) {
+    vec3 pap = vec3(0.985, 0.957, 0.89) * (0.965 + 0.035 * vnoise(uv * vec2(D4.x, 1.0) * 260.0)) * (0.6 + 0.42 * back) + vec3(0.06) * pow(back, 8.0);
+    col = mix(mix(col, vec3(0.93, 0.92, 0.9), 0.55 + 0.4 * D5.w) * mix(back, 0.55 + 0.45 * back, D5.w), pap, D5.w);
+  }
+  col *= occ;
   col += (1.0 - col) * clamp(D2.w, 0.0, 1.0);
+#ifndef NO_MASK
   if (D4.w > -0.5) {                                                           // shape mask (screen space)
     vec2 p = (sp - 0.5) * 2.0 * vec2(D4.x, 1.0);
     float dm = sdShape(D4.w, p, D5.x);
     a *= 1.0 - smoothstep(-0.006, 0.006, dm);
   }
+#endif
   gl_FragColor = vec4(clamp(col, 0.0, 1.0) * a, a);
 }
 
@@ -208,7 +243,12 @@ uniform vec4 O1;          // position (x, y; y up), size, u
 uniform vec4 O2;          // mask shape, mask size, width, -
 uniform vec3 OC;          // colour
 void main() {
-  float m = O0.x; float amt = O0.y; float as = O0.z; vec2 s = vS; vec2 p = (s - 0.5) * vec2(as, 1.0) * 2.0;
+#ifdef OM
+  float m = OM;
+#else
+  float m = O0.x;
+#endif
+  float amt = O0.y; float as = O0.z; vec2 s = vS; vec2 p = (s - 0.5) * vec2(as, 1.0) * 2.0;
   vec3 col = OC; float a = 0.0; float add = 0.0;
   if (m < 1.5) {                                                         // 1 curtains: amount = how closed (1 closed, 0 open)
     float w = 0.5 * amt + 0.004;
@@ -356,9 +396,9 @@ float balloonD(vec2 x, float k, float R) {
 vec2 rocketPath(float t, float ar) { return vec2(mix(-ar - 0.4, ar + 0.4, t), -0.6 + 0.95 * t + 0.3 * sin(t * 3.14159)); }
 float pawD(vec2 p, float ar) {
   vec2 c = vec2(-ar + 0.95, 0.0);
-  float d = sdSeg(p, c, vec2(ar + 0.6, -0.05)) - 0.5;
-  d = min(d, length((p - c) * vec2(1.0, 1.05)) - 0.8);
-  for (int i = 0; i < 4; i++) { float an = radians(132.0 + 32.0 * float(i)); d = min(d, length(p - c - 0.74 * vec2(cos(an), sin(an))) - 0.27); }
+  float d = sdSeg(p, c, vec2(ar + 0.6, -0.05)) - 0.5 - 0.04 * smoothstep(c.x, ar, p.x);
+  d = min(d, length((p - c) * vec2(1.0, 1.08)) - 0.74);
+  for (int i = 0; i < 4; i++) { float an = radians(132.0 + 32.0 * float(i)); float dd = length(p - c - 0.72 * vec2(cos(an), sin(an))) - 0.27; d = min(d, dd) - 0.035 * exp(-abs(d - dd) * 25.0); }
   return d;
 }
 float doorD(vec2 p, float wd, float yb, float yt) {
@@ -366,9 +406,14 @@ float doorD(vec2 p, float wd, float yb, float yt) {
   float c = length(p - vec2(0.0, yt)) - wd;
   return p.y > yt ? c : b;
 }
-vec3 polka(vec2 p, vec3 a, vec3 b) { vec2 g = fract(p * 7.0) - 0.5; float d = length(g) - 0.17; return mix(a, b, 1.0 - smoothstep(-0.03, 0.03, d)); }
+vec3 polka(vec2 p, vec3 a, vec3 b) { vec2 g = fract(p * 4.5) - 0.5; float d = sdShape(3.0, g, 0.2); return mix(a, b, 1.0 - smoothstep(-0.03, 0.03, d)); }
 void main() {
-  float m = P0.x; float ar = P0.z; float sec = P0.w; float seed = P3.x;
+#ifdef PM
+  float m = PM;
+#else
+  float m = P0.x;
+#endif
+  float ar = P0.z; float sec = P0.w; float seed = P3.x;
   vec2 q = vUv * 2.0 - 1.0; vec2 p = vec2(q.x * ar, q.y);
   float aa = 2.0 / max(P3.w * Vp.w, 4.0);          // about one pixel, in p units
   vec4 acc = vec4(0.0); vec3 add = vec3(0.0);
@@ -481,11 +526,15 @@ void main() {
     float colw = (2.0 * (ar - mg) + 0.04) / 3.0; float ci = floor((p.x + ar - mg) / colw); float cx = fract((p.x + ar - mg) / colw) * colw;
     float lh = 0.034; float rowi = floor((mb - 0.05 - p.y) / lh); float fy = fract((mb - 0.05 - p.y) / lh);
     float head = step(rowi, 1.5) * step(pr.y - 0.1, p.y) * 0.0;
-    float len = hash(vec2(rowi, ci + seed)) < 0.12 ? 0.45 : 1.0;
-    float ln = step(cx, (colw - 0.04) * len) * step(0.35, fy) * step(fy, 0.72);
+    float len = hash(vec2(rowi, ci + seed)) < 0.14 ? 0.5 : 1.0;
+    float wx = cx / 0.05 + hash(vec2(rowi, ci)) * 7.0; float word = step(0.16, fract(wx * 0.37 + hash(vec2(floor(wx * 0.37), rowi + ci * 9.0)) * 0.5)) ;
+    float ln = step(cx, (colw - 0.04) * len) * step(0.4, fy) * step(fy, 0.66) * word;
     float big = step(p.y, pr.y - 0.04) * step(pr.y - 0.04 - 2.0 * lh, p.y);
-    ln = mix(ln, step(cx, (colw - 0.04) * 0.85) * step(0.15, fy), big);
-    paper = mix(paper, ink, body * ln * mix(0.42, 0.85, big));
+    ln = mix(ln, step(cx, (colw - 0.04) * 0.7) * step(0.25, fy) * step(fy, 0.8) * word, big);
+    paper = mix(paper, ink, body * ln * mix(0.5, 0.8, big));
+    paper = mix(paper, ink, body * (1.0 - smoothstep(0.0015, 0.003, abs(cx - colw + 0.02))) * step(ci, 1.5) * 0.35);
+    paper *= 1.0 - 0.06 * exp(-pow(p.y / 0.012, 2.0)) ; paper += 0.035 * exp(-pow((p.y - 0.02) / 0.015, 2.0));
+    paper = mix(paper, paper * vec3(0.97, 0.93, 0.84), smoothstep(0.7, 1.05, max(abs(q.x), abs(q.y))));
     float cap = step(abs(p.y - (pr.y - 0.022)), 0.005) * step(abs(p.x - pc.x), ph.x * 0.6);
     paper = mix(paper, ink, cap * 0.0);
     lay(acc, paper, fillA(sdBox(p, vec2(ar, 1.0) - 0.004, 0.008), aa));
@@ -546,32 +595,76 @@ void main() {
     if (P1.y < 0.5) {
       c = PC0 * (0.9 + 0.1 * smoothstep(-1.0, 1.0, q.y)) * (0.95 + 0.05 * fbm(p * 30.0));
       c *= 1.0 - 0.25 * exp(d * 40.0);
-      float hd = sdShape(3.0, p - vec2(0.0, -0.02), 0.16);
-      c = mix(c, PC2 * (0.85 + 0.3 * smoothstep(0.1, -0.1, p.x + p.y + 0.02)), fillA(hd, aa));
-      c = mix(c, vec3(1.0), fillA(length(p - vec2(-0.05, 0.05)) - 0.022, aa) * 0.7);
+      c *= 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.05, -d));                    // crisp folded edge
+      vec2 wp = p - vec2(0.0, -0.18); float wa = atan(wp.y, wp.x);
+      float wd = length(wp) - 0.2 - 0.016 * sin(wa * 7.0 + seed) - 0.01 * sin(wa * 13.0);
+      vec3 wax = PC2 * (0.7 + 0.35 * smoothstep(0.15, -0.15, wp.x + wp.y));
+      c = mix(c, c * 0.6, fillA(wd - 0.025, 0.03) * 0.6);
+      c = mix(c, wax, fillA(wd, aa));
+      float rim = length(wp) - 0.145;
+      c = mix(c, wax * 0.78, fillA(abs(rim) - 0.012, aa) * fillA(wd, aa));
+      float hd = sdShape(3.0, wp - vec2(0.0, -0.01), 0.085);
+      c = mix(c, wax * 0.72, fillA(hd, aa)); c = mix(c, wax * 1.15, fillA(abs(hd + 0.008) - 0.006, aa) * 0.8);
+      c = mix(c, vec3(1.0), exp(-dot(wp - vec2(-0.08, 0.09), wp - vec2(-0.08, 0.09)) * 260.0) * 0.55 * fillA(wd, aa));
     } else c = polka(p + seed, PC1 * 0.8, PC2 * 0.9) * 0.9;
     lay(acc, c, fillA(d, aa));
   } else if (m < 13.5) {                                                // 13 night sky; a rocket flies and its exhaust trail opens onto the picture
     float tc = P1.x;
     float dm = 9.0; float tm = 0.0;
-    for (int i = 0; i < 28; i++) {
-      float a0 = tc * float(i) / 28.0; float a1 = tc * float(i + 1) / 28.0;
-      vec2 A = rocketPath(a0, ar); vec2 B = rocketPath(a1, ar);
-      vec2 pa = p - A; vec2 ba = B - A; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
-      float dd = length(pa - ba * h); if (dd < dm) { dm = dd; tm = mix(a0, a1, h); }
+    // x(t) is linear in t, so a segment can only be nearer than dm if its x range comes within dm of p.x. Beyond
+    // `far` the exact distance no longer changes the picture (fully outside the trail and the puff ring).
+    float sx = (2.0 * ar + 0.8) * tc / 28.0;                                // x step per segment (> 0)
+    float far = (0.03 + 0.55 * tc + P1.y * 3.0) * 1.2 + 0.1 + 0.04 * tc;
+    float i0 = clamp(floor((p.x + ar + 0.4) / max(sx, 1e-6)), 0.0, 27.0);  // the segment under p.x
+    vec2 A0 = rocketPath(tc * i0 / 28.0, ar);
+    vec2 Bf = A0; vec2 Ab = A0;                                            // forward / backward walking ends
+    for (int k = 0; k < 28; k++) {
+      float fk = float(k);
+      float fi = i0 + fk; float bi = i0 - fk - 1.0;
+      float lim = min(dm, far);
+      bool fw = fi <= 27.0 && (fk * sx - sx) <= lim;                          // x distance of segment fi is at least (k - 1) * sx
+      bool bw = bi >= 0.0 && (fk * sx) <= lim;
+      if (!fw && !bw) break;
+      if (fw) {
+        float a0 = tc * fi / 28.0; float a1 = tc * (fi + 1.0) / 28.0;
+        vec2 A = Bf; vec2 B = rocketPath(a1, ar); Bf = B;
+        vec2 pa = p - A; vec2 ba = B - A; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+        float dd = length(pa - ba * h); if (dd < dm) { dm = dd; tm = mix(a0, a1, h); }
+      }
+      if (bw) {
+        float a0 = tc * bi / 28.0; float a1 = tc * (bi + 1.0) / 28.0;
+        vec2 B = Ab; vec2 A = rocketPath(a0, ar); Ab = A;
+        vec2 pa = p - A; vec2 ba = B - A; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+        float dd = length(pa - ba * h); if (dd < dm) { dm = dd; tm = mix(a0, a1, h); }
+      }
     }
     float age = max(tc - tm, 0.0);
-    float r = (0.03 + 0.55 * age + P1.y * 3.0) * (0.8 + 0.4 * fbm(p * 4.0 + vec2(sec * 0.4, 0.0) + seed));
-    r *= smoothstep(0.0, 0.04, age + 0.015);
-    vec3 sky = mix(PC1, PC0, smoothstep(-1.0, 1.0, p.y));
-    vec2 sg = floor(p * 14.0); float sh = hash(sg + seed);
-    float tw = 0.6 + 0.4 * sin(sec * 5.0 + sh * 30.0);
-    sky += vec3(1.0, 0.97, 0.85) * step(0.88, sh) * (1.0 - smoothstep(0.0, 0.03, length(fract(p * 14.0) - 0.5) - 0.02)) * tw;
-    sky += PC2 * 0.18 * fbm(p * 1.5 + 3.0) * (1.0 - smoothstep(-0.5, 0.8, p.y));
-    float inT = smoothstep(r - 0.015, r + 0.015, dm);
-    lay(acc, sky, inT);
-    float puff = (1.0 - smoothstep(0.0, 0.05 + 0.04 * age, abs(dm - r - 0.01))) * (0.55 + 0.45 * vnoise(p * 18.0 + seed)) * step(0.001, tc) * (1.0 - smoothstep(1.5, 3.0, P1.y * 3.0 + age));
-    lay(acc, vec3(1.0, 0.98, 0.95), clamp(puff, 0.0, 1.0) * 0.95);
+    // far outside the trail and its puff ring the noisy radius cannot matter (fbm < 1): skip both noises there (same pixels)
+    float rb = abs(0.03 + 0.55 * age + P1.y * 3.0) * 1.2 * smoothstep(0.0, 0.04, age + 0.015) + 0.002;
+    bool outside = dm >= rb + 0.015 && dm - rb - 0.01 >= 0.05 + 0.04 * age;
+    float inT = 1.0; float r = 0.0;
+    if (!outside) {
+      r = (0.03 + 0.55 * age + P1.y * 3.0) * (0.8 + 0.4 * fbm(p * 4.0 + vec2(sec * 0.4, 0.0) + seed));
+      r *= smoothstep(0.0, 0.04, age + 0.015);
+      inT = smoothstep(r - 0.015, r + 0.015, dm);
+    }
+    if (inT > 0.0) {                                                      // the sky only shows outside the open trail
+      vec3 sky = mix(PC1, PC0, smoothstep(-1.0, 1.0, p.y));
+      vec2 sg = floor(p * 14.0); float sh = hash(sg + seed);
+      if (sh >= 0.88) {
+        float tw = 0.6 + 0.4 * sin(sec * 5.0 + sh * 30.0);
+        sky += vec3(1.0, 0.97, 0.85) * (1.0 - smoothstep(0.0, 0.03, length(fract(p * 14.0) - 0.5) - 0.02)) * tw;
+      }
+      if (p.y < 0.8) sky += PC2 * 0.18 * fbm(p * 1.5 + 3.0) * (1.0 - smoothstep(-0.5, 0.8, p.y));
+      lay(acc, sky, inT);
+    }
+    if (!outside) {
+      float ring = (1.0 - smoothstep(0.0, 0.05 + 0.04 * age, abs(dm - r - 0.01))) * step(0.001, tc) * (1.0 - smoothstep(1.5, 3.0, P1.y * 3.0 + age));
+      if (ring > 0.0) {
+        float puff = (1.0 - smoothstep(0.0, 0.05 + 0.04 * age, abs(dm - r - 0.01))) * (0.55 + 0.45 * vnoise(p * 18.0 + seed)) * step(0.001, tc) * (1.0 - smoothstep(1.5, 3.0, P1.y * 3.0 + age));
+        lay(acc, vec3(1.0, 0.98, 0.95), clamp(puff, 0.0, 1.0) * 0.95);
+      }
+    }
     if (tc > 0.0 && tc < 1.3) {
       vec2 R0 = rocketPath(tc, ar); vec2 dir = normalize(rocketPath(tc + 0.01, ar) - R0);
       vec2 lp = vec2(dot(p - R0, dir), dot(p - R0, vec2(-dir.y, dir.x))) / 0.9;
@@ -589,26 +682,45 @@ void main() {
       lay(acc, vec3(0.2, 0.25, 0.4), fillA(abs(wd) - 0.006, aa));
       add += vec3(1.0, 0.6, 0.2) * exp(-dot(lp + vec2(0.2, 0.0), lp + vec2(0.2, 0.0)) * 60.0) * 0.5;
     }
-  } else if (m < 14.5) {                                                // 14 cartoon cat paw (arm comes in from the right, palm to the viewer)
-    float d = pawD(p, ar);
+  } else if (m < 14.5) {                                                // 14 furry cat paw (arm comes in from the right, palm to the viewer)
     vec2 c = vec2(-ar + 0.95, 0.0);
-    float an = atan(p.y - c.y, p.x - c.x);
-    float tuft = 0.025 * sin(an * 26.0) * smoothstep(-ar, ar, -p.x + 0.5);
-    float dt = d + tuft * step(p.x, c.x + 0.4);
-    lay(acc, vec3(0.3, 0.16, 0.08), fillA(dt, aa));
-    vec3 fur = PC0 * (0.85 + 0.2 * smoothstep(-0.5, 0.5, p.y));
-    fur = mix(fur, PC1, smoothstep(0.3, 0.6, sin(p.x * 5.5 + 0.4 * sin(p.y * 3.0))) * step(c.x + 0.7, p.x) * 0.85);
-    fur *= 0.9 + 0.1 * vnoise(p * vec2(40.0, 8.0));
-    lay(acc, fur, fillA(dt + 0.045, aa));
-    float pad = length((p - c - vec2(0.08, 0.0)) / vec2(0.32, 0.36)) - 1.0;
-    lay(acc, PC2, fillA(pad * 0.3, aa));
-    for (int i = 0; i < 4; i++) {
-      float a2 = radians(132.0 + 32.0 * float(i)); vec2 tcn = c + 0.68 * vec2(cos(a2), sin(a2));
-      float bean = length((p - tcn) / vec2(0.15, 0.13)) - 1.0;
-      lay(acc, PC2, fillA(bean * 0.13, aa));
-      lay(acc, vec3(1.0), fillA(length(p - tcn - vec2(-0.04, 0.05)) - 0.03, aa) * 0.75);
+    float d = pawD(p, ar);
+    if (d < 0.2) {
+      vec2 rc = p - c; float an = atan(rc.y, rc.x);
+      float edgeN = (vnoise(vec2(an * 9.0, seed)) - 0.5) * 0.05 + (vnoise(p * 34.0 + seed) - 0.5) * 0.045 + (vnoise(p * 70.0) - 0.5) * 0.02;
+      float dt = d + edgeN;
+      vec2 dir = p.x > c.x + 0.35 ? vec2(1.0, 0.0) : normalize(rc + vec2(1e-4));
+      vec2 lp = vec2(dot(p, dir), dot(p, vec2(-dir.y, dir.x)));
+      float strand = vnoise(vec2(lp.x * 7.0, lp.y * 75.0) + seed) * 0.6 + vnoise(vec2(lp.x * 14.0, lp.y * 150.0)) * 0.4;
+      vec3 fur = mix(PC1, PC0, smoothstep(-0.9, 0.6, p.y + 0.15 * sin(p.x * 2.0)));
+      float stripe = smoothstep(0.25, 0.75, sin(p.x * 6.5 + 1.2 * sin(p.y * 2.5) + 0.8)) * smoothstep(c.x + 0.55, c.x + 0.95, p.x);
+      fur = mix(fur, PC1 * 0.78, stripe * 0.75);
+      fur *= 0.8 + 0.32 * strand;
+      fur *= 0.72 + 0.28 * smoothstep(0.0, -0.22, dt);                  // soft fur falloff (rounded volume)
+      fur += vec3(1.0, 0.92, 0.8) * 0.16 * smoothstep(0.35, 0.95, -dot(normalize(rc + vec2(1e-4)), vec2(0.6, -0.8))) * smoothstep(-0.25, 0.0, dt) * step(p.x, c.x + 0.5);
+      for (int i = 0; i < 3; i++) {                                     // creases between the toes
+        float a3 = radians(148.0 + 32.0 * float(i)); vec2 g = c + 0.8 * vec2(cos(a3), sin(a3));
+        float cr = sdSeg(p, c + 0.5 * vec2(cos(a3), sin(a3)), g + 0.15 * vec2(cos(a3), sin(a3)));
+        fur *= 1.0 - 0.32 * (1.0 - smoothstep(0.0, 0.045, cr));
+      }
+      lay(acc, vec3(0.0), fillA(d - 0.03, 0.07) * 0.22);              // contact shadow
+      lay(acc, fur, fillA(dt, aa * 1.5));
+      vec2 pq = p - c - vec2(0.1, -0.02);                               // palm pad: soft three-lobed bean
+      float pd = min(length((pq - vec2(0.0, 0.07)) / vec2(0.3, 0.24)) - 1.0, min(length((pq - vec2(0.13, -0.12)) / vec2(0.2, 0.18)) - 1.0, length((pq - vec2(-0.13, -0.12)) / vec2(0.2, 0.18)) - 1.0));
+      pd = pd * 0.2;
+      vec3 padc = PC2 * (0.82 + 0.25 * smoothstep(0.1, -0.15, pq.x + pq.y)) * (0.88 + 0.12 * vnoise(p * 60.0));
+      lay(acc, PC2 * 0.62, fillA(pd - 0.012, aa));
+      lay(acc, padc, fillA(pd, aa));
+      add += vec3(1.0) * 0.35 * exp(-dot(pq - vec2(-0.1, 0.13), pq - vec2(-0.1, 0.13)) * 60.0) * fillA(pd, aa);
+      for (int i = 0; i < 4; i++) {                                     // toe beans with a glossy highlight
+        float a2 = radians(132.0 + 32.0 * float(i)); vec2 tcn = c + 0.7 * vec2(cos(a2), sin(a2));
+        vec2 bq = rot2(p - tcn, -a2);
+        float bean = (length(bq / vec2(0.14, 0.115)) - 1.0) * 0.11;
+        lay(acc, PC2 * 0.62, fillA(bean - 0.01, aa));
+        lay(acc, PC2 * (0.85 + 0.2 * smoothstep(0.08, -0.1, bq.y + bq.x * 0.3)), fillA(bean, aa));
+        add += vec3(1.0) * 0.45 * exp(-dot(p - tcn - vec2(-0.04, 0.045), p - tcn - vec2(-0.04, 0.045)) * 700.0) * fillA(bean, aa);
+      }
     }
-    lay(acc, vec3(1.0), fillA(length(p - c - vec2(-0.02, 0.14)) - 0.06, aa) * 0.6);
   } else if (m < 15.5) {                                                // 15 retro game screen: p0 0 READY? 1 GO!, p1 text on, p2 pixel dissolve, p3 flash
     float rows = 26.0; float px = 2.0 / rows;
     vec3 bg = PC0 * (0.75 + 0.35 * smoothstep(-1.0, 1.0, p.y));

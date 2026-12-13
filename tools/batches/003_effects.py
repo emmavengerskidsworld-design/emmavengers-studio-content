@@ -84,11 +84,16 @@ fx("velvet_curtains", "Velvet Curtains", "in", "mask", ["curtain", "theatre", "s
    {"curtain": kk((0, 1, "linear"), (.12, 1, "inOutCubic"), (1, 0)), "s": k((0, 1.12), (1, 1), e="outCubic"), "vignette": k((0, .6), (1, 0))},
    overlay=[O("curtain", color="#B3122E"), O("vignette")], dur=1500, trending=True, keywords=["red curtain", "premiere", "opening", "drama"])
 fx("pop_away", "Pop Away", "out", "particles", ["pop", "burst", "poof", "vanish", "sparkle"],
-   {"s": kk((0, 1, "inOutSine"), (.45, .82, "outBack"), (.62, 1.18, "inBack"), (.78, 0, "linear"), (1, 0)), "glow": kk((0, 0, "linear"), (.55, 0, "inQuad"), (.75, .9, "linear"), (1, .9)),
-    "alpha": kk((0, 1, "linear"), (.74, 1, "linear"), (.8, 0)), "sy": kk((0, 1, "linear"), (.45, .9, "outBack"), (.62, 1.06, "linear"), (1, 1))},
-   particles=[P("sparkle", 30, "burst", t=[.72, 1], life=1, speed=.55, size=[.04, .09], colors=["#FFFFFF", "#FFE680", "#9FE7FF"], seed=33),
-              P("ring", 3, "burst", t=[.72, 1], life=1, speed=.02, size=[.3, .7], grow="expand", opacity=.8, colors=["#FFFFFF"], seed=34)],
-   dur=1100, keywords=["poof", "magic trick", "disappear", "bubble pop"])
+   {"sx": kk((0, 1, "inOutSine"), (.36, 1.14, "outBack"), (.52, .9, "inQuad"), (.62, 1.08, "linear"), (1, 1)),
+    "sy": kk((0, 1, "inOutSine"), (.36, .84, "outBack"), (.52, 1.12, "inQuad"), (.62, 1.04, "linear"), (1, 1)),
+    "s": kk((0, 1, "linear"), (.52, 1, "outQuad"), (.6, 1.12, "inBack"), (.68, 0, "linear"), (1, 0)),
+    "glow": kk((0, 0, "linear"), (.5, 0, "inQuad"), (.62, .95, "linear"), (1, .95)),
+    "alpha": kk((0, 1, "linear"), (.64, 1, "linear"), (.68, 0))},
+   particles=[P("star", 22, "burst", t=[.63, 1], life=.85, speed=.62, spin=260, size=[.035, .075], colors=["#FFD54A", "#FF7AB6", "#7FD3FF", "#FFFFFF"], seed=33),
+              P("confetti", 26, "burst", t=[.63, 1], life=.9, speed=.5, gravity=.35, spin=500, size=[.014, .028], colors=["#FF5C8A", "#FFD54A", "#4FA3FF", "#7CE38B"], seed=35),
+              P("sparkle", 14, "burst", t=[.63, .95], life=.7, speed=.3, size=[.04, .08], colors=["#FFFFFF", "#FFF2B0"], seed=36),
+              P("dot", 18, "burst", t=[.63, .95], life=.6, speed=.75, size=[.015, .03], colors=["#FFFFFF", "#FFE680"], seed=34)],
+   dur=1000, keywords=["poof", "magic trick", "disappear", "bubble pop"])
 fx("paper_rip", "Paper Rip", "in", "mask", ["rip", "tear", "paper", "torn", "zigzag"],
    {"glow": k((0, .2), (.5, 0))}, split=dict(type="zag", teeth=9, amp=.06),
    piece=dict(tracks={"tx": kk((0, 1.1, "outCubic"), (.75, -.015, "outBack"), (1, 0)), "rot": k((0, 9), (1, 0), e="outCubic")}, alt=["tx", "rot"]),
@@ -114,10 +119,10 @@ fx("phone_tilt", "Phone Tilt", "in", "3d", ["phone", "tilt", "3d", "screen", "de
     "ty": kk((0, .35, "outCubic"), (.45, .04, "inOutCubic"), (1, 0)), "alpha": FADE_IN(.15), "sweep": SWEEP(.3, .8)},
    dur=1500, trending=True, keywords=["mockup", "screen", "tablet", "app", "hologram"])
 fx("box_turn", "Box Turn", "in", "3d", ["cube", "box", "turn", "3d", "rotate"],
-   {"ry": k((0, -90), (1, 0), e="inOutCubic"), "tx": kk((0, .5, "inOutCubic"), (1, 0)), "s": kk((0, .82, "inOutSine"), (.5, .8, "inOutSine"), (1, 1)),
-    "gray": k((0, .5), (1, 0))}, anchor=[-.5, 0], dur=1000, keywords=["cube", "dice", "spin box", "side"])
+   {"ry": [[0.0, 90.0, 'linear'], [0.0833, 89.792, 'linear'], [0.1667, 88.333, 'linear'], [0.25, 84.375, 'linear'], [0.3333, 76.667, 'linear'], [0.4167, 63.958, 'linear'], [0.5, 45.0, 'linear'], [0.5833, 26.042, 'linear'], [0.6667, 13.333, 'linear'], [0.75, 5.625, 'linear'], [0.8333, 1.667, 'linear'], [0.9167, 0.208, 'linear'], [1.0, 0.0]], "tx": [[0.0, 0.383, 'linear'], [0.0833, 0.3754, 'linear'], [0.1667, 0.37, 'linear'], [0.25, 0.368, 'linear'], [0.3333, 0.3666, 'linear'], [0.4167, 0.3539, 'linear'], [0.5, 0.2986, 'linear'], [0.5833, 0.1965, 'linear'], [0.6667, 0.1064, 'linear'], [0.75, 0.0462, 'linear'], [0.8333, 0.014, 'linear'], [0.9167, 0.0018, 'linear'], [1.0, 0.0]], "s": [[0.0, 0.766, 'linear'], [0.0833, 0.7507, 'linear'], [0.1667, 0.7404, 'linear'], [0.25, 0.7396, 'linear'], [0.3333, 0.7536, 'linear'], [0.4167, 0.7877, 'linear'], [0.5, 0.8444, 'linear'], [0.5833, 0.895, 'linear'], [0.6667, 0.9231, 'linear'], [0.75, 0.942, 'linear'], [0.8333, 0.9599, 'linear'], [0.9167, 0.9793, 'linear'], [1.0, 1.0]],
+    "sweep": kk((0, -1, "hold"), (.2, -.35, "linear"), (.9, 1.35, "hold"), (1, -1))}, sweepColor="#6E6250", dur=1000, keywords=["cube", "dice", "spin box", "side"])
 fx("page_flip", "Page Flip", "in", "3d", ["page", "turn", "book", "curl", "paper"],
-   {"curl": kk((0, 1, "outCubic"), (1, 0))}, curl=dict(angle=200, radius=.22), dur=1200, trending=True, keywords=["book", "story", "magazine", "flip page"])
+   {"curl": kk((0, .8, "outCubic"), (1, 0)), "s": kk((0, .94, "outCubic"), (1, 1))}, curl=dict(angle=200, radius=.18, paper=1), dur=1200, trending=True, keywords=["book", "story", "magazine", "flip page"])
 fx("page_away", "Page Away", "out", "3d", ["page", "curl", "away", "book", "peel"],
    {"curl": kk((0, 0, "inCubic"), (1, 1))}, curl=dict(angle=-35, radius=.22), dur=1200, keywords=["peel", "sticker", "next page", "story"])
 fx("fold_open", "Fold Open", "in", "3d", ["fold", "paper", "unfold", "letter", "open"],
@@ -268,12 +273,14 @@ fx("blast_off", "Blast Off", "out", "kids", ["rocket", "launch", "blast off", "s
               P("dot", 40, "fountain", at=[.5, 1.0], t=[.25, 1], life=.4, speed=.5, gravity=.6, size=[.01, .025], colors=["#FFB347", "#FFE08A"], seed=172)],
    kids=True, dur=1500, keywords=["blast off", "space", "3 2 1", "zoom away"])
 fx("glass_break", "Glass Break", "out", "glitch", ["shatter", "break", "glass", "smash", "pieces"],
-   {"glow": kk((0, 0, "linear"), (.08, .6, "outQuad"), (.3, 0, "linear"), (1, 0))}, split=dict(type="shards", cols=4, rows=5, seed=23),
-   stagger=dict(order="center", spread=.3), seed=23,
-   piece=dict(tracks={"burst": kk((0, 0, "linear"), (.12, 0, "inQuad"), (1, 1.6)), "ty": kk((0, 0, "linear"), (.12, 0, "inQuad"), (1, 1.4)),
-                      "spin": kk((0, 0, "linear"), (.12, 0, "inQuad"), (1, 300)), "rx": kk((0, 0, "linear"), (.12, 0, "inQuad"), (1, 120)),
-                      "alpha": kk((0, 1, "linear"), (.7, 1, "inQuad"), (1, 0))}),
-   particles=[P("sparkle", 20, "burst", t=[0, .5], life=1, speed=.5, size=[.03, .06], colors=["#FFFFFF", "#DDEEFF"], seed=24)],
+   {"glow": kk((0, 0, "linear"), (.05, .75, "outQuad"), (.2, 0, "linear"), (1, 0)), "sweep": kk((0, -1, "hold"), (.04, -.35, "linear"), (.5, 1.35, "hold"), (1, -1)),
+    "s": kk((0, 1, "outQuad"), (.05, 1.02, "outCubic"), (.2, 1, "linear"), (1, 1))},
+   split=dict(type="shards", cols=6, rows=5, seed=23), stagger=dict(order="center", spread=.4), seed=23, sweepColor="#A9C4DE",
+   piece=dict(tracks={"burst": kk((0, 0, "linear"), (.06, 0, "inQuad"), (1, .3)), "ty": kk((0, 0, "linear"), (.1, 0, "inQuad"), (1, 2.3)),
+                      "spin": kk((0, 0, "linear"), (.06, 0, "inQuad"), (1, 260)), "rx": kk((0, 0, "linear"), (.06, 0, "inQuad"), (1, 170)),
+                      "ry": kk((0, 0, "linear"), (.06, 0, "inQuad"), (1, 80)), "alpha": kk((0, 1, "linear"), (.72, 1, "inQuad"), (1, 0))}, alt=["ry", "spin"]),
+   particles=[P("confetti", 48, "burst", t=[.03, .9], life=.75, speed=.75, gravity=.9, spin=600, size=[.008, .022], colors=["#FFFFFF", "#D8EEFF", "#A8D4FF"], seed=25),
+              P("sparkle", 18, "burst", t=[.02, .6], life=.8, speed=.55, size=[.03, .07], colors=["#FFFFFF", "#DDEEFF"], seed=24)],
    dur=1300, trending=True, keywords=["smash", "crack", "window", "explode", "3d cube break"])
 fx("hologram", "Hologram", "combo", "glitch", ["hologram", "sci-fi", "future", "scan", "blue"],
    {"tint": [[0, .55]], "scan": [[0, .5]], "alpha": [[0, .88]], "bloom": [[0, .3]]},

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 14,
- "updated": "2026-12-07",
+ "version": 17,
+ "updated": "2026-12-13",
  "minRenderer": 1,
  "categories": [
   "fade",
@@ -2949,18 +2949,18 @@
    "kids": false,
    "renderer": 4,
    "file": "presets/pop_away.json",
-   "bytes": 830,
-   "sha256": "1940f934f5cfc3427065e81db285ae2db511fbe4077d32eece3dd5429c015020",
+   "bytes": 1281,
+   "sha256": "e08c2fd009072d475aa1b138419f2aaf4b0d59d9667bf1a5f8c949547c5a96fd",
    "added": "2026-12-06",
    "targets": [
     "clip"
    ],
-   "dur": 1100,
+   "dur": 1000,
    "core": true,
    "thumb": {
     "file": "thumbs/pop_away.webp",
-    "bytes": 31282,
-    "sha256": "01669d27935ec85c892e5258dd7b13d1d0bb26b41c4865d1b4ebf4d1b52aee93",
+    "bytes": 31318,
+    "sha256": "53813c02bae3ef70a6b92d5e2c812e40ca480f4024a228ad8a9d7257b06a445e",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -3174,8 +3174,8 @@
    "kids": false,
    "renderer": 4,
    "file": "presets/box_turn.json",
-   "bytes": 386,
-   "sha256": "a620c545a63cf3d7ec5bc869d516f6647c17c139511a4b62a5d9acde38af6ef2",
+   "bytes": 1208,
+   "sha256": "610d480de9f74535eaebe98daee70ab440344e997c1f3d84f4ac4a8483b2ae85",
    "added": "2026-12-06",
    "targets": [
     "clip"
@@ -3184,8 +3184,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/box_turn.webp",
-    "bytes": 25658,
-    "sha256": "2a3d59fdb295281d7695a1375c6edf2ee880f3ee71ceaf1d189fd1ebc3a4fd96",
+    "bytes": 29082,
+    "sha256": "997265cabf56d64434aa22afc8dc51b173268f4b03d2aa851cf59a80edd89744",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -3211,8 +3211,8 @@
    "kids": false,
    "renderer": 4,
    "file": "presets/page_flip.json",
-   "bytes": 303,
-   "sha256": "55b2c5b368587df2bb188f8c7bc779c520c71a7569d19d828b104c051651ea67",
+   "bytes": 347,
+   "sha256": "af456e5f2d5ad7223cd3e469be7b31ba8bfe5e04be98a0155eea9cb334413cba",
    "added": "2026-12-06",
    "targets": [
     "clip"
@@ -3222,8 +3222,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/page_flip.webp",
-    "bytes": 33278,
-    "sha256": "b29fb580d68b783f50c524c6ace483cd262cff7d0d545733478c1285a29522e0",
+    "bytes": 34910,
+    "sha256": "3e13b1dce5b8471b653af3de1c627e704d186bd4bc978161b7bb80a2bfded571",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4434,8 +4434,8 @@
    "kids": false,
    "renderer": 4,
    "file": "presets/glass_break.json",
-   "bytes": 853,
-   "sha256": "9326f55fc1e59a8acbc4b4958a95d9416d6dbe4ea20546e7817213c1f4d59891",
+   "bytes": 1268,
+   "sha256": "57019df7370e6dcc256ae70e7648bc09f37fb151fdea2efb682b96d062a5df07",
    "added": "2026-12-06",
    "targets": [
     "clip"
@@ -4445,8 +4445,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/glass_break.webp",
-    "bytes": 38266,
-    "sha256": "5e75cd1fd9857dda6cb01a84d4ea8f62966a783a33edef661c31b3e817a8723a",
+    "bytes": 38100,
+    "sha256": "c43b13b1925cce9888184c803eb4ff0efdeab63f00b17e005f642251f9005133",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4630,7 +4630,7 @@
    "thumb": {
     "file": "thumbs/storybook_page.webp",
     "bytes": 32484,
-    "sha256": "c8e3ca7c0406383d7e0cf548ba60d4fdc2976d11a80436257f8449684cd6a3ae",
+    "sha256": "d198831068634a8e9cf7157692ada6695dfd531afd348b5689cf30f382369779",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4785,8 +4785,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/daily_news.webp",
-    "bytes": 38642,
-    "sha256": "0f2a22e3c68235db7cc4eea9469d56e412227c9a7adeba8e4024f36ab9482fe6",
+    "bytes": 38654,
+    "sha256": "49333e65ec5858f0455a70fa9491089da97e1894ecb00e8829c9bfbc73ae8347",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4893,7 +4893,7 @@
    "renderer": 5,
    "file": "presets/envelope_surprise.json",
    "bytes": 2099,
-   "sha256": "1eb6e12ea21c2e120a579ec00fb8c6544e7e413053de0723e03c638e683bf92b",
+   "sha256": "91a0d47a4fdbd1c763dca58e58fcb4e0c3cba98d8e41a7ba3c4bced1b59d7924",
    "added": "2026-12-07",
    "targets": [
     "clip"
@@ -4903,8 +4903,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/envelope_surprise.webp",
-    "bytes": 27328,
-    "sha256": "7d4ac32820bc4ced7c2b7accba55672cd86156feb0d40136a20ce9afdbd28cd7",
+    "bytes": 27796,
+    "sha256": "7ac689961fdc3c4ef8875081c5b9a5dde65d193412f709894c566b7725abb24f",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4971,7 +4971,7 @@
    "renderer": 5,
    "file": "presets/kitty_paw.json",
    "bytes": 1013,
-   "sha256": "60fc40e07b51f44cccc432b72c6eb3f20c3b98e4cbb0dc0621351db90516cc7d",
+   "sha256": "4e94c649b38904a35373d8d92486d7e509e233a1db1e02eb40591c57ae022918",
    "added": "2026-12-07",
    "targets": [
     "clip"
@@ -4981,8 +4981,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/kitty_paw.webp",
-    "bytes": 33786,
-    "sha256": "32607981c86a9bf4c46d3c309f61d868cb8fb46a085f5e1301b3c0c1f16b54c7",
+    "bytes": 33456,
+    "sha256": "dcdc3e439b5b7376eb2e9b727cebf4335a001c0d4700bab752a9b76ea77609dd",
     "frames": 24,
     "cols": 6,
     "fps": 15,
