@@ -70,8 +70,14 @@ for old, new in cat.get("aliases", {}).items():
 for e in cat["motions"]:
     if e["category"] not in cat["categories"]: bad(f"{e['id']}: category {e['category']} not in catalog categories")
 TCH = {"tx": (-4, 4), "ty": (-4, 4), "s": (0, 8), "sx": (0, 8), "sy": (0, 8), "rot": (-3600, 3600), "rx": (-180, 180), "ry": (-180, 180), "alpha": (0, 1), "blur": (0, 1),
-       "rgb": (0, 1), "reveal": (0, 1), "mask": (0, 1), "flash": (0, 1), "slice": (-1, 1), "ghost": (0, 1)}
-SHAPES = {"circle", "diamond", "heart", "star", "rect", "blinds", "bars", "clock", "diagonal"}
+       "rgb": (0, 1), "reveal": (0, 1), "mask": (0, 1), "flash": (0, 1), "slice": (-1, 1), "ghost": (0, 1),
+       "sweep": (0, 1), "kx": (-2, 2), "gray": (0, 1), "pixel": (0, 1)}          # last four: renderer 2
+import trans_geom as tg
+SHAPES = {"circle", "diamond", "heart", "star", "rect", "blinds", "bars", "clock", "diagonal"} | tg.SHAPES2
+TT = dict(zip(tg.TCH, zip(tg.TMIN, tg.TMAX)))
+def tile_gone(tl):
+    tr = tl.get("tracks", {}); v = {c: (tr[c][-1][1] if c in tr else d) for c, d in zip(tg.TCH, tg.TREST)}
+    return v["alpha"] <= .01 or v["s"] * min(v["sx"], v["sy"]) <= .05 or abs(v["tx"]) >= 1 or abs(v["ty"]) >= 1 or abs(v["rx"]) >= 89 or abs(v["ry"]) >= 89
 def end(tr, ch, d): return tr[ch][-1][1] if ch in tr else d
 for e in cat.get("transitions", []):
     if e["id"] in seen: bad(f"duplicate {e['id']}")
@@ -91,9 +97,26 @@ for e in cat.get("transitions", []):
             if not (TCH[ch][0] <= kf[1] <= TCH[ch][1]): bad(f"{where}: {ch} value {kf[1]}")
             if len(kf) > 2 and kf[2] not in EASES: bad(f"{where}: ease {kf[2]}")
     if "mask" in p and p["mask"].get("shape") not in SHAPES: bad(f"{where}: mask shape")
+    mk = p.get("mask") or {}
+    if not (0 <= mk.get("n", 0) <= 24 and 0 <= mk.get("amp", 0) <= .25 and -720 <= mk.get("spin", 0) <= 720): bad(f"{where}: mask n / amp / spin")
+    tl = p.get("tiles")
+    if tl:
+        if not (1 <= tl.get("cols", 1) <= 16 and 1 <= tl.get("rows", 1) <= 16 and tl.get("order", "index") in tg.ORDERS and 0 <= tl.get("spread", 0) <= .95): bad(f"{where}: tiles")
+        if not tl.get("tracks"): bad(f"{where}: tiles without tracks")
+        for ch, keys in tl.get("tracks", {}).items():
+            if ch not in TT: bad(f"{where}: tile channel {ch}"); continue
+            for kf in keys:
+                if not (TT[ch][0] <= kf[1] <= TT[ch][1]) or len(kf) > 2 and kf[2] not in EASES: bad(f"{where}: tile {ch} key {kf}")
+        for c in tl.get("alt", []):
+            if c not in TT: bad(f"{where}: tile alt {c}")
+    import generate as _g
+    if p.get("renderer") != _g.trans_renderer(p) or e["renderer"] != p.get("renderer"): bad(f"{where}: renderer should be {_g.trans_renderer(p)}")
     # at p = 1 the outgoing clip must be gone, so the cut lands cleanly on B
     gone = (end(tr, "alpha", 1) <= .01 or end(tr, "mask", 0) >= .99 or end(tr, "reveal", 1) <= .01 or abs(end(tr, "tx", 0)) >= 1 or abs(end(tr, "ty", 0)) >= 1
             or end(tr, "s", 1) * min(end(tr, "sx", 1), end(tr, "sy", 1)) <= .05 or abs(end(tr, "ry", 0)) >= 89 or abs(end(tr, "rx", 0)) >= 89)
+    if mk.get("invert") and end(tr, "mask", 0) < .99: gone = False           # an inverted mask keeps A inside the shape until mask reaches 1
+    if tl and not tile_gone(tl) and not (end(tr, "alpha", 1) <= .01 or end(tr, "mask", 0) >= .99 or end(tr, "reveal", 1) <= .01): gone = False
+    elif tl: gone = True
     if not gone: bad(f"{where}: clip A is still visible at the end")
 print(f"{len(cat.get('transitions', []))} transitions checked")
 import distinct

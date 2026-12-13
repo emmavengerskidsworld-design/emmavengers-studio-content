@@ -144,6 +144,63 @@ tn("rgb_spin_out", "RGB Spin Out", "glitch", ["rgb", "spin", "chromatic", "party
 tn("sunset_slide", "Sunset Slide", "light", ["sunset", "warm", "slide", "golden"], {"ty": lin(0, 1, "inOutCubic"), "flash": [[0, 0, "inOutSine"], [.5, .5, "inOutSine"], [1, 0]], "blur": lin(0, .3)}, flash="#FF8A3D")
 tn("jelly_squash", "Jelly Squash", "kids", ["jelly", "squash", "boing", "down"], {"sy": [[0, 1, "outQuad"], [.25, .7, "inOutSine"], [.45, 1.25, "inCubic"], [1, 0]], "sx": [[0, 1, "outQuad"], [.25, 1.3, "inOutSine"], [.45, .85, "inCubic"], [1, 1.6]], "ty": lin(0, .5, "inCubic", .45, 1)}, kids=True)
 
+# ---- Transition engine v2 (renderer 2, 2026-12-13): 3D tile grids, pattern / edge masks, invert + spin, and the sweep kx gray pixel channels.
+#      Apps with TransCodec.RENDERER < 2 (v0.7.5) skip these entries; renderer-1 transitions are untouched.
+T2_SHAPES = {"hexagon", "triangle", "cross", "checker", "dots", "radial", "rings", "bubbles", "zigzag", "wave"}
+def trans_renderer(p):
+    mk = p.get("mask") or {}
+    if p.get("tiles") or mk.get("shape") in T2_SHAPES or mk.get("invert") or mk.get("spin") or any(c in p.get("tracks", {}) for c in ("sweep", "kx", "gray", "pixel")): return 2
+    return 1
+def t2(id, name, cat, tags, tracks, kids=False, **extra):
+    t(id, name, cat, tags, tracks, kids=kids, **extra); T[-1]["_added"] = "2026-12-13"
+def TL(cols, rows, order, spread, tracks, alt=None, seed=0):
+    d = {"cols": cols, "rows": rows, "order": order, "spread": spread, "tracks": tracks}
+    if alt: d["alt"] = alt
+    if seed: d["seed"] = seed
+    return d
+KEEP = {"alpha": [[0, 1]]}
+# 3D tile grids
+t2("mosaic_flip", "Mosaic Flip", "3d", ["mosaic", "tiles", "flip", "3d"], KEEP, tiles=TL(6, 4, "diag", .6, {"rx": lin(0, 90, "inCubic")}))
+t2("domino_drop", "Domino Drop", "3d", ["domino", "fall", "strips", "chain"], KEEP, tiles=TL(7, 1, "lr", .6, {"rx": lin(0, 90, "inQuad"), "ty": lin(0, .25, "inQuad")}))
+t2("tile_avalanche", "Tile Avalanche", "kids", ["tiles", "fall", "avalanche", "blocks"], KEEP, kids=True, tiles=TL(6, 4, "random", .7, {"ty": lin(0, 1.4, "inCubic"), "rot": lin(0, 35, "inQuad")}, alt=["rot"], seed=5))
+t2("curtain_strips", "Curtain Strips", "slide", ["curtain", "strips", "lift", "theatre"], KEEP, tiles=TL(10, 1, "lr", .55, {"ty": lin(0, -1.1, "inCubic")}))
+t2("piano_keys", "Piano Keys", "slide", ["piano", "keys", "music", "strips"], KEEP, tiles=TL(8, 1, "center", .5, {"ty": lin(0, 1.1, "inOutCubic")}, alt=["ty"]))
+t2("venetian_flip", "Venetian Flip", "3d", ["venetian", "blinds", "flip", "rows"], KEEP, tiles=TL(1, 8, "center", .6, {"rx": lin(0, 90, "inOutSine"), "s": lin(1, .9)}))
+t2("cube_tiles", "Cube Tiles", "3d", ["cube", "tiles", "turn", "columns"], KEEP, tiles=TL(4, 1, "lr", .45, {"ry": lin(0, 90, "inCubic"), "s": lin(1, .85)}))
+t2("pinwheel_tiles", "Spinning Tiles", "zoom", ["tiles", "spin", "shrink", "grid"], KEEP, tiles=TL(4, 4, "center", .4, {"s": lin(1, 0, "inBack"), "rot": lin(0, 180, "inCubic")}))
+t2("pixel_scatter", "Pixel Scatter", "glitch", ["pixel", "scatter", "dissolve", "blocks"], KEEP, tiles=TL(12, 7, "random", .8, {"s": lin(1, 0, "inCubic")}, seed=11))
+t2("origami_tiles", "Origami Tiles", "3d", ["origami", "paper", "fold", "tiles"], KEEP, tiles=TL(3, 3, "diag", .5, {"ry": lin(0, 90, "inOutCubic"), "rot": lin(0, 10)}, alt=["ry", "rot"]))
+t2("split_horizon", "Split Horizon", "slide", ["split", "halves", "horizon", "slide"], KEEP, tiles=TL(1, 2, "index", 0, {"tx": lin(0, 1.05, "inOutCubic")}, alt=["tx"]))
+t2("card_toss", "Triple Card Toss", "kids", ["cards", "toss", "three", "throw"], KEEP, kids=True, tiles=TL(3, 1, "lr", .5, {"tx": lin(0, 1.3, "inBack"), "rot": lin(0, 25, "inCubic"), "ty": lin(0, -.15)}))
+t2("checker_flip", "Checker Flip", "3d", ["checker", "flip", "tiles", "board"], KEEP, tiles=TL(6, 4, "index", .3, {"ry": lin(0, 90, "inOutCubic")}, alt=["ry"]))
+# pattern & edge masks
+t2("hex_iris", "Hex Iris", "mask", ["hexagon", "iris", "honeycomb", "geometric"], {"mask": lin(0, 1, "inCubic")}, mask={"shape": "hexagon", "spin": 30})
+t2("triangle_reveal", "Triangle Reveal", "mask", ["triangle", "reveal", "geometric", "prism"], {"mask": lin(0, 1, "inOutCubic"), "s": lin(1, 1.3, "inQuad"), "rot": lin(0, -30)}, mask={"shape": "triangle", "cx": .5, "cy": .62, "spin": 200})
+t2("swiss_cross", "Swiss Cross", "kids", ["cross", "plus", "spin", "first aid"], {"mask": lin(0, 1, "inCubic"), "flash": [[0, 0, "linear"], [.5, .2, "linear"], [1, 0]]}, kids=True, mask={"shape": "cross", "spin": 45}, flash="#FF5A5A")
+t2("checkerboard", "Checkerboard", "mask", ["checker", "board", "squares", "chess"], {"mask": lin(0, 1, "linear")}, mask={"shape": "checker", "n": 6})
+t2("checker_twist", "Checker Twist", "mask", ["checker", "twist", "spin", "squares"], {"mask": lin(0, 1, "inOutSine")}, mask={"shape": "checker", "n": 3, "spin": 90})
+t2("halftone_pop", "Halftone Pop", "glitch", ["halftone", "dots", "comic", "print"], {"mask": lin(0, 1, "linear")}, mask={"shape": "dots", "n": 12}, wipe=[1, 1])
+t2("polka_rise", "Polka Dot Rise", "kids", ["polka", "dots", "rise", "fun"], {"mask": lin(0, 1, "inOutSine"), "flash": [[0, 0, "linear"], [.5, .15, "linear"], [1, 0]]}, kids=True, mask={"shape": "dots", "n": 7}, wipe=[0, -1], flash="#FF7AB6")
+t2("pinwheel_sweep", "Pinwheel Sweep", "kids", ["pinwheel", "wedges", "spin", "windmill"], {"mask": lin(0, 1, "inOutCubic")}, kids=True, mask={"shape": "radial", "n": 6, "spin": 60})
+t2("fan_wipe", "Twin Fan Wipe", "mask", ["fan", "radial", "wedge", "sweep"], {"mask": lin(0, 1, "inOutSine"), "rot": lin(0, -20, "inQuad"), "s": lin(1, 1.12)}, mask={"shape": "radial", "n": 2, "spin": -90})
+t2("ripple_rings", "Ripple Rings", "light", ["ripple", "rings", "water", "pond"], {"mask": lin(0, 1, "linear")}, mask={"shape": "rings", "n": 6})
+t2("bullseye_close", "Bullseye Close", "mask", ["bullseye", "target", "rings", "close"], {"mask": lin(0, 1, "inOutSine")}, mask={"shape": "rings", "n": 3, "invert": True})
+t2("bubble_burst", "Bubble Burst", "kids", ["bubbles", "burst", "pop", "circles"], {"mask": lin(0, 1, "linear")}, kids=True, mask={"shape": "bubbles", "n": 4}, seed=7)
+t2("soda_fizz", "Soda Fizz", "light", ["soda", "fizz", "bubbles", "sparkling"], {"mask": lin(0, 1, "linear"), "gray": lin(0, .6)}, mask={"shape": "bubbles", "n": 10}, seed=3)
+t2("sawtooth_rip", "Sawtooth Rip", "mask", ["sawtooth", "zigzag", "rip", "torn"], {"mask": lin(0, 1, "inOutCubic"), "tx": lin(0, .25, "inQuad"), "rot": lin(0, 8, "inQuad"), "s": lin(1, .9), "rgb": [[0, 0, "linear"], [.5, .6, "linear"], [1, 0]]}, mask={"shape": "zigzag", "n": 5, "amp": .14}, wipe=[1, 0])
+t2("shark_teeth", "Shark Teeth", "kids", ["shark", "teeth", "zigzag", "chomp"], {"mask": lin(0, 1, "inOutQuad"), "ty": lin(0, .3, "inCubic"), "sy": lin(1, .75, "inCubic"), "gray": lin(0, .7), "flash": [[0, 0, "linear"], [.5, .2, "linear"], [1, 0]]}, kids=True, mask={"shape": "zigzag", "n": 6, "amp": .12}, wipe=[0, 1], flash="#2A6FDB")
+t2("ocean_wave", "Ocean Wave Wipe", "kids", ["ocean", "wave", "water", "sea"], {"mask": lin(0, 1, "inOutSine"), "ty": lin(0, -.12, "inQuad"), "flash": [[0, 0, "inOutSine"], [.5, .35, "inOutSine"], [1, 0]]}, kids=True, mask={"shape": "wave", "n": 2, "amp": .07}, wipe=[0, -1], flash="#3FC7F0")
+t2("silk_wave", "Silk Wave", "light", ["silk", "wave", "gold", "elegant"], {"mask": lin(0, 1, "inOutCubic"), "sweep": lin(0, 1, "linear"), "s": lin(1, 1.12), "flash": [[0, 0, "inOutSine"], [.5, .3, "inOutSine"], [1, 0]]}, mask={"shape": "wave", "n": 4, "amp": .04}, wipe=[-1, 0], sweepColor="#FFD98A", flash="#FFD98A")
+t2("cartoon_iris_out", "Cartoon Iris Out", "kids", ["iris", "cartoon", "the end", "circle"], {"mask": lin(0, 1, "outQuad")}, kids=True, mask={"shape": "circle", "cx": .5, "cy": .45, "invert": True})
+t2("heart_goodbye", "Heart Goodbye", "kids", ["heart", "goodbye", "love", "close"], {"mask": lin(0, 1, "inOutCubic"), "flash": [[0, 0, "linear"], [.8, .2, "linear"], [1, 0]]}, kids=True, mask={"shape": "heart", "invert": True}, flash="#FF7AB6")
+t2("star_spin_close", "Star Spin Close", "mask", ["star", "spin", "close", "magic"], {"mask": lin(0, 1, "outQuad"), "rot": lin(0, -90, "inCubic"), "s": lin(1, 1.25), "flash": [[0, 0, "linear"], [.7, .25, "linear"], [1, 0]]}, mask={"shape": "star", "invert": True, "spin": 180}, flash="#FFD54A")
+# new channels
+t2("pixel_mosaic_cut", "Pixel Mosaic Cut", "glitch", ["pixel", "mosaic", "8-bit", "retro"], {"pixel": lin(0, 1, "inQuad"), "alpha": [[0, 1, "linear"], [.6, 1, "inQuad"], [1, 0]]})
+t2("prism_sweep", "Prism Light Sweep", "light", ["prism", "gleam", "shine", "sweep"], {"sweep": lin(0, 1, "linear"), "s": lin(1, 1.06), "alpha": [[0, 1, "linear"], [.55, 1, "inQuad"], [1, 0]]}, sweepColor="#E9F4FF")
+t2("skew_swipe", "Skew Swipe", "slide", ["skew", "italic", "swipe", "fast"], {"kx": lin(0, .8, "inCubic"), "tx": lin(0, -1.3, "inCubic"), "sy": lin(1, 1.15, "inCubic")})
+t2("silver_screen", "Silver Screen Fade", "basic", ["black and white", "silent film", "gray", "fade"], {"gray": lin(0, 1, "inOutSine", 0, .5), "blur": lin(0, .3, "inQuad", .4, 1), "alpha": [[0, 1, "linear"], [.45, 1, "inOutSine"], [1, 0]]})
+t2("gleam_spin", "Gleam Spin", "zoom", ["gleam", "spin", "shine", "shrink"], {"rot": lin(0, -35, "inCubic"), "s": lin(1, 0, "inBack"), "sweep": lin(0, 1, "linear", 0, .8)}, sweepColor="#FFFFFF")
+
 def entry(p, folder, added, core=False, batch=None):
     body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
     e = {"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),
@@ -185,7 +242,7 @@ def main():
     tentries = []; tkeep = set()
     for p in T:
         assert p["id"] not in ids, p["id"]; ids.add(p["id"])
-        added = p.pop("_added")
+        added = p.pop("_added"); p["renderer"] = trans_renderer(p)
         body, e = entry(p, "transitions", added)
         open(os.path.join(td, p["id"] + ".json"), "wb").write(body); tkeep.add(p["id"] + ".json")
         tentries.append(e)

@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"bullseye_close","kind":"transition","mask":{"invert":true,"n":3,"shape":"rings"},"name":"Bullseye Close","renderer":2,"tags":["bullseye","target","rings","close"],"tracks":{"mask":[[0,0,"inOutSine"],[1,1]]}}

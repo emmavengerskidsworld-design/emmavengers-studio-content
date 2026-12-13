@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"curtain_strips","kind":"transition","name":"Curtain Strips","renderer":2,"tags":["curtain","strips","lift","theatre"],"tiles":{"cols":10,"order":"lr","rows":1,"spread":0.55,"tracks":{"ty":[[0,0,"inCubic"],[1,-1.1]]}},"tracks":{"alpha":[[0,1]]}}

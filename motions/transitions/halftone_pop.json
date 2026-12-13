@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"halftone_pop","kind":"transition","mask":{"n":12,"shape":"dots"},"name":"Halftone Pop","renderer":2,"tags":["halftone","dots","comic","print"],"tracks":{"mask":[[0,0,"linear"],[1,1]]},"wipe":[1,1]}

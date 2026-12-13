@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"gleam_spin","kind":"transition","name":"Gleam Spin","renderer":2,"sweepColor":"#FFFFFF","tags":["gleam","spin","shine","shrink"],"tracks":{"rot":[[0,0,"inCubic"],[1,-35]],"s":[[0,1,"inBack"],[1,0]],"sweep":[[0,0,"linear"],[0.8,1]]}}

@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"pixel_mosaic_cut","kind":"transition","name":"Pixel Mosaic Cut","renderer":2,"tags":["pixel","mosaic","8-bit","retro"],"tracks":{"alpha":[[0,1,"linear"],[0.6,1,"inQuad"],[1,0]],"pixel":[[0,0,"inQuad"],[1,1]]}}

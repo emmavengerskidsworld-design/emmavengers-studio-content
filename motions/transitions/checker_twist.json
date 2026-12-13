@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"checker_twist","kind":"transition","mask":{"n":3,"shape":"checker","spin":90},"name":"Checker Twist","renderer":2,"tags":["checker","twist","spin","squares"],"tracks":{"mask":[[0,0,"inOutSine"],[1,1]]}}

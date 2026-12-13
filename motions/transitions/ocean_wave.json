@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#3FC7F0","format":1,"id":"ocean_wave","kids":true,"kind":"transition","mask":{"amp":0.07,"n":2,"shape":"wave"},"name":"Ocean Wave Wipe","renderer":2,"tags":["ocean","wave","water","sea"],"tracks":{"flash":[[0,0,"inOutSine"],[0.5,0.35,"inOutSine"],[1,0]],"mask":[[0,0,"inOutSine"],[1,1]],"ty":[[0,0,"inQuad"],[1,-0.12]]},"wipe":[0,-1]}

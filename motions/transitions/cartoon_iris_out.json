@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"cartoon_iris_out","kids":true,"kind":"transition","mask":{"cx":0.5,"cy":0.45,"invert":true,"shape":"circle"},"name":"Cartoon Iris Out","renderer":2,"tags":["iris","cartoon","the end","circle"],"tracks":{"mask":[[0,0,"outQuad"],[1,1]]}}

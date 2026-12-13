@@ -1,0 +1,1 @@
+{"category":"mask","flash":"#FFD54A","format":1,"id":"star_spin_close","kind":"transition","mask":{"invert":true,"shape":"star","spin":180},"name":"Star Spin Close","renderer":2,"tags":["star","spin","close","magic"],"tracks":{"flash":[[0,0,"linear"],[0.7,0.25,"linear"],[1,0]],"mask":[[0,0,"outQuad"],[1,1]],"rot":[[0,0,"inCubic"],[1,-90]],"s":[[0,1,"inOutCubic"],[1,1.25]]}}

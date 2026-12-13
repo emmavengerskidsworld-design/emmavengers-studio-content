@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"hex_iris","kind":"transition","mask":{"shape":"hexagon","spin":30},"name":"Hex Iris","renderer":2,"tags":["hexagon","iris","honeycomb","geometric"],"tracks":{"mask":[[0,0,"inCubic"],[1,1]]}}

@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"split_horizon","kind":"transition","name":"Split Horizon","renderer":2,"tags":["split","halves","horizon","slide"],"tiles":{"alt":["tx"],"cols":1,"order":"index","rows":2,"spread":0,"tracks":{"tx":[[0,0,"inOutCubic"],[1,1.05]]}},"tracks":{"alpha":[[0,1]]}}

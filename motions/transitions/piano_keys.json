@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"piano_keys","kind":"transition","name":"Piano Keys","renderer":2,"tags":["piano","keys","music","strips"],"tiles":{"alt":["ty"],"cols":8,"order":"center","rows":1,"spread":0.5,"tracks":{"ty":[[0,0,"inOutCubic"],[1,1.1]]}},"tracks":{"alpha":[[0,1]]}}

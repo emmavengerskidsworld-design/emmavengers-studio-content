@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"pinwheel_sweep","kids":true,"kind":"transition","mask":{"n":6,"shape":"radial","spin":60},"name":"Pinwheel Sweep","renderer":2,"tags":["pinwheel","wedges","spin","windmill"],"tracks":{"mask":[[0,0,"inOutCubic"],[1,1]]}}

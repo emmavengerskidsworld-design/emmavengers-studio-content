@@ -72,3 +72,13 @@ At p = 1 the outgoing clip must be gone (the validator checks this).
 
 ## Renderer 6
 Glass cracks (prop kind cracks), cube faces / lit edge bevels (prop kind cube) and glass piece rims (piece.rim). Apps with RENDERER < 6 skip those catalog entries and keep their bundled copy.
+
+## Transition engine v2 (renderer 2, app TransCodec.RENDERER = 2)
+Write them with t2(...) in generate.py (the generator sets renderer itself: 2 when a transition uses any v2 feature). Apps with renderer 1 (v0.7.5) skip them.
+* tiles: {"cols", "rows" (1-16), "order": index|reverse|lr|rl|tb|bt|diag|center|edges|random, "spread" (0-0.95), "seed", "alt": [channels mirrored on odd tiles],
+  "tracks": tx ty sx sy s rot rx ry alpha} - every tile is animated about its own centre (3D flips with perspective, drops, spins, strips). At p = 1 every tile must be gone.
+* new mask shapes: hexagon, triangle, cross, checker, dots (halftone; travels along wipe), radial (pinwheel wedges), rings, bubbles (seeded), zigzag and wave
+  (edge wipes along wipe); mask extras n (count, 0-24), amp (edge depth, 0-0.25 of the short side), spin (degrees at the end), invert (A stays inside a shrinking shape).
+* new channels: sweep (gleam band across A, colour sweepColor), kx (skew), gray (desaturate), pixel (mosaic).
+* Geometry lives in tools/trans_geom.py and the app's TransGeom.kt; tools/trans_golden.py writes the parity golden the app's TransV2Test checks.
+  tools/trans_render.py draws previews and fails validate.py when a transition of the newest batch looks like any other.

@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#FF7AB6","format":1,"id":"polka_rise","kids":true,"kind":"transition","mask":{"n":7,"shape":"dots"},"name":"Polka Dot Rise","renderer":2,"tags":["polka","dots","rise","fun"],"tracks":{"flash":[[0,0,"linear"],[0.5,0.15,"linear"],[1,0]],"mask":[[0,0,"inOutSine"],[1,1]]},"wipe":[0,-1]}

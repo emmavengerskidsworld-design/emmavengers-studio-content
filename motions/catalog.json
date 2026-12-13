@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 19,
+ "version": 20,
  "updated": "2026-12-13",
  "minRenderer": 1,
  "categories": [
@@ -8208,6 +8208,690 @@
    "file": "transitions/jelly_squash.json",
    "bytes": 353,
    "sha256": "82f277a11d076120ffabfbbc660de9d6ad21f37d8438e57956515cc3c60c3002",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "mosaic_flip",
+   "name": "Mosaic Flip",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "mosaic",
+    "tiles",
+    "flip",
+    "3d"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/mosaic_flip.json",
+   "bytes": 263,
+   "sha256": "0a23cbf330b6555f97f99446f4f52d613c4a5206a35b36a01d136a42b004eae8",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "domino_drop",
+   "name": "Domino Drop",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "domino",
+    "fall",
+    "strips",
+    "chain"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/domino_drop.json",
+   "bytes": 295,
+   "sha256": "dcedb85806ed6aab87dc951a0fd8eb23976579281f577156184c155403140754",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "tile_avalanche",
+   "name": "Tile Avalanche",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "tiles",
+    "fall",
+    "avalanche",
+    "blocks"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/tile_avalanche.json",
+   "bytes": 346,
+   "sha256": "7ded1c913e1688e3f7183295218c1d56f56e70ae6e855d7f447fd855b5df1879",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "curtain_strips",
+   "name": "Curtain Strips",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "curtain",
+    "strips",
+    "lift",
+    "theatre"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/curtain_strips.json",
+   "bytes": 281,
+   "sha256": "72abbb90d307d3ffcf24cb5c51e9c068e2c695f92f3b4ea72c8495d8884b0c99",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "piano_keys",
+   "name": "Piano Keys",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "piano",
+    "keys",
+    "music",
+    "strips"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/piano_keys.json",
+   "bytes": 286,
+   "sha256": "f7065e0260d0bb441364fd9566a5a32226437c35f99a612e7c9bffa90dc1b548",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "venetian_flip",
+   "name": "Venetian Flip",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "venetian",
+    "blinds",
+    "flip",
+    "rows"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/venetian_flip.json",
+   "bytes": 309,
+   "sha256": "32a819ba4c5f8b9e9af3b53f323e101dd4a0ad428fa676ea506583c2a9c39d60",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "cube_tiles",
+   "name": "Cube Tiles",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "cube",
+    "tiles",
+    "turn",
+    "columns"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/cube_tiles.json",
+   "bytes": 297,
+   "sha256": "be6c07bd3bd25e5575a5532ee346e69ecf339500ad4a12e4cea712356c57ca88",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "pinwheel_tiles",
+   "name": "Spinning Tiles",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "tiles",
+    "spin",
+    "shrink",
+    "grid"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/pinwheel_tiles.json",
+   "bytes": 304,
+   "sha256": "b121250210bc64868c792c5730a1dee53ae4822b94b08505d06102391bcfb67a",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "pixel_scatter",
+   "name": "Pixel Scatter",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "pixel",
+    "scatter",
+    "dissolve",
+    "blocks"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/pixel_scatter.json",
+   "bytes": 291,
+   "sha256": "ca7c44b8da4601f6ea657aca4872283296fa90cf65a8d282a392183d40e81781",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "origami_tiles",
+   "name": "Origami Tiles",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "origami",
+    "paper",
+    "fold",
+    "tiles"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/origami_tiles.json",
+   "bytes": 327,
+   "sha256": "fa3bc90dd76abbbe9c5a79d5d3a049121e0936a083dfca88c6b56455b4ea4b23",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "split_horizon",
+   "name": "Split Horizon",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "split",
+    "halves",
+    "horizon",
+    "slide"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/split_horizon.json",
+   "bytes": 293,
+   "sha256": "b123bcf7313264d102278c46654e6124ab8ef8993664de9b4bf4a5e04e53e8e4",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "card_toss",
+   "name": "Triple Card Toss",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "cards",
+    "toss",
+    "three",
+    "throw"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/card_toss.json",
+   "bytes": 347,
+   "sha256": "4bf98b9c2898daec1ca93c7798e5553f99ec6a71643b1537c9967384b28952f1",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "checker_flip",
+   "name": "Checker Flip",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "checker",
+    "flip",
+    "tiles",
+    "board"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/checker_flip.json",
+   "bytes": 286,
+   "sha256": "c2b9956f2552b77267bb25f269da067156a3066a02876c09821ce4b34fe914eb",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "hex_iris",
+   "name": "Hex Iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "hexagon",
+    "iris",
+    "honeycomb",
+    "geometric"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/hex_iris.json",
+   "bytes": 226,
+   "sha256": "16a2ba1afe2d8aa46f6e1e69db639fdb487dda7037846c81130acbbeb512449d",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "triangle_reveal",
+   "name": "Triangle Reveal",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "triangle",
+    "reveal",
+    "geometric",
+    "prism"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/triangle_reveal.json",
+   "bytes": 327,
+   "sha256": "7db2f26d4c7b38265ac505d370788606dfb9b236bfa4a3a587683db0dc13a83f",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "swiss_cross",
+   "name": "Swiss Cross",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "cross",
+    "plus",
+    "spin",
+    "first aid"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/swiss_cross.json",
+   "bytes": 303,
+   "sha256": "b09bb52c97d06ee13f73654bf2b96ee456d0d4d620050562e8c668eb4b6de69f",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "checkerboard",
+   "name": "Checkerboard",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "checker",
+    "board",
+    "squares",
+    "chess"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/checkerboard.json",
+   "bytes": 224,
+   "sha256": "c1d838d40a148dbcbd89895c868ba01e6c20a7a919ab7cfd502470f838356470",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "checker_twist",
+   "name": "Checker Twist",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "checker",
+    "twist",
+    "spin",
+    "squares"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/checker_twist.json",
+   "bytes": 238,
+   "sha256": "7625cb44534f875c35b69197c5c1a4f4555081595044c94e91f39e3cb871856d",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "halftone_pop",
+   "name": "Halftone Pop",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "halftone",
+    "dots",
+    "comic",
+    "print"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/halftone_pop.json",
+   "bytes": 235,
+   "sha256": "8e4cf07013d729799f5217c4279dd95cced00c0d2c5460d6b7a6bfbf84bdaa8f",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "polka_rise",
+   "name": "Polka Dot Rise",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "polka",
+    "dots",
+    "rise",
+    "fun"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/polka_rise.json",
+   "bytes": 311,
+   "sha256": "c7c9c2951b78b1857acecc4dc7dc9561a67e063d10a0910e52c564e575e2428e",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "pinwheel_sweep",
+   "name": "Pinwheel Sweep",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "pinwheel",
+    "wedges",
+    "spin",
+    "windmill"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/pinwheel_sweep.json",
+   "bytes": 255,
+   "sha256": "e61fe2ab39f129ab9da47e3c6fa68a1dc239fd8224745dc9600ba3b8b0c2d90a",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "fan_wipe",
+   "name": "Twin Fan Wipe",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "fan",
+    "radial",
+    "wedge",
+    "sweep"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/fan_wipe.json",
+   "bytes": 294,
+   "sha256": "2f6046d920352d6de63879d10118c8f9d66394d4ff7b3bd3e2962cc451bfca41",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "ripple_rings",
+   "name": "Ripple Rings",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "ripple",
+    "rings",
+    "water",
+    "pond"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/ripple_rings.json",
+   "bytes": 219,
+   "sha256": "e9b82e3015d2e6ed9c85bb0add877c551846c9ca35dc315a08db61c7a9da8692",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "bullseye_close",
+   "name": "Bullseye Close",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "bullseye",
+    "target",
+    "rings",
+    "close"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/bullseye_close.json",
+   "bytes": 243,
+   "sha256": "8c9232fb04329272cf7957e50714354561384cd76049d54535140ccf3e2314cc",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "bubble_burst",
+   "name": "Bubble Burst",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "bubbles",
+    "burst",
+    "pop",
+    "circles"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/bubble_burst.json",
+   "bytes": 243,
+   "sha256": "a280f404deab92f60891ff36d51a58a9fa11d618eb72d103904dc423dee5a48b",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "soda_fizz",
+   "name": "Soda Fizz",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "soda",
+    "fizz",
+    "bubbles",
+    "sparkling"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/soda_fizz.json",
+   "bytes": 265,
+   "sha256": "ac990cd3218845df818647491d3e0cbf527f41b8cf40eef8c83fa8a0a2301c55",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "sawtooth_rip",
+   "name": "Sawtooth Rip",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "sawtooth",
+    "zigzag",
+    "rip",
+    "torn"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/sawtooth_rip.json",
+   "bytes": 389,
+   "sha256": "1fec07c5f6a6e0b202e6c48ba8f6fcc2fca38a244519de0a79c957c9615fb4e1",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "shark_teeth",
+   "name": "Shark Teeth",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "shark",
+    "teeth",
+    "zigzag",
+    "chomp"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/shark_teeth.json",
+   "bytes": 424,
+   "sha256": "1eaa80284df81813875d72f5818fc8f35bf06f5fb612c3b6981c1b69dac41948",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "ocean_wave",
+   "name": "Ocean Wave Wipe",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "ocean",
+    "wave",
+    "water",
+    "sea"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/ocean_wave.json",
+   "bytes": 362,
+   "sha256": "82e04d6fe4d99027a7e1609bc074cac83ce025530c1718ac32c57f00645cfc4f",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "silk_wave",
+   "name": "Silk Wave",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "silk",
+    "wave",
+    "gold",
+    "elegant"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/silk_wave.json",
+   "bytes": 402,
+   "sha256": "75c4cbcfaece8f9262327659f55e26deec2f4ecfa1da8c2f87e612c10368c84c",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "cartoon_iris_out",
+   "name": "Cartoon Iris Out",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "iris",
+    "cartoon",
+    "the end",
+    "circle"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/cartoon_iris_out.json",
+   "bytes": 271,
+   "sha256": "63c3037bb665db540fe01e98af4a69405f4f323575206e08df941c3ef14877dd",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "heart_goodbye",
+   "name": "Heart Goodbye",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "heart",
+    "goodbye",
+    "love",
+    "close"
+   ],
+   "kids": true,
+   "renderer": 2,
+   "file": "transitions/heart_goodbye.json",
+   "bytes": 313,
+   "sha256": "3ea4a17030a80c3a9ba3b1a55db8e0fd2b7f70066acbd1f7cc5b8756ded191a7",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "star_spin_close",
+   "name": "Star Spin Close",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "star",
+    "spin",
+    "close",
+    "magic"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/star_spin_close.json",
+   "bytes": 376,
+   "sha256": "559044d3c0cb3c1efdce31cb3edf752fa2f8a76f111e3b52f6a4503f9f026e4f",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "pixel_mosaic_cut",
+   "name": "Pixel Mosaic Cut",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "pixel",
+    "mosaic",
+    "8-bit",
+    "retro"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/pixel_mosaic_cut.json",
+   "bytes": 247,
+   "sha256": "53cced77fb64f7ac61c39acfa6c8a158a8132dfa2e95ed9185fba39ae38ba694",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "prism_sweep",
+   "name": "Prism Light Sweep",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "prism",
+    "gleam",
+    "shine",
+    "sweep"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/prism_sweep.json",
+   "bytes": 299,
+   "sha256": "ba0a78d4bb6370b04dbfac7fe7c29e7f77cde91805560c4090ac3556dbb2d654",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "skew_swipe",
+   "name": "Skew Swipe",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "skew",
+    "italic",
+    "swipe",
+    "fast"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/skew_swipe.json",
+   "bytes": 248,
+   "sha256": "d6ddc6f393645797006209c720c29d9e6517ba947acad440ac3b569a1ab7bd6f",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "silver_screen",
+   "name": "Silver Screen Fade",
+   "kind": "transition",
+   "category": "basic",
+   "tags": [
+    "black and white",
+    "silent film",
+    "gray",
+    "fade"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/silver_screen.json",
+   "bytes": 300,
+   "sha256": "fed07953d7efcbf509821c268f015a4bea18b0820c9b8edb753d89a119048362",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "gleam_spin",
+   "name": "Gleam Spin",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "gleam",
+    "spin",
+    "shine",
+    "shrink"
+   ],
+   "kids": false,
+   "renderer": 2,
+   "file": "transitions/gleam_spin.json",
+   "bytes": 268,
+   "sha256": "4c3d230ef25d71343e376ce08b3e661fc939d941312b4a065f0182d284e3e00d",
    "added": "2026-12-13"
   }
  ]

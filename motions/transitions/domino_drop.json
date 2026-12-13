@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"domino_drop","kind":"transition","name":"Domino Drop","renderer":2,"tags":["domino","fall","strips","chain"],"tiles":{"cols":7,"order":"lr","rows":1,"spread":0.6,"tracks":{"rx":[[0,0,"inQuad"],[1,90]],"ty":[[0,0,"inQuad"],[1,0.25]]}},"tracks":{"alpha":[[0,1]]}}

@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"fan_wipe","kind":"transition","mask":{"n":2,"shape":"radial","spin":-90},"name":"Twin Fan Wipe","renderer":2,"tags":["fan","radial","wedge","sweep"],"tracks":{"mask":[[0,0,"inOutSine"],[1,1]],"rot":[[0,0,"inQuad"],[1,-20]],"s":[[0,1,"inOutCubic"],[1,1.12]]}}

@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"pixel_scatter","kind":"transition","name":"Pixel Scatter","renderer":2,"tags":["pixel","scatter","dissolve","blocks"],"tiles":{"cols":12,"order":"random","rows":7,"seed":11,"spread":0.8,"tracks":{"s":[[0,1,"inCubic"],[1,0]]}},"tracks":{"alpha":[[0,1]]}}

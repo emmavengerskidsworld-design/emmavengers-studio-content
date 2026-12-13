@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"checker_flip","kind":"transition","name":"Checker Flip","renderer":2,"tags":["checker","flip","tiles","board"],"tiles":{"alt":["ry"],"cols":6,"order":"index","rows":4,"spread":0.3,"tracks":{"ry":[[0,0,"inOutCubic"],[1,90]]}},"tracks":{"alpha":[[0,1]]}}

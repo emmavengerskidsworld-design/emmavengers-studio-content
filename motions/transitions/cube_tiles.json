@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"cube_tiles","kind":"transition","name":"Cube Tiles","renderer":2,"tags":["cube","tiles","turn","columns"],"tiles":{"cols":4,"order":"lr","rows":1,"spread":0.45,"tracks":{"ry":[[0,0,"inCubic"],[1,90]],"s":[[0,1,"inOutCubic"],[1,0.85]]}},"tracks":{"alpha":[[0,1]]}}

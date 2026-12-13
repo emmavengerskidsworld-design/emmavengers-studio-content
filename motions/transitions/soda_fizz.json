@@ -1,0 +1,1 @@
+{"category":"light","format":1,"id":"soda_fizz","kind":"transition","mask":{"n":10,"shape":"bubbles"},"name":"Soda Fizz","renderer":2,"seed":3,"tags":["soda","fizz","bubbles","sparkling"],"tracks":{"gray":[[0,0,"inOutCubic"],[1,0.6]],"mask":[[0,0,"linear"],[1,1]]}}

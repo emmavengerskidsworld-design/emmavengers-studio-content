@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"tile_avalanche","kids":true,"kind":"transition","name":"Tile Avalanche","renderer":2,"tags":["tiles","fall","avalanche","blocks"],"tiles":{"alt":["rot"],"cols":6,"order":"random","rows":4,"seed":5,"spread":0.7,"tracks":{"rot":[[0,0,"inQuad"],[1,35]],"ty":[[0,0,"inCubic"],[1,1.4]]}},"tracks":{"alpha":[[0,1]]}}

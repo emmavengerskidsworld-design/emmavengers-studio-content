@@ -1,0 +1,1 @@
+{"category":"light","format":1,"id":"prism_sweep","kind":"transition","name":"Prism Light Sweep","renderer":2,"sweepColor":"#E9F4FF","tags":["prism","gleam","shine","sweep"],"tracks":{"alpha":[[0,1,"linear"],[0.55,1,"inQuad"],[1,0]],"s":[[0,1,"inOutCubic"],[1,1.06]],"sweep":[[0,0,"linear"],[1,1]]}}

@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"triangle_reveal","kind":"transition","mask":{"cx":0.5,"cy":0.62,"shape":"triangle","spin":200},"name":"Triangle Reveal","renderer":2,"tags":["triangle","reveal","geometric","prism"],"tracks":{"mask":[[0,0,"inOutCubic"],[1,1]],"rot":[[0,0,"inOutCubic"],[1,-30]],"s":[[0,1,"inQuad"],[1,1.3]]}}

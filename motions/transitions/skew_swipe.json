@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"skew_swipe","kind":"transition","name":"Skew Swipe","renderer":2,"tags":["skew","italic","swipe","fast"],"tracks":{"kx":[[0,0,"inCubic"],[1,0.8]],"sy":[[0,1,"inCubic"],[1,1.15]],"tx":[[0,0,"inCubic"],[1,-1.3]]}}

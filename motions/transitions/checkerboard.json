@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"checkerboard","kind":"transition","mask":{"n":6,"shape":"checker"},"name":"Checkerboard","renderer":2,"tags":["checker","board","squares","chess"],"tracks":{"mask":[[0,0,"linear"],[1,1]]}}

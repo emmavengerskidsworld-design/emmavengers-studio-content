@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"origami_tiles","kind":"transition","name":"Origami Tiles","renderer":2,"tags":["origami","paper","fold","tiles"],"tiles":{"alt":["ry","rot"],"cols":3,"order":"diag","rows":3,"spread":0.5,"tracks":{"rot":[[0,0,"inOutCubic"],[1,10]],"ry":[[0,0,"inOutCubic"],[1,90]]}},"tracks":{"alpha":[[0,1]]}}

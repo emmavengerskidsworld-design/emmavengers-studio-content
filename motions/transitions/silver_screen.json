@@ -1,0 +1,1 @@
+{"category":"basic","format":1,"id":"silver_screen","kind":"transition","name":"Silver Screen Fade","renderer":2,"tags":["black and white","silent film","gray","fade"],"tracks":{"alpha":[[0,1,"linear"],[0.45,1,"inOutSine"],[1,0]],"blur":[[0.4,0,"inQuad"],[1,0.3]],"gray":[[0,0,"inOutSine"],[0.5,1]]}}

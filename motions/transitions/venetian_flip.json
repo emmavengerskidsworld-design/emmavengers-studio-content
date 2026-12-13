@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"venetian_flip","kind":"transition","name":"Venetian Flip","renderer":2,"tags":["venetian","blinds","flip","rows"],"tiles":{"cols":1,"order":"center","rows":8,"spread":0.6,"tracks":{"rx":[[0,0,"inOutSine"],[1,90]],"s":[[0,1,"inOutCubic"],[1,0.9]]}},"tracks":{"alpha":[[0,1]]}}

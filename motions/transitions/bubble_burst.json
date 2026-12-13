@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"bubble_burst","kids":true,"kind":"transition","mask":{"n":4,"shape":"bubbles"},"name":"Bubble Burst","renderer":2,"seed":7,"tags":["bubbles","burst","pop","circles"],"tracks":{"mask":[[0,0,"linear"],[1,1]]}}

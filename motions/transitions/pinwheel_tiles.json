@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"pinwheel_tiles","kind":"transition","name":"Spinning Tiles","renderer":2,"tags":["tiles","spin","shrink","grid"],"tiles":{"cols":4,"order":"center","rows":4,"spread":0.4,"tracks":{"rot":[[0,0,"inCubic"],[1,180]],"s":[[0,1,"inBack"],[1,0]]}},"tracks":{"alpha":[[0,1]]}}

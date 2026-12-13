@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#FF5A5A","format":1,"id":"swiss_cross","kids":true,"kind":"transition","mask":{"shape":"cross","spin":45},"name":"Swiss Cross","renderer":2,"tags":["cross","plus","spin","first aid"],"tracks":{"flash":[[0,0,"linear"],[0.5,0.2,"linear"],[1,0]],"mask":[[0,0,"inCubic"],[1,1]]}}
