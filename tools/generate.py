@@ -83,7 +83,7 @@ t("cube_turn_r", "Cube turn right", "3d", ["cube", "3d", "rotate"], {"ry": lin(0
 t("flip_away", "Flip", "3d", ["flip", "3d", "card"], {"ry": lin(0, 90, "inCubic"), "alpha": [[0, 1, "linear"], [.95, 1, "linear"], [1, 0]]})
 t("flip_down", "Flip down", "3d", ["flip", "3d", "vertical"], {"rx": lin(0, -90, "inCubic"), "alpha": [[0, 1, "linear"], [.95, 1, "linear"], [1, 0]]})
 t("page_peel", "Page peel", "3d", ["page", "book", "peel"], {"ry": lin(0, -80, "inOutCubic"), "tx": lin(0, -.45, "inOutCubic"), "s": lin(1, .9), "alpha": [[0, 1, "linear"], [.9, 1, "linear"], [1, 0]]})
-t("tumble_away", "Tumble away", "3d", ["tumble", "3d", "fall"], {"rx": lin(0, 60, "inCubic"), "ty": lin(0, 1.2, "inCubic"), "rot": lin(0, 15, "inCubic")})
+t("tumble_away", "Tumble away", "3d", ["tumble", "3d", "fall"], {"rx": lin(0, 60, "inCubic"), "ty": lin(0, 1.2, "inCubic"), "rot": lin(0, 15, "inCubic"), "alpha": [[0, 1, "linear"], [.7, 1, "inQuad"], [1, 0]]})  # alpha: ends on B (perspective kept A on screen at p=1)
 t("door_open", "Door open", "3d", ["door", "3d", "open"], {"ry": lin(0, -95, "inOutCubic"), "tx": lin(0, -.5, "inOutCubic"), "s": lin(1, .8)})
 # glitch & social
 t("glitch_slices", "Glitch slices", "glitch", ["glitch", "slices", "digital"], {"slice": [[0, 0, "linear"], [.3, .15, "hold"], [.45, -.2, "hold"], [.6, .3, "hold"], [.8, -.4, "linear"], [1, 0]], "alpha": [[0, 1, "linear"], [.8, 1, "hold"], [1, 0]]}, slices={"n": 12, "axis": "x"})
@@ -138,7 +138,7 @@ tn("roll_away", "Roll Away", "kids", ["roll", "wheel", "tumble", "fun"], {"tx": 
 tn("pinpoint", "Pinpoint", "zoom", ["pinpoint", "dot", "shrink", "flash"], {"s": lin(1, 0, "inExpo"), "flash": [[0, 0, "linear"], [.85, 0, "outQuad"], [.93, .7, "inQuad"], [1, 0]]}, flash="#FFFFFF")
 tn("strobe_slices", "Strobe Slices", "glitch", ["strobe", "slices", "vertical", "beat"], {"slice": [[0, 0, "hold"], [.2, .2, "hold"], [.4, -.3, "hold"], [.6, .5, "hold"], [.8, -.7, "linear"], [1, 1]], "alpha": [[0, 1, "hold"], [.8, .6, "linear"], [1, 0]]}, slices={"n": 6, "axis": "y"})
 tn("split_shift", "Split Shift", "slide", ["split", "halves", "shift", "editorial"], {"slice": lin(0, 1, "inOutCubic"), "alpha": GONE(.7)}, slices={"n": 2, "axis": "x"})
-tn("tilt_fall", "Tilt Fall", "3d", ["tilt", "fall", "forward", "3d"], {"rx": lin(0, -89.5, "inQuad"), "ty": lin(0, -.25, "inQuad"), "s": lin(1, .9)})
+tn("tilt_fall", "Tilt Fall", "3d", ["tilt", "fall", "forward", "3d"], {"rx": lin(0, -89.5, "inQuad"), "ty": lin(0, -.25, "inQuad"), "s": lin(1, .9), "alpha": [[0, 1, "linear"], [.7, 1, "inQuad"], [1, 0]]})  # alpha: edge-on 89.5 deg still covered 75% on Android
 tn("hinge_swing", "Hinge Swing", "3d", ["hinge", "swing", "door", "corner"], {"rot": [[0, 0, "outBack"], [.35, 12, "inCubic"], [1, 75]], "ty": lin(0, 1.3, "inCubic", .35, 1), "tx": lin(0, .3, "inCubic", .35, 1)})
 tn("rgb_spin_out", "RGB Spin Out", "glitch", ["rgb", "spin", "chromatic", "party"], {"rgb": lin(0, 1, "inQuad"), "rot": lin(0, 45, "inCubic"), "s": lin(1, 0, "inBack")})
 tn("sunset_slide", "Sunset Slide", "light", ["sunset", "warm", "slide", "golden"], {"ty": lin(0, 1, "inOutCubic"), "flash": [[0, 0, "inOutSine"], [.5, .5, "inOutSine"], [1, 0]], "blur": lin(0, .3)}, flash="#FF8A3D")
@@ -238,7 +238,7 @@ def main():
         if f not in keep: os.remove(os.path.join(d, f))
     for folder, kp in ((thd, tkeep_), (bth, bkeep)):
         for f in os.listdir(folder):
-            if f not in kp: os.remove(os.path.join(folder, f))
+            if f not in kp and not f.startswith("_"): os.remove(os.path.join(folder, f))   # "_" files are app-owned (e.g. _sample.webp)
     tentries = []; tkeep = set()
     for p in T:
         assert p["id"] not in ids, p["id"]; ids.add(p["id"])

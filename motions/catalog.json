@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 20,
+ "version": 21,
  "updated": "2026-12-13",
  "minRenderer": 1,
  "categories": [
@@ -7326,8 +7326,8 @@
    "kids": false,
    "renderer": 1,
    "file": "transitions/tumble_away.json",
-   "bytes": 234,
-   "sha256": "ba2fd680882156efc5c252b543aa08dea9acac5f2d95a9ea33db0de9f47cda95",
+   "bytes": 282,
+   "sha256": "cc8710439cfb8892a3de4e8b04b114402f17b87bec18890ce92512ebd00fcd01",
    "added": "2026-11-04"
   },
   {
@@ -8134,8 +8134,8 @@
    "kids": false,
    "renderer": 1,
    "file": "transitions/tilt_fall.json",
-   "bytes": 243,
-   "sha256": "9cb858a77271dc9254dcf3202233bd46058db9c91ec47390e1fb9058fde1a8e3",
+   "bytes": 291,
+   "sha256": "cb314ea5e9d1e18abb25fae06f56a47963289c7a096be1f1157c0b267394a105",
    "added": "2026-12-13"
   },
   {
