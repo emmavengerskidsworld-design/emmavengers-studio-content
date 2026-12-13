@@ -64,3 +64,8 @@ At p = 1 the outgoing clip must be gone (the validator checks this).
 * Edit tools/text_templates.py (one T(...) per template), then: python3 tools/text_templates.py. It validates ids, categories, colours
   (#rrggbb / #rrggbbaa), fonts and animation ids (read from the app project next to this repo), limits, and that no two templates look alike.
   The catalog version goes up by itself when the content changes. A template needing a newer app sets minSchema; older apps skip it.
+
+## Sound FX (online library)
+* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
+* 128 real CC0 recordings (ids ol_*) in the app's 8 categories, on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice.
+* Licences and provenance: sounds/LICENSES.md. Pipeline: tools/sounds/ (curate.py -> pick.py -> process2.py QA -> simcheck.py duplicate check -> publish.py). curate.py reads the Freesound key from the app project's local.properties and never prints it.
