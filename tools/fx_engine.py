@@ -26,7 +26,8 @@ PROP_REST = [0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]
 PROP_MIN = [-4, -4, -8, -8, -8, -3600, -360, -360, 0, -50, -50, -50, -50]
 PROP_MAX = [4, 4, 8, 8, 8, 3600, 360, 360, 1, 50, 50, 50, 50]
 PROPS = {"book": 1, "shadow": 2, "stage": 3, "balloon": 4, "news": 5, "print": 6, "table": 7, "phone": 8, "glass": 9, "envback": 10,
-         "envfront": 11, "flap": 12, "rocket": 13, "paw": 14, "arcade": 15, "door": 16, "backdrop": 17}
+         "envfront": 11, "flap": 12, "rocket": 13, "paw": 14, "arcade": 15, "door": 16, "backdrop": 17,
+         "cracks": 18, "cube": 19}      # 18-19: renderer 6
 MAX_PROPS = 12
 ORDERS = ["index", "reverse", "center", "edges", "random", "lr", "rl", "tb", "bt", "angle"]
 MAX_PIECES = 64
@@ -275,6 +276,15 @@ def scene(p, u, sec, aspect):
             H = mat_mul(Hg, forward(Pp, As))
             shade = .72 + .28 * abs(math.cos(math.radians(Pp["rx"] + P["rx"])) * math.cos(math.radians(Pp["ry"] + P["ry"])))
             d = picture_draw(cpoly, H, look, v["alpha"], shade, cull)
+            rim = clamp(float(piece.get("rim", 0)), 0, .2)
+            if d and rim > 0:      # renderer 6: a bright glass edge behind the piece (white rim), glinting as the piece turns
+                vis = clamp((abs(v["rx"]) + abs(v["ry"])) / 25.0, 0, 1)
+                gl = abs(math.sin(math.radians(v["rx"] * 1.3 + v["ry"] + (v["rot"] + (h3 * 2 - 1) * v["spin"]) * .6) + i * .7)) ** 3
+                rp = clip_poly([(cx + (x - cx) * (1 + rim), cy + (y - cy) * (1 + rim)) for (x, y) in cpoly])
+                if len(rp) >= 3:
+                    lk = {kk: list(vv) for kk, vv in look.items()}; lk["D2"][3] = 1.0; lk["D2"][0] = -1.0
+                    rd = picture_draw(rp, H, lk, v["alpha"] * vis * (.3 + .7 * gl), shade, False)
+                    if rd: rd["depth"] = d["depth"]; items.append(rd)
             if d: items.append(d)
         if any(abs(it["depth"] - items[0]["depth"]) > 1e-6 for it in items):
             items.sort(key=lambda it: -it["depth"])

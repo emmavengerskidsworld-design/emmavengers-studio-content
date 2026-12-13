@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 17,
+ "version": 18,
  "updated": "2026-12-13",
  "minRenderer": 1,
  "categories": [
@@ -3172,20 +3172,20 @@
     "side"
    ],
    "kids": false,
-   "renderer": 4,
+   "renderer": 6,
    "file": "presets/box_turn.json",
-   "bytes": 1208,
-   "sha256": "610d480de9f74535eaebe98daee70ab440344e997c1f3d84f4ac4a8483b2ae85",
+   "bytes": 4188,
+   "sha256": "2a0fb8d11a381352458a424cd24bda9144b27fa57d14663de60fe0f585ed94e6",
    "added": "2026-12-06",
    "targets": [
     "clip"
    ],
-   "dur": 1000,
+   "dur": 1100,
    "core": true,
    "thumb": {
     "file": "thumbs/box_turn.webp",
-    "bytes": 29082,
-    "sha256": "997265cabf56d64434aa22afc8dc51b173268f4b03d2aa851cf59a80edd89744",
+    "bytes": 34058,
+    "sha256": "9773f286b08353cdd3f39860a098a3679e4314ddad15f8fd222f60abc8a865e5",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4432,21 +4432,21 @@
     "3d cube break"
    ],
    "kids": false,
-   "renderer": 4,
+   "renderer": 6,
    "file": "presets/glass_break.json",
-   "bytes": 1268,
-   "sha256": "57019df7370e6dcc256ae70e7648bc09f37fb151fdea2efb682b96d062a5df07",
+   "bytes": 1713,
+   "sha256": "3e4b1680e06c774804a587ace3d7ea580885e4c3cb4031989193acc4e2ee0a53",
    "added": "2026-12-06",
    "targets": [
     "clip"
    ],
-   "dur": 1300,
+   "dur": 1500,
    "trending": true,
    "core": true,
    "thumb": {
     "file": "thumbs/glass_break.webp",
-    "bytes": 38100,
-    "sha256": "c43b13b1925cce9888184c803eb4ff0efdeab63f00b17e005f642251f9005133",
+    "bytes": 44318,
+    "sha256": "ef2579649c0c756b272d4a2d73a02a65e99d98889f5e9f17432fcd92e0f353c0",
     "frames": 24,
     "cols": 6,
     "fps": 15,
@@ -4785,8 +4785,8 @@
    "core": true,
    "thumb": {
     "file": "thumbs/daily_news.webp",
-    "bytes": 38654,
-    "sha256": "49333e65ec5858f0455a70fa9491089da97e1894ecb00e8829c9bfbc73ae8347",
+    "bytes": 38646,
+    "sha256": "a12a30e24d0df2bc810d0bc8724338ae4cc34dedf498c3425c94df71d263f215",
     "frames": 24,
     "cols": 6,
     "fps": 15,

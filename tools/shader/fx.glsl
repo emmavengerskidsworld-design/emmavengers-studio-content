@@ -406,6 +406,78 @@ float doorD(vec2 p, float wd, float yb, float yt) {
   float c = length(p - vec2(0.0, yt)) - wd;
   return p.y > yt ? c : b;
 }
+// high-contrast serif display letters (original vector strokes): glyph units, cap height 1, x from the glyph's left, y up from the baseline
+float sgS(vec2 p, vec2 a, vec2 b, float w) { return sdSeg(p, a, b) - w; }
+float sgArc(vec2 p, vec2 c, vec2 r, float a0, float a1, float tn, float tk) {
+  vec2 d = (p - c) / r; float ph = atan(d.y, d.x); float x = mod(ph - a0, 6.2831853);
+  float L = length(d); float span = a1 - a0;
+  if (x <= span) { float th = mix(tn, tk, pow(abs(cos(ph)), 1.5)); return (abs(L - 1.0) * min(r.x, r.y)) - th; }
+  vec2 e0 = c + r * vec2(cos(a0), sin(a0)); vec2 e1 = c + r * vec2(cos(a1), sin(a1));
+  return min(length(p - e0), length(p - e1)) - mix(tn, tk, pow(abs(cos(a0)), 1.5));
+}
+float gW(float ch) { return ch < 0.5 ? 0.32 : ch < 1.5 ? 0.74 : ch < 3.5 ? 0.62 : ch < 4.5 ? 0.76 : ch < 5.5 ? 0.34 : ch < 6.5 ? 0.92 : ch < 7.5 ? 0.8 : ch < 9.5 ? 0.72 : ch < 10.5 ? 0.6 : ch < 11.5 ? 0.66 : 0.72; }
+float serifs(vec2 p, float x, float y0, float y1, float l, float r) {   // bracket serifs at the foot (y0) and/or head (y1) of a stem at x
+  float d = 9.0; float t = 0.016;
+  if (y0 > -0.5) d = min(d, sgS(p, vec2(x - l, 0.016), vec2(x + r, 0.016), t));
+  if (y1 > -0.5) d = min(d, sgS(p, vec2(x - l, 0.984), vec2(x + r, 0.984), t));
+  return d;
+}
+float glyph(float ch, vec2 p) {
+  float K = 0.068; float N = 0.019; float d = 9.0;
+  if (ch < 0.5) return 9.0;
+  if (ch < 1.5) {        // A
+    d = min(sgS(p, vec2(0.37, 1.0), vec2(0.63, 0.02), K), sgS(p, vec2(0.37, 1.0), vec2(0.11, 0.02), N));
+    d = min(d, sgS(p, vec2(0.2, 0.33), vec2(0.53, 0.33), N));
+    d = min(d, min(sgS(p, vec2(0.02, 0.016), vec2(0.21, 0.016), 0.016), sgS(p, vec2(0.52, 0.016), vec2(0.73, 0.016), 0.016)));
+  } else if (ch < 3.5) { // E
+    d = sgS(p, vec2(0.12, 0.03), vec2(0.12, 0.97), K);
+    d = min(d, sgS(p, vec2(0.04, 0.976), vec2(0.56, 0.976), 0.024)); d = min(d, sgS(p, vec2(0.04, 0.024), vec2(0.59, 0.024), 0.024));
+    d = min(d, sgS(p, vec2(0.12, 0.51), vec2(0.45, 0.51), N));
+    d = min(d, min(sgS(p, vec2(0.56, 0.976), vec2(0.58, 0.78), 0.018), sgS(p, vec2(0.59, 0.024), vec2(0.61, 0.24), 0.018)));
+    d = min(d, sgS(p, vec2(0.45, 0.41), vec2(0.45, 0.61), 0.016));
+  } else if (ch < 4.5) { // G
+    d = sgArc(p, vec2(0.4, 0.5), vec2(0.34, 0.49), 0.55, 5.9, N, K);
+    d = min(d, sgS(p, vec2(0.67, 0.08), vec2(0.67, 0.42), K * 0.85)); d = min(d, sgS(p, vec2(0.46, 0.43), vec2(0.76, 0.43), N));
+  } else if (ch < 5.5) { // I
+    d = min(sgS(p, vec2(0.17, 0.03), vec2(0.17, 0.97), K), serifs(p, 0.17, 0.0, 1.0, 0.14, 0.14));
+  } else if (ch < 6.5) { // M
+    d = min(sgS(p, vec2(0.09, 0.03), vec2(0.09, 0.97), N), sgS(p, vec2(0.81, 0.03), vec2(0.81, 0.97), K));
+    d = min(d, min(sgS(p, vec2(0.1, 0.98), vec2(0.46, 0.04), K), sgS(p, vec2(0.46, 0.04), vec2(0.8, 0.98), N)));
+    d = min(d, min(serifs(p, 0.09, 0.0, -1.0, 0.08, 0.08), serifs(p, 0.81, 0.0, 1.0, 0.11, 0.1)));
+    d = min(d, sgS(p, vec2(0.02, 0.984), vec2(0.12, 0.984), 0.016));
+  } else if (ch < 7.5) { // N
+    d = min(sgS(p, vec2(0.1, 0.03), vec2(0.1, 0.97), N), sgS(p, vec2(0.69, 0.0), vec2(0.69, 0.97), N));
+    d = min(d, sgS(p, vec2(0.11, 0.97), vec2(0.68, 0.02), K));
+    d = min(d, min(serifs(p, 0.1, 0.0, 1.0, 0.09, 0.07), serifs(p, 0.69, -1.0, 1.0, 0.09, 0.09)));
+  } else if (ch < 9.5) { // R
+    d = sgS(p, vec2(0.12, 0.03), vec2(0.12, 0.97), K);
+    d = min(d, sgArc(p, vec2(0.4, 0.745), vec2(0.25, 0.235), -1.5708, 1.5708, N, K));
+    d = min(d, min(sgS(p, vec2(0.12, 0.98), vec2(0.4, 0.98), N), sgS(p, vec2(0.12, 0.51), vec2(0.4, 0.51), N)));
+    d = min(d, sgS(p, vec2(0.38, 0.5), vec2(0.64, 0.03), K * 0.9));
+    d = min(d, min(serifs(p, 0.12, 0.0, 1.0, 0.1, 0.08), sgS(p, vec2(0.56, 0.016), vec2(0.74, 0.016), 0.016)));
+  } else if (ch < 10.5) { // S
+    d = min(sgArc(p, vec2(0.3, 0.745), vec2(0.24, 0.235), 0.35, 4.712, N, K * 0.95), sgArc(p, vec2(0.3, 0.255), vec2(0.26, 0.255), -2.75, 1.5708, N, K));
+    d = min(d, min(sgS(p, vec2(0.53, 0.86), vec2(0.53, 1.0), 0.017), sgS(p, vec2(0.06, 0.0), vec2(0.06, 0.16), 0.017)));
+  } else if (ch < 11.5) { // T
+    d = min(sgS(p, vec2(0.33, 0.03), vec2(0.33, 0.97), K), sgS(p, vec2(0.03, 0.976), vec2(0.63, 0.976), 0.024));
+    d = min(d, min(sgS(p, vec2(0.03, 0.976), vec2(0.04, 0.76), 0.018), sgS(p, vec2(0.63, 0.976), vec2(0.62, 0.76), 0.018)));
+    d = min(d, sgS(p, vec2(0.19, 0.016), vec2(0.47, 0.016), 0.016));
+  } else {               // V
+    d = min(sgS(p, vec2(0.08, 0.98), vec2(0.37, 0.02), K), sgS(p, vec2(0.37, 0.02), vec2(0.65, 0.98), N));
+    d = min(d, min(sgS(p, vec2(-0.02, 0.984), vec2(0.2, 0.984), 0.016), sgS(p, vec2(0.55, 0.984), vec2(0.74, 0.984), 0.016)));
+  }
+  return d;
+}
+// masthead string 0 ("EMMAVENGERS TIMES") as a distance in glyph units; c = position in glyph units from the start of the line
+float mast(vec2 c) {
+  float x0 = 0.0; float d = 9.0;
+  for (int i = 0; i < 17; i++) {
+    float ch = charAt(0.0, float(i)); float w = gW(ch);
+    if (c.x >= x0 - 0.04 && c.x < x0 + w + 0.1) d = min(d, glyph(ch, c - vec2(x0, 0.0)));
+    x0 += w + 0.055;
+  }
+  return d;
+}
 vec3 polka(vec2 p, vec3 a, vec3 b) { vec2 g = fract(p * 4.5) - 0.5; float d = sdShape(3.0, g, 0.2); return mix(a, b, 1.0 - smoothstep(-0.03, 0.03, d)); }
 void main() {
 #ifdef PM
@@ -511,16 +583,29 @@ void main() {
     vec3 paper = PC0 * (0.93 + 0.07 * fbm(p * 26.0 + seed));
     paper *= 1.0 - 0.12 * smoothstep(0.55, 1.0, max(abs(q.x), abs(q.y)));
     vec3 ink = PC1; float mg = 0.07;
-    float top = 1.0 - mg; float mb = pr.w + 0.07;
-    float cell = min((2.0 * ar - 2.0 * mg) / 101.0, (top - mb - 0.05) / 7.0);
-    vec2 tc = vec2((p.x + 50.5 * cell) / cell, ((top + mb + 0.035) * 0.5 + 3.5 * cell - p.y) / cell);
-    float tx = txt(tc, 0.0);
-    paper = mix(paper, ink, tx);
-    float rule = (1.0 - smoothstep(0.002, 0.004, abs(p.y - (mb - 0.02)))) + (1.0 - smoothstep(0.004, 0.007, abs(p.y - (mb - 0.004))));
-    rule *= step(abs(p.x), ar - mg);
-    paper = mix(paper, ink, clamp(rule, 0.0, 1.0));
-    float dash = step(abs(p.y - (mb + 0.012)), 0.004) * step(abs(p.x), ar - mg) * step(0.5, fract(p.x * 30.0)) * step(cell * 7.0 + 0.09, top - mb);
-    paper = mix(paper, ink * 1.6, dash * 0.4);
+    float top = 1.0 - mg; float mb = pr.w + 0.07; float hh = top - mb; float lw = ar - mg;
+    float hr = step(abs(p.x), lw);
+    float capH = min(hh * 0.5, 2.0 * lw * 0.94 / 12.38);                    // masthead cap height (12.38 = line width in glyph units)
+    float base = top - hh * 0.13 - capH - (hh * 0.5 - capH) * 0.5;
+    if (p.y > mb - 0.03 && p.y < top + 0.01) {
+      float px1 = aa;                                                         // about a pixel
+      paper = mix(paper, ink, hr * (1.0 - smoothstep(0.0, px1, abs(p.y - (top - hh * 0.03)) - 0.0035)));     // top rule
+      if (p.y > base - 0.02 && p.y < base + capH + 0.02) {
+        vec2 gc = vec2((p.x + 12.38 * capH * 0.5) / capH, (p.y - base) / capH);
+        float dm = mast(gc) * capH;
+        paper = mix(paper, ink, 1.0 - smoothstep(-px1 * 0.7, px1 * 0.7, dm));
+      }
+      float r1 = base - hh * 0.1; float r2 = mb + hh * 0.02 + 0.006;
+      paper = mix(paper, ink, hr * (1.0 - smoothstep(0.0, px1, abs(p.y - r1) - 0.002)));
+      float dl = (r1 + r2) * 0.5; float dh = min((r1 - r2) * 0.22, 0.02);         // dateline: small caps-like words left, centre, right
+      float ax = abs(p.x); float wx = fract(p.x * 9.0 + 0.3);
+      float wordL = step(lw * 0.62, ax) * step(ax, lw - 0.01) * step(0.18, wx);
+      float wordC = step(ax, lw * 0.22) * step(0.15, fract(p.x * 11.0));
+      float star = 1.0 - smoothstep(-px1, px1, sdShape(2.0, vec2(ax - lw * 0.4, p.y - dl), dh * 1.3));
+      paper = mix(paper, ink, (1.0 - smoothstep(dh * 0.5 - px1, dh * 0.5 + px1, abs(p.y - dl))) * (wordL + wordC) * 0.85);
+      paper = mix(paper, ink, star * 0.9);
+      paper = mix(paper, ink, hr * ((1.0 - smoothstep(0.0, px1, abs(p.y - r2) - 0.004)) + (1.0 - smoothstep(0.0, px1, abs(p.y - (r2 - 0.012)) - 0.0015))));
+    }
     vec2 cp = p; float inPic = step(abs(cp.x - pc.x), ph.x + 0.035) * step(abs(cp.y - pc.y), ph.y + 0.035);
     float body = step(p.y, mb - 0.05) * step(-1.0 + mg, p.y) * step(abs(p.x), ar - mg) * (1.0 - inPic);
     float colw = (2.0 * (ar - mg) + 0.04) / 3.0; float ci = floor((p.x + ar - mg) / colw); float cx = fract((p.x + ar - mg) / colw) * colw;
@@ -780,6 +865,61 @@ void main() {
     lay(acc, wood, leaf);
     float crack = inD * (1.0 - leaf) * (1.0 - smoothstep(0.0, 0.12, o));
     add += PC2 * Lt * (inD * (1.0 - leaf)) * (0.1 + 0.5 * exp(dd * 7.0)) * (0.6 + 0.4 * (1.0 - o)) + PC2 * crack * 0.8;
+  } else if (m > 17.5 && m < 18.5) {                                    // 18 glass cracks (spiderweb from the impact point): p0 growth, p1 glint sweep, p2/p3 impact (q units)
+    vec2 ic = vec2(P1.z * ar, P1.w); vec2 d = p - ic; float r = length(d); float an = atan(d.y, d.x);
+    float g = clamp(P1.x, 0.0, 1.0); float Rm = g * (ar + 1.2);
+    float NR = 13.0; float sec2 = 6.2831853 / NR; float k0 = floor((an + 3.14159265) / sec2);
+    float dc = 9.0; float lit = 0.0;
+    vec2 e0 = vec2(0.0); vec2 e1 = vec2(0.0);
+    for (int j = 0; j < 2; j++) {                                          // the two nearest radial cracks (jagged)
+      float kk = k0 + float(j); float kh = mod(kk, NR);
+      float th = -3.14159265 + kk * sec2 + (hash(vec2(kh, seed)) - 0.5) * sec2 * 0.7;
+      float wob = 0.01 * sin(r * 7.0 + kh * 2.3) + 0.005 * sin(r * 23.0 + kh);
+      vec2 dir = vec2(cos(th + wob / max(r, 0.15)), sin(th + wob / max(r, 0.15)));
+      float len = Rm * (0.55 + 0.45 * hash(vec2(seed, kh + 7.0)));
+      float t = clamp(dot(d, dir), 0.0, len);
+      dc = min(dc, length(d - dir * t) + 0.0015 * step(len, dot(d, dir)) * 9.0);
+      if (j == 0) e0 = dir; else e1 = dir;
+    }
+    for (int i = 0; i < 5; i++) {                                          // spiderweb rings: chords between the two radial cracks
+      float fi = float(i); float rr = 0.09 + 0.17 * fi * (1.0 + 0.35 * fi) + 0.03 * hash(vec2(k0, fi + seed));
+      float on = step(0.28, hash(vec2(mod(k0, NR) * 3.1, fi + 11.0))) * step(rr, Rm * 0.92);
+      dc = min(dc, mix(9.0, sdSeg(d, e0 * rr, e1 * rr * (0.94 + 0.12 * hash(vec2(fi, k0)))), on));
+    }
+    float w = 0.0022 + 0.0045 * exp(-r * 2.5);
+    float core = 1.0 - smoothstep(w - aa, w + aa, dc);
+    float halo = exp(-dc * dc / (w * w * 18.0)) * 0.6;
+    float side = sign(dot(d, vec2(-0.6, 0.8)) + 1e-4);
+    float sweep = exp(-pow((dot(p, vec2(0.8, 0.6)) - (P1.y * 4.0 - 2.0)) / 0.35, 2.0));
+    vec3 ice = vec3(0.86, 0.95, 1.0);
+    float frost = (1.0 - smoothstep(0.02, 0.09 * g + 0.02, r)) * (0.55 + 0.45 * vnoise(d * 160.0));
+    acc = vec4(0.0);
+    lay(acc, vec3(0.02, 0.05, 0.1), (1.0 - smoothstep(0.0, w * 3.0, abs(dc - w * 2.2))) * 0.35 * step(r, Rm));   // refraction shadow beside each crack
+    lay(acc, ice, clamp(halo * 0.5 + frost * 0.85, 0.0, 1.0));
+    lay(acc, vec3(1.0), core);
+    add += ice * (core * 0.6 + halo * 0.4) * sweep * 1.4;
+    add += vec3(1.0) * exp(-r * r * 220.0) * g * 0.8;
+  } else if (m > 18.5 && m < 19.5) {                                    // 19 cube face (p2 = 0) or edge bevel over the picture (p2 = 1): p0 light, p1 seam glint, p3 seam side (-1 left, 1 right)
+    float ex = ar - abs(p.x); float ey = 1.0 - abs(p.y); float e = min(ex, ey);
+    float seamD = P1.w < 0.0 ? p.x + ar : ar - p.x;
+    if (P1.z < 0.5) {
+      vec3 c = mix(PC0 * 0.75, PC0 * 1.15, smoothstep(-1.0, 1.0, p.y * 0.7 + q.x * 0.3));
+      c *= 0.94 + 0.06 * vnoise(vec2(p.x * 3.0, p.y * 180.0) + seed);                    // brushed finish
+      float ins = sdBox(p, vec2(ar, 1.0) - 0.11, 0.06);
+      c = mix(c, PC1 * 0.9, (1.0 - smoothstep(0.0, aa * 1.5, abs(ins) - 0.008)) * 0.85);      // gold inlay frame
+      vec2 sp2 = p / 0.3; float star = sdShape(2.0, sp2, 0.9) * 0.3;
+      c = mix(c, PC1 * 0.95, (1.0 - smoothstep(-aa, aa, star)) * 0.9);
+      c = mix(c, PC2, (1.0 - smoothstep(0.0, 0.06, e)) * 0.35);
+      c *= clamp(P1.x, 0.0, 1.5);
+      c += PC1 * P1.y * 0.9 * exp(-seamD * 28.0);
+      acc = vec4(c, 1.0);
+    } else {
+      float a = (1.0 - smoothstep(0.0, 0.035, e)) * 0.28;
+      lay(acc, vec3(0.0), a);
+      float sh = (1.0 - smoothstep(0.0, 0.012 + aa, seamD)) * (0.35 + 0.65 * P1.y);
+      lay(acc, vec3(1.0, 0.95, 0.82), sh);
+      add += vec3(1.0, 0.92, 0.75) * P1.y * 0.55 * exp(-seamD * 22.0);
+    }
   } else {                                                              // 17 soft studio backdrop with drifting bokeh lights
     vec3 c = mix(PC1, PC0, smoothstep(0.0, 1.4, length(q * vec2(1.0, 0.85))));
     for (int i = 0; i < 8; i++) {

@@ -49,6 +49,7 @@ def check_fx(p, where, bad):
     for w in pc.get("waves", []):
         if w.get("ch") not in PCR or not num(w.get("freq", 1), 0, 60): bad(f"{where}: piece wave {w}")
     if pc.get("pivot", "center") not in PIVOTS: bad(f"{where}: piece pivot")
+    if "rim" in pc and not num(pc["rim"], 0, .2): bad(f"{where}: piece rim")
     for a in pc.get("alt", []):
         if a not in PCR: bad(f"{where}: piece alt {a}")
     cl = fx.get("clones")

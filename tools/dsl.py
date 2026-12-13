@@ -8,6 +8,8 @@ def renderer_for(d):
     if "glow" in tr or any(w["ch"] == "glow" for w in wv) or d.get("wipeShape"): r = 3
     if d.get("fx") is not None or d.get("kind") == "out" or any(c in FX_CH for c in tr) or any(w["ch"] in FX_CH for w in wv): r = 4
     if (d.get("fx") or {}).get("props") or "pixel" in tr or any(w["ch"] == "pixel" for w in wv): r = 5     # scene props, pixelate
+    fx_ = d.get("fx") or {}
+    if any(q.get("kind") in ("cracks", "cube") for q in fx_.get("props", [])) or (fx_.get("piece") or {}).get("rim"): r = 6     # glass cracks, cube faces, piece rims
     return r
 FX_CH = {"swirl", "ripple", "pinch", "wave", "zoomblur", "glitch", "scan", "dissolve", "sweep", "tint", "gray", "bloom",
          "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak", "pixel"}
@@ -60,7 +62,7 @@ def P(type, n, emit, **kw):
     """A particle system: type dot|sparkle|star|heart|confetti|balloon|petal|smoke|drop|bubble|flower|ring."""
     return dict(type=type, n=n, emit=emit, **kw)
 def Prop(kind, **kw):
-    """A scene prop (renderer 5): book|shadow|stage|balloon|news|print|table|phone|glass|envback|envfront|flap|rocket|paw|arcade|door|backdrop.
+    """A scene prop (renderer 5): book|shadow|stage|balloon|news|print|table|phone|glass|envback|envfront|flap|rocket|paw|arcade|door|backdrop|cracks|cube (renderer 6).
     layer front|behind, attach frame|picture, pad/padw or box (+fit, off), pivot, tracks (tx ty sx sy s rot rx ry alpha p0..p3), colors, seed."""
     return dict(kind=kind, **kw)
 def O(type, **kw):
