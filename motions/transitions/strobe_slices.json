@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"strobe_slices","kind":"transition","name":"Strobe Slices","renderer":1,"slices":{"axis":"y","n":6},"tags":["strobe","slices","vertical","beat"],"tracks":{"alpha":[[0,1,"hold"],[0.8,0.6,"linear"],[1,0]],"slice":[[0,0,"hold"],[0.2,0.2,"hold"],[0.4,-0.3,"hold"],[0.6,0.5,"hold"],[0.8,-0.7,"linear"],[1,1]]}}

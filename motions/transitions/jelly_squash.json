@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"jelly_squash","kids":true,"kind":"transition","name":"Jelly Squash","renderer":1,"tags":["jelly","squash","boing","down"],"tracks":{"sx":[[0,1,"outQuad"],[0.25,1.3,"inOutSine"],[0.45,0.85,"inCubic"],[1,1.6]],"sy":[[0,1,"outQuad"],[0.25,0.7,"inOutSine"],[0.45,1.25,"inCubic"],[1,0]],"ty":[[0.45,0,"inCubic"],[1,0.5]]}}

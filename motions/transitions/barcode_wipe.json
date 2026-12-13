@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"barcode_wipe","kind":"transition","mask":{"shape":"bars"},"name":"Barcode","renderer":1,"slices":{"axis":"y","n":28},"tags":["barcode","bars","stripes","scan"],"tracks":{"mask":[[0,0,"inOutQuad"],[1,1]],"rgb":[[0,0,"inOutCubic"],[1,0.5]]}}

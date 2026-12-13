@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"wide_shutters","kind":"transition","mask":{"shape":"blinds"},"name":"Wide Shutters","renderer":1,"slices":{"axis":"x","n":3},"tags":["shutters","wide","window","blinds"],"tracks":{"mask":[[0,0,"outCubic"],[1,1]],"s":[[0,1,"inOutCubic"],[1,1.06]]}}

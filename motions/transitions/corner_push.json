@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"corner_push","kind":"transition","name":"Corner Push","renderer":1,"tags":["corner","diagonal","push","slide"],"tracks":{"tx":[[0,0,"inOutCubic"],[1,-1]],"ty":[[0,0,"inOutCubic"],[1,-1]]}}

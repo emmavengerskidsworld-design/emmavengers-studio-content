@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"ghosts":5,"id":"ghost_spin","kind":"transition","name":"Ghost Spin","renderer":1,"tags":["ghost","spin","trail","vanish"],"tracks":{"ghost":[[0,0,"inOutCubic"],[1,1]],"rot":[[0,0,"inCubic"],[1,180]],"s":[[0,1,"inCubic"],[1,0]],"tx":[[0,0,"inCubic"],[1,0.6]]}}

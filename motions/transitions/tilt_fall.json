@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"tilt_fall","kind":"transition","name":"Tilt Fall","renderer":1,"tags":["tilt","fall","forward","3d"],"tracks":{"rx":[[0,0,"inQuad"],[1,-89.5]],"s":[[0,1,"inOutCubic"],[1,0.9]],"ty":[[0,0,"inQuad"],[1,-0.25]]}}

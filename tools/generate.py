@@ -109,6 +109,41 @@ t("rocket_up", "Rocket up", "kids", ["rocket", "up", "space"], {"ty": lin(0, -1.
 t("jelly_wobble", "Jelly wobble", "kids", ["jelly", "wobble", "squish"], {"sx": [[0, 1, "inOutSine"], [.25, 1.2, "inOutSine"], [.5, .8, "inOutSine"], [.75, 1.3, "inQuad"], [1, 0]], "sy": [[0, 1, "inOutSine"], [.25, .8, "inOutSine"], [.5, 1.2, "inOutSine"], [.75, .7, "inQuad"], [1, 0]]}, kids=True)
 t("rainbow_wipe", "Rainbow wipe", "kids", ["rainbow", "wipe", "colour"], {"reveal": [[0, 1, "inOutCubic"], [1, 0]], "flash": [[0, 0, "linear"], [.5, .35, "linear"], [1, 0]]}, kids=True, wipe=[1, 0], flash="#A66BFF")
 
+# ---- New Pack (2026-12-13): 29 more transitions, every one a different move (renderer 1, so every app version plays them).
+#      tools/trans_render.py renders them for previews and fails when a new one looks like any other.
+def tn(*a, **k):
+    t(*a, **k); T[-1]["_added"] = "2026-12-13"
+GONE = lambda t0=.85: [[0, 1, "linear"], [t0, 1, "inQuad"], [1, 0]]
+tn("heart_corner_pop", "Heart Corner Pop", "kids", ["heart", "corner", "love", "pop"], {"mask": lin(0, 1, "inCubic"), "flash": [[0, 0, "linear"], [.4, .25, "linear"], [1, 0]]}, kids=True, mask={"shape": "heart", "cx": 0, "cy": 1}, flash="#FF7AB6")
+tn("shooting_star", "Shooting Star", "kids", ["star", "shooting", "wish", "corner"], {"mask": lin(0, 1, "inOutCubic"), "s": lin(1, 1.12), "flash": [[0, 0, "linear"], [.5, .3, "linear"], [1, 0]]}, kids=True, mask={"shape": "star", "cx": 1, "cy": 0}, flash="#FFD54A")
+tn("diamond_drop", "Diamond Drop", "mask", ["diamond", "drop", "top", "gem"], {"mask": lin(0, 1, "inCubic"), "ty": lin(0, .08)}, mask={"shape": "diamond", "cx": .5, "cy": 0})
+tn("spin_iris", "Spin Iris", "mask", ["iris", "spin", "zoom", "circle"], {"mask": lin(0, 1, "inCubic"), "rot": lin(0, 90, "inCubic"), "s": lin(1, 1.35, "inCubic")}, mask={"shape": "circle"})
+tn("barcode_wipe", "Barcode", "glitch", ["barcode", "bars", "stripes", "scan"], {"mask": lin(0, 1, "inOutQuad"), "rgb": lin(0, .5)}, mask={"shape": "bars"}, slices={"n": 28, "axis": "y"})
+tn("wide_shutters", "Wide Shutters", "mask", ["shutters", "wide", "window", "blinds"], {"mask": lin(0, 1, "outCubic"), "s": lin(1, 1.06)}, mask={"shape": "blinds"}, slices={"n": 3, "axis": "x"})
+tn("drain_away", "Drain Away", "zoom", ["drain", "corner", "shrink", "spin"], {"s": lin(1, 0, "inCubic"), "rot": lin(0, -200, "inCubic"), "tx": lin(0, -.45, "inCubic"), "ty": lin(0, .45, "inCubic")})
+tn("trapdoor", "Trapdoor", "3d", ["trapdoor", "fall", "3d", "floor"], {"rx": lin(0, 90, "inCubic"), "ty": lin(0, .5, "inCubic"), "alpha": GONE(.95)})
+tn("paper_plane", "Paper Plane", "kids", ["paper plane", "fly", "away", "sky"], {"tx": lin(0, 1.3, "inCubic"), "ty": lin(0, -.9, "inCubic"), "rot": lin(0, -28, "outCubic"), "s": lin(1, .35, "inOutCubic"), "rx": lin(0, 35)}, kids=True)
+tn("elastic_snap", "Elastic Snap", "slide", ["elastic", "snap", "anticipation", "spring"], {"tx": [[0, 0, "outQuad"], [.3, .12, "inBack"], [1, -1.1]], "sx": [[0, 1, "outQuad"], [.3, .9, "inQuad"], [.7, 1.2, "linear"], [1, 1.2]]})
+tn("tv_switch_off", "TV Switch Off", "glitch", ["tv", "off", "crt", "retro"], {"sy": [[0, 1, "inExpo"], [.55, .02, "linear"], [1, .02]], "sx": [[0, 1, "linear"], [.55, 1, "inCubic"], [.9, 0, "linear"], [1, 0]], "flash": [[0, 0, "linear"], [.5, 0, "outQuad"], [.6, .5, "inQuad"], [1, 0]]}, flash="#FFFFFF")
+tn("squeeze_shut", "Squeeze Shut", "3d", ["squeeze", "narrow", "close", "squash"], {"sx": lin(1, 0, "inBack"), "sy": lin(1, 1.25, "inOutSine")})
+tn("ball_drop", "Ball Drop", "kids", ["ball", "drop", "bounce", "shrink"], {"s": [[0, 1, "outBack"], [.4, .45, "linear"], [1, .45]], "ty": [[0, 0, "linear"], [.4, 0, "inBack"], [1, 1.2]]}, kids=True)
+tn("glitch_zoom", "Glitch Zoom", "glitch", ["glitch", "zoom", "slices", "punch"], {"s": lin(1, 1.6, "inExpo"), "slice": [[0, 0, "hold"], [.25, .1, "hold"], [.5, -.25, "hold"], [.75, .45, "linear"], [1, .6]], "alpha": GONE(.75)}, slices={"n": 9, "axis": "x"})
+tn("ghost_spin", "Ghost Spin", "zoom", ["ghost", "spin", "trail", "vanish"], {"rot": lin(0, 180, "inCubic"), "s": lin(1, 0, "inCubic"), "tx": lin(0, .6, "inCubic"), "ghost": lin(0, 1)}, ghosts=5)
+tn("purple_portal", "Purple Portal", "light", ["portal", "magic", "purple", "swirl"], {"mask": lin(0, 1, "inQuad"), "rot": lin(0, -160, "inQuad"), "s": lin(1, .7), "flash": [[0, 0, "inQuad"], [.5, .45, "outQuad"], [1, 0]]}, mask={"shape": "circle"}, flash="#9B5CFF")
+tn("cloud_lift", "Cloud Lift", "kids", ["cloud", "sky", "lift", "dreamy"], {"ty": lin(0, -1.1, "inOutCubic"), "s": lin(1, .75), "blur": lin(0, .6), "flash": [[0, 0, "inOutSine"], [.5, .45, "inOutSine"], [1, 0]]}, kids=True, flash="#CFEFFF")
+tn("starry_dip", "Starry Night Dip", "light", ["night", "dip", "navy", "bedtime"], {"alpha": [[0, 1, "linear"], [.5, 1, "hold"], [.5, 0]], "blur": lin(0, .5, "inQuad", 0, .5), "s": lin(1, .92, "inOutSine", 0, .5), "flash": [[0, 0, "inOutSine"], [.5, 1, "inOutSine"], [1, 0]]}, flash="#101C4A")
+tn("corner_push", "Corner Push", "slide", ["corner", "diagonal", "push", "slide"], {"tx": lin(0, -1), "ty": lin(0, -1)})
+tn("swipe_card", "Swipe Card", "slide", ["swipe", "card", "tilt", "dating"], {"tx": lin(0, 1.3, "inCubic"), "rot": lin(0, 18, "inCubic"), "ty": lin(0, .12, "inCubic")})
+tn("roll_away", "Roll Away", "kids", ["roll", "wheel", "tumble", "fun"], {"tx": lin(0, -1.5, "inBack"), "rot": lin(0, -270, "inBack"), "s": lin(1, .6)}, kids=True)
+tn("pinpoint", "Pinpoint", "zoom", ["pinpoint", "dot", "shrink", "flash"], {"s": lin(1, 0, "inExpo"), "flash": [[0, 0, "linear"], [.85, 0, "outQuad"], [.93, .7, "inQuad"], [1, 0]]}, flash="#FFFFFF")
+tn("strobe_slices", "Strobe Slices", "glitch", ["strobe", "slices", "vertical", "beat"], {"slice": [[0, 0, "hold"], [.2, .2, "hold"], [.4, -.3, "hold"], [.6, .5, "hold"], [.8, -.7, "linear"], [1, 1]], "alpha": [[0, 1, "hold"], [.8, .6, "linear"], [1, 0]]}, slices={"n": 6, "axis": "y"})
+tn("split_shift", "Split Shift", "slide", ["split", "halves", "shift", "editorial"], {"slice": lin(0, 1, "inOutCubic"), "alpha": GONE(.7)}, slices={"n": 2, "axis": "x"})
+tn("tilt_fall", "Tilt Fall", "3d", ["tilt", "fall", "forward", "3d"], {"rx": lin(0, -89.5, "inQuad"), "ty": lin(0, -.25, "inQuad"), "s": lin(1, .9)})
+tn("hinge_swing", "Hinge Swing", "3d", ["hinge", "swing", "door", "corner"], {"rot": [[0, 0, "outBack"], [.35, 12, "inCubic"], [1, 75]], "ty": lin(0, 1.3, "inCubic", .35, 1), "tx": lin(0, .3, "inCubic", .35, 1)})
+tn("rgb_spin_out", "RGB Spin Out", "glitch", ["rgb", "spin", "chromatic", "party"], {"rgb": lin(0, 1, "inQuad"), "rot": lin(0, 45, "inCubic"), "s": lin(1, 0, "inBack")})
+tn("sunset_slide", "Sunset Slide", "light", ["sunset", "warm", "slide", "golden"], {"ty": lin(0, 1, "inOutCubic"), "flash": [[0, 0, "inOutSine"], [.5, .5, "inOutSine"], [1, 0]], "blur": lin(0, .3)}, flash="#FF8A3D")
+tn("jelly_squash", "Jelly Squash", "kids", ["jelly", "squash", "boing", "down"], {"sy": [[0, 1, "outQuad"], [.25, .7, "inOutSine"], [.45, 1.25, "inCubic"], [1, 0]], "sx": [[0, 1, "outQuad"], [.25, 1.3, "inOutSine"], [.45, .85, "inCubic"], [1, 1.6]], "ty": lin(0, .5, "inCubic", .45, 1)}, kids=True)
+
 def entry(p, folder, added, core=False, batch=None):
     body = json.dumps(p, separators=(",", ":"), sort_keys=True).encode()
     e = {"id": p["id"], "name": p["name"], "kind": p["kind"], "category": p["category"], "tags": p["tags"], "kids": p.get("kids", False),

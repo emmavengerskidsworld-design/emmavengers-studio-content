@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"roll_away","kids":true,"kind":"transition","name":"Roll Away","renderer":1,"tags":["roll","wheel","tumble","fun"],"tracks":{"rot":[[0,0,"inBack"],[1,-270]],"s":[[0,1,"inOutCubic"],[1,0.6]],"tx":[[0,0,"inBack"],[1,-1.5]]}}

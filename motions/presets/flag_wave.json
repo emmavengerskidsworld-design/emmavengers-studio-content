@@ -1,0 +1,1 @@
+{"anchor":[-0.5,0],"category":"scenes","dur":1400,"format":1,"fx":{},"id":"flag_wave","kind":"in","name":"Flag Wave","renderer":4,"tags":["flag","wave","wind","cloth","ripple","banner","cloth","silk","national day"],"targets":["clip"],"tracks":{"alpha":[[0,0,"outQuad"],[0.2,1]],"ry":[[0,-40,"outCubic"],[1,0]],"tx":[[0,-0.3,"outCubic"],[1,0]],"wave":[[0,2,"outCubic"],[1,0]]}}

@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#FFD54A","format":1,"id":"shooting_star","kids":true,"kind":"transition","mask":{"cx":1,"cy":0,"shape":"star"},"name":"Shooting Star","renderer":1,"tags":["star","shooting","wish","corner"],"tracks":{"flash":[[0,0,"linear"],[0.5,0.3,"linear"],[1,0]],"mask":[[0,0,"inOutCubic"],[1,1]],"s":[[0,1,"inOutCubic"],[1,1.12]]}}

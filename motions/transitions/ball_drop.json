@@ -1,0 +1,1 @@
+{"category":"kids","format":1,"id":"ball_drop","kids":true,"kind":"transition","name":"Ball Drop","renderer":1,"tags":["ball","drop","bounce","shrink"],"tracks":{"s":[[0,1,"outBack"],[0.4,0.45,"linear"],[1,0.45]],"ty":[[0,0,"linear"],[0.4,0,"inBack"],[1,1.2]]}}

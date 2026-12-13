@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"trapdoor","kind":"transition","name":"Trapdoor","renderer":1,"tags":["trapdoor","fall","3d","floor"],"tracks":{"alpha":[[0,1,"linear"],[0.95,1,"inQuad"],[1,0]],"rx":[[0,0,"inCubic"],[1,90]],"ty":[[0,0,"inCubic"],[1,0.5]]}}

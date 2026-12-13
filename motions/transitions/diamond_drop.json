@@ -1,0 +1,1 @@
+{"category":"mask","format":1,"id":"diamond_drop","kind":"transition","mask":{"cx":0.5,"cy":0,"shape":"diamond"},"name":"Diamond Drop","renderer":1,"tags":["diamond","drop","top","gem"],"tracks":{"mask":[[0,0,"inCubic"],[1,1]],"ty":[[0,0,"inOutCubic"],[1,0.08]]}}

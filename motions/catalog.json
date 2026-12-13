@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 18,
+ "version": 19,
  "updated": "2026-12-13",
  "minRenderer": 1,
  "categories": [
@@ -5066,6 +5066,1334 @@
     "fps": 15,
     "size": 112
    }
+  },
+  {
+   "id": "tile_rain",
+   "name": "Tile Rain",
+   "kind": "in",
+   "category": "3d",
+   "tags": [
+    "tiles",
+    "rain",
+    "drop",
+    "mosaic",
+    "bounce",
+    "falling tiles",
+    "blocks",
+    "tetris",
+    "build"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/tile_rain.json",
+   "bytes": 456,
+   "sha256": "8f35353be2bbed3ce0a6f7c011ef7d73a49095e83e5df870b2719bab53db1c2d",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/tile_rain.webp",
+    "bytes": 24036,
+    "sha256": "5d8bebc611f71a944130b70a42b61b6dce73c76add96e014b16b178e72f0e0a2",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "crystal_rebuild",
+   "name": "Crystal Rebuild",
+   "kind": "in",
+   "category": "particles",
+   "tags": [
+    "crystal",
+    "rebuild",
+    "shards",
+    "glass",
+    "reverse",
+    "ice",
+    "diamond",
+    "reassemble",
+    "frozen"
+   ],
+   "kids": false,
+   "renderer": 6,
+   "file": "presets/crystal_rebuild.json",
+   "bytes": 727,
+   "sha256": "5589dbea8c9b10ea2e206ec0b27c4780928341e374a84780787f353a838f3dac",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/crystal_rebuild.webp",
+    "bytes": 36774,
+    "sha256": "aeb7d0227100bb9861fa5399178b5c4daeab2388f5770ce20b44006e5678d015",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "pizza_party",
+   "name": "Pizza Party",
+   "kind": "in",
+   "category": "kids",
+   "tags": [
+    "pizza",
+    "slices",
+    "party",
+    "pie",
+    "fly",
+    "slices",
+    "food",
+    "wheel",
+    "fun"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/pizza_party.json",
+   "bytes": 457,
+   "sha256": "4cd6128cb4bace56db4c195c8ff49772142893f702b9662cbf99c42cc8a600e6",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/pizza_party.webp",
+    "bytes": 30672,
+    "sha256": "ffb07009f54688d3847b298cd7a9434999f39308e999f23ad96c33c4c5d10bff",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "zip_up",
+   "name": "Zip Up",
+   "kind": "in",
+   "category": "mask",
+   "tags": [
+    "zip",
+    "zipper",
+    "teeth",
+    "close",
+    "jacket",
+    "zipper",
+    "seam",
+    "join",
+    "clothes"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/zip_up.json",
+   "bytes": 405,
+   "sha256": "a8a6ed356f0f6b90ae86b37c1f7dd09ef552c73f26994489e56887b420cda5f5",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1000,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/zip_up.webp",
+    "bytes": 32734,
+    "sha256": "834ae49cabb25b6fc299e80b5a3d0239260cbe0f4af166f07f207fdb976dbd00",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "hologram_boot",
+   "name": "Hologram Boot",
+   "kind": "in",
+   "category": "glitch",
+   "tags": [
+    "hologram",
+    "boot",
+    "scan",
+    "sci-fi",
+    "cyan",
+    "star wars",
+    "projection",
+    "future",
+    "tech"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/hologram_boot.json",
+   "bytes": 613,
+   "sha256": "36a8b2bfe49f6a048d2f52405e7fa74d6254e4e361a4edd05834bb8ec53f2d77",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/hologram_boot.webp",
+    "bytes": 38232,
+    "sha256": "51e5ffa8d5516ca84b5d9a3332b23d305c1003188a8be7f8af074ce7cd064b29",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "bubble_bath",
+   "name": "Bubble Bath",
+   "kind": "in",
+   "category": "kids",
+   "tags": [
+    "bubbles",
+    "bath",
+    "soap",
+    "foam",
+    "rise",
+    "foam",
+    "bath time",
+    "soap bubbles",
+    "clean"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/bubble_bath.json",
+   "bytes": 588,
+   "sha256": "3e7a33fe7de47a3730aa0721faec478af6b504f1305a08f13af58db3b59a8b88",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/bubble_bath.webp",
+    "bytes": 38682,
+    "sha256": "fe19b37096fe129cbccdb74b25d6a6ce29f6353ae999bcc6ea7491e8a9b4c82f",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "comic_pow",
+   "name": "Comic Pow",
+   "kind": "in",
+   "category": "kids",
+   "tags": [
+    "comic",
+    "pow",
+    "superhero",
+    "panel",
+    "punch",
+    "superhero",
+    "cartoon",
+    "bam",
+    "action"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/comic_pow.json",
+   "bytes": 718,
+   "sha256": "63cba166111300e75b9a277597204392f5182ea14988adf00de0470b6de3f36c",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1200,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/comic_pow.webp",
+    "bytes": 37746,
+    "sha256": "df76b00bcf4b37284f1ca4fbbbd6173695d1d6976350c034d85ad717d3f01864",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "neon_sign",
+   "name": "Neon Sign",
+   "kind": "in",
+   "category": "light",
+   "tags": [
+    "neon",
+    "sign",
+    "flicker",
+    "glow",
+    "night",
+    "bar sign",
+    "electric",
+    "pink glow",
+    "vegas"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/neon_sign.json",
+   "bytes": 589,
+   "sha256": "afeabdd9fd8da692dde32570e864563de73c1472e4e0cbd7518b59daa20b0557",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/neon_sign.webp",
+    "bytes": 31124,
+    "sha256": "c9c17f0e2122b117c6bf768581de63917a654a231113103b30807ff821b74657",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "ink_splash",
+   "name": "Ink Splash",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "ink",
+    "splash",
+    "paint",
+    "bleed",
+    "artsy",
+    "watercolour",
+    "painting",
+    "art",
+    "brush"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/ink_splash.json",
+   "bytes": 391,
+   "sha256": "cd3af010273cb756b76926e8e3f57f6701f41c0b68669eb5d93c24161aa1468e",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/ink_splash.webp",
+    "bytes": 33674,
+    "sha256": "dfbdce3a24bc13aa541fe7761b95d8c9c500f8d56f44b4cb9cddb8fd31fa15d6",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "frozen_thaw",
+   "name": "Frozen Thaw",
+   "kind": "in",
+   "category": "light",
+   "tags": [
+    "ice",
+    "frozen",
+    "thaw",
+    "winter",
+    "melt",
+    "snow queen",
+    "ice magic",
+    "frost",
+    "cold"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/frozen_thaw.json",
+   "bytes": 606,
+   "sha256": "d57490ec09908c548ca0c0b43b7380e54c31add3562d810ae5fb62d79c191597",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/frozen_thaw.webp",
+    "bytes": 33790,
+    "sha256": "8b0ed65ec8770e7ae669f369ddb3b6c84dcf0f6b9d71b9f5ae76834c6f615d17",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "hanging_sign",
+   "name": "Hanging Sign",
+   "kind": "in",
+   "category": "3d",
+   "tags": [
+    "sign",
+    "hang",
+    "swing",
+    "pendulum",
+    "shop",
+    "shop sign",
+    "swing",
+    "dangle",
+    "board"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/hanging_sign.json",
+   "bytes": 499,
+   "sha256": "d70569632d4f4691a516e9e791b3ff217dd03d305b821dc12823b266d03bd022",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/hanging_sign.webp",
+    "bytes": 34952,
+    "sha256": "e822da599523b1beb875014b6d4da2e859162177c7c40bea9093c8fa65931a2f",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "accordion_fold",
+   "name": "Accordion Fold",
+   "kind": "in",
+   "category": "3d",
+   "tags": [
+    "accordion",
+    "fold",
+    "zigzag",
+    "paper",
+    "unfold",
+    "fan fold",
+    "brochure",
+    "folding",
+    "map"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/accordion_fold.json",
+   "bytes": 412,
+   "sha256": "d724ff5aa9268957c49377a3580fa295d73d71194138701b1fcc19b791b31cc4",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1200,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/accordion_fold.webp",
+    "bytes": 35766,
+    "sha256": "ed37d294fca38bc424a5b8121434ef1e974c37bea0091a3137e3f45e54767cc0",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "flip_strips",
+   "name": "Flip Strips",
+   "kind": "in",
+   "category": "3d",
+   "tags": [
+    "strips",
+    "flip",
+    "rows",
+    "board",
+    "split-flap",
+    "split flap",
+    "departure board",
+    "airport",
+    "flip board"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/flip_strips.json",
+   "bytes": 417,
+   "sha256": "2af0544c537efcf5fc8b848e62488fa5e4434ef99fe4fe6a1810b13dda20031d",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/flip_strips.webp",
+    "bytes": 38182,
+    "sha256": "9ff95803767f6fb83d8c1d363febe555b39916a80531ead40cf19b1257f1eee8",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "autumn_leaves",
+   "name": "Autumn Leaves",
+   "kind": "in",
+   "category": "particles",
+   "tags": [
+    "autumn",
+    "leaves",
+    "fall",
+    "breeze",
+    "orange",
+    "fall",
+    "leaf",
+    "wind",
+    "season"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/autumn_leaves.json",
+   "bytes": 572,
+   "sha256": "7c69879713eb6d63f9e1d846a5fd7843b8e7d52affbb8f8bc0a081a2771c4565",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/autumn_leaves.webp",
+    "bytes": 36658,
+    "sha256": "e37065877a5e363686712ff35a89edc4002729b48ae4f8a2d07859d215eac78e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "winter_wonder",
+   "name": "Winter Wonder",
+   "kind": "in",
+   "category": "particles",
+   "tags": [
+    "snow",
+    "winter",
+    "wonderland",
+    "christmas",
+    "frost",
+    "snowflakes",
+    "xmas",
+    "december",
+    "holiday"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/winter_wonder.json",
+   "bytes": 715,
+   "sha256": "809ced291b4079f67dde3cac3e24d9487be2b1a44629927089233914523eb512",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/winter_wonder.webp",
+    "bytes": 38464,
+    "sha256": "196b96299506d641ea5e030a49451b7014ad8932bd2ba02ea188f2024ce5c98e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks",
+   "kind": "in",
+   "category": "particles",
+   "tags": [
+    "fireworks",
+    "party",
+    "new year",
+    "celebrate",
+    "night",
+    "new year",
+    "4th of july",
+    "diwali",
+    "eid",
+    "sky"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/fireworks.json",
+   "bytes": 1225,
+   "sha256": "cab91184bc46830aed9ed1bca4104ee174d3781c24c1416a62c2da110b9e86f1",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/fireworks.webp",
+    "bytes": 27800,
+    "sha256": "c65de8c0dc0cdc2c0f26828c0317f637f7ce1c95998a719e3417c36e711ee228",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "hyperspace",
+   "name": "Hyperspace",
+   "kind": "in",
+   "category": "glitch",
+   "tags": [
+    "hyperspace",
+    "warp",
+    "stars",
+    "speed",
+    "space",
+    "light speed",
+    "jump",
+    "galaxy",
+    "rocket"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/hyperspace.json",
+   "bytes": 594,
+   "sha256": "f9711bbeca43db57f0b492a282ce226d8eeb9401f7c6ec60b72e90fa6200c95c",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1100,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/hyperspace.webp",
+    "bytes": 29014,
+    "sha256": "a32f9311b341b7b3fbd9f126e7f25cda5d86830063d2cf7379e10f4fab53dafa",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "dice_tumble",
+   "name": "Dice Tumble",
+   "kind": "in",
+   "category": "kids",
+   "tags": [
+    "dice",
+    "tumble",
+    "roll",
+    "game",
+    "bounce",
+    "board game",
+    "luck",
+    "roll",
+    "cube"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/dice_tumble.json",
+   "bytes": 510,
+   "sha256": "46968933486747fd740afa00e0f445ea6cbaeb253a0505ae60ca1a28ba657fad",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/dice_tumble.webp",
+    "bytes": 30294,
+    "sha256": "3eae2eb06d6573b6f6d0ea3bfd327af5a435fbd4cc4d1cc4be81990cfa87e845",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "bubble_gum",
+   "name": "Bubble Gum",
+   "kind": "in",
+   "category": "kids",
+   "tags": [
+    "bubble gum",
+    "inflate",
+    "pinch",
+    "stretchy",
+    "pop",
+    "inflate",
+    "balloon",
+    "squishy",
+    "chewing gum"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/bubble_gum.json",
+   "bytes": 418,
+   "sha256": "7a8af2116858e33b104d552e66a6dcf77617572cf8c57a8c15d2ab963a715c86",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/bubble_gum.webp",
+    "bytes": 35998,
+    "sha256": "3b72bcaf5252e3b9f253ff2f2c030775bec8490991e25f9d4b9fc62d0b8d1d36",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "flag_wave",
+   "name": "Flag Wave",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "flag",
+    "wave",
+    "wind",
+    "cloth",
+    "ripple",
+    "banner",
+    "cloth",
+    "silk",
+    "national day"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/flag_wave.json",
+   "bytes": 377,
+   "sha256": "0882bf1c07c7b3e54ecc4f23fba2075f01f6101144ec662cbb3c5f4559bca04a",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/flag_wave.webp",
+    "bytes": 35738,
+    "sha256": "05025cc4aec5979facdb47716a81d5fa36a3c951510de98c85aa69a18d4248c6",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "kaleidoscope",
+   "name": "Kaleidoscope",
+   "kind": "in",
+   "category": "mask",
+   "tags": [
+    "kaleidoscope",
+    "mirror",
+    "radial",
+    "magic",
+    "trippy",
+    "mandala",
+    "psychedelic",
+    "pattern",
+    "symmetry"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/kaleidoscope.json",
+   "bytes": 492,
+   "sha256": "b8f8f95f805c6ba216cc378fc55fbaa3c919784634e0a82de2332ff968faa6cc",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/kaleidoscope.webp",
+    "bytes": 40784,
+    "sha256": "071612d9955f4cc6d0687b529b3a9c60cb1d1411b2c9e141ec87185c4052960b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "scratch_card",
+   "name": "Scratch Card",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "scratch",
+    "card",
+    "lottery",
+    "reveal",
+    "silver",
+    "lottery",
+    "prize",
+    "win",
+    "surprise"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/scratch_card.json",
+   "bytes": 544,
+   "sha256": "16ef3277f1c90888134df3249c84a4a81ba4a8a762a6d047c2f7cad9dac825cc",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/scratch_card.webp",
+    "bytes": 37898,
+    "sha256": "60e2495df42fd20cf3fc697e8525cc2a5340e9682d84f22bb22f697d61ebe18e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "ice_cream_melt",
+   "name": "Ice Cream Melt",
+   "kind": "out",
+   "category": "kids",
+   "tags": [
+    "melt",
+    "ice cream",
+    "drip",
+    "summer",
+    "goo",
+    "melting",
+    "hot",
+    "drippy",
+    "puddle"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/ice_cream_melt.json",
+   "bytes": 497,
+   "sha256": "60e256703a745907a67e2933d5e46df1fb276a85d43de2a0c3979f311d0880db",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/ice_cream_melt.webp",
+    "bytes": 33166,
+    "sha256": "7b66591fe80af8d93b21ebe605c399dce61a0272e50317f58547294b61fefbc5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "crumble",
+   "name": "Crumble",
+   "kind": "out",
+   "category": "3d",
+   "tags": [
+    "crumble",
+    "collapse",
+    "fall",
+    "tiles",
+    "break",
+    "demolish",
+    "rubble",
+    "earthquake",
+    "break apart"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/crumble.json",
+   "bytes": 630,
+   "sha256": "1656b5603982c081fe984921560d1e6074f3c6f7ff633f448cc3a6a6511d811a",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/crumble.webp",
+    "bytes": 33874,
+    "sha256": "0087844e93432bbeb8d75d156fe5cfe9e29155499071f212000675a071cd427f",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "paper_shredder",
+   "name": "Paper Shredder",
+   "kind": "out",
+   "category": "scenes",
+   "tags": [
+    "shred",
+    "paper",
+    "strips",
+    "office",
+    "delete",
+    "shredder",
+    "delete",
+    "trash",
+    "confidential"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/paper_shredder.json",
+   "bytes": 502,
+   "sha256": "d68ab5ee38ce3488ca00b9bd805f44552cb8ae8ed5e15fe93d20d73ae7f47231",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1200,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/paper_shredder.webp",
+    "bytes": 39426,
+    "sha256": "52e7374f294b7bd4cb7d1752206202171efb3b8d151795495390746a9c8cebd2",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "pixel_melt",
+   "name": "Pixel Melt",
+   "kind": "out",
+   "category": "glitch",
+   "tags": [
+    "pixel",
+    "melt",
+    "8-bit",
+    "retro",
+    "game over",
+    "game over",
+    "arcade",
+    "pixelate",
+    "8 bit"
+   ],
+   "kids": false,
+   "renderer": 5,
+   "file": "presets/pixel_melt.json",
+   "bytes": 398,
+   "sha256": "e1549a45515e12aac944554c4c0a1f57b6dfc64cdbe104b0ce4125e259bfa204",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1200,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/pixel_melt.webp",
+    "bytes": 30098,
+    "sha256": "63dd85e6450372670f5ff082442a25db77b40751e07d8bfed1acdf3c2ea5a224",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "unzip",
+   "name": "Unzip",
+   "kind": "out",
+   "category": "mask",
+   "tags": [
+    "unzip",
+    "zipper",
+    "open",
+    "split",
+    "teeth",
+    "open up",
+    "split apart",
+    "rip open",
+    "zipper"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/unzip.json",
+   "bytes": 445,
+   "sha256": "afc943b1c7cc1cc404b163524945d2659ba8499072f235491eb962d886d018cf",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1100,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/unzip.webp",
+    "bytes": 31758,
+    "sha256": "c47dc040596ea9677c26c35b6a3f139903a69c17377df4752d3850612418c219",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "ghost_away",
+   "name": "Ghost Away",
+   "kind": "out",
+   "category": "vibration",
+   "tags": [
+    "ghost",
+    "spooky",
+    "float",
+    "fade",
+    "halloween",
+    "boo",
+    "haunted",
+    "spirit",
+    "vanish"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/ghost_away.json",
+   "bytes": 477,
+   "sha256": "ce3f53255455309b9a3854ed1ad2ab9c1ac103a9d8871688704dea29fd702fce",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/ghost_away.webp",
+    "bytes": 24976,
+    "sha256": "c6be36fd5272bb4f160df8456441183049b68fc04d59c50a8aeae8ed2c6b5a48",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "comet_dash",
+   "name": "Comet Dash",
+   "kind": "out",
+   "category": "light",
+   "tags": [
+    "comet",
+    "dash",
+    "streak",
+    "speed",
+    "sparkle",
+    "shooting star",
+    "fast",
+    "zoom off",
+    "meteor"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/comet_dash.json",
+   "bytes": 608,
+   "sha256": "ebbacc98facded22d76d79124f7a7f9797b6d9e9df3cff6be0d99b23e773c119",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1100,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/comet_dash.webp",
+    "bytes": 28052,
+    "sha256": "d684178ce60a98221595a656ea7f9d063f69c8e1fabd45b29ae596ad331c8046",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "rainbow_day",
+   "name": "Rainbow Day",
+   "kind": "combo",
+   "category": "kids",
+   "tags": [
+    "rainbow",
+    "happy",
+    "sky",
+    "colours",
+    "bright",
+    "sunny",
+    "cheerful",
+    "colourful",
+    "joy"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/rainbow_day.json",
+   "bytes": 676,
+   "sha256": "4b10bc75eb5aad550c3aa494bd8196363f2cb9e21486f4375daa2ad6c9626c37",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/rainbow_day.webp",
+    "bytes": 48236,
+    "sha256": "8c8715764aa9c214a18b6b12772f5275424578e58a925635ee97c16864e2d35d",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "firefly_night",
+   "name": "Firefly Night",
+   "kind": "combo",
+   "category": "particles",
+   "tags": [
+    "fireflies",
+    "night",
+    "glow",
+    "forest",
+    "magic",
+    "bedtime",
+    "summer night",
+    "glow bugs",
+    "dreamy"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/firefly_night.json",
+   "bytes": 590,
+   "sha256": "57f3e915ac3dc522d512b212dd88453c6684e2a7ccb91bed217af3e4da0ba759",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/firefly_night.webp",
+    "bytes": 37580,
+    "sha256": "99261f6b1eed1d68ff8826a5568f3d2c73aa05923249e4d878064233f47a58c2",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "confetti_rain",
+   "name": "Confetti Rain",
+   "kind": "combo",
+   "category": "particles",
+   "tags": [
+    "confetti",
+    "rain",
+    "party",
+    "celebrate",
+    "birthday",
+    "party",
+    "birthday",
+    "yay",
+    "winner"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/confetti_rain.json",
+   "bytes": 825,
+   "sha256": "3efb06a0f4057e26179002a9d282d6302bc4bd6ce8d58e735174fedf90d26af6",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/confetti_rain.webp",
+    "bytes": 49758,
+    "sha256": "12e4da6d9b9afa8230a1aba5b39b41a9f350a1bf61eb3a06aabc6074d76b30b2",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "retro_tv",
+   "name": "Retro TV",
+   "kind": "combo",
+   "category": "glitch",
+   "tags": [
+    "retro",
+    "tv",
+    "crt",
+    "old",
+    "scanlines",
+    "crt",
+    "80s",
+    "vintage",
+    "television"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/retro_tv.json",
+   "bytes": 585,
+   "sha256": "4d5941e5e010f8a23750b7600bed2da32a996187bf80fa2184f7329c65ed52ac",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/retro_tv.webp",
+    "bytes": 40816,
+    "sha256": "4de0482867e9cb72e452d33dff4334d1fdb0e77bdeee2ef1e07deda37ede43ad",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "glitter_shine",
+   "name": "Glitter Shine",
+   "kind": "combo",
+   "category": "light",
+   "tags": [
+    "glitter",
+    "shine",
+    "sparkle",
+    "glam",
+    "gold",
+    "glam",
+    "bling",
+    "shimmer",
+    "luxury"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/glitter_shine.json",
+   "bytes": 760,
+   "sha256": "f770fe076e0a806224c42ced465944aab05fa5b936a13d35a2f1e05907e71c46",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/glitter_shine.webp",
+    "bytes": 35862,
+    "sha256": "3214b393acd431cc3b8b49d7f73ca75c284cd0d070f7c4de22db1a7436dacbd5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "dizzy",
+   "name": "Dizzy",
+   "kind": "combo",
+   "category": "vibration",
+   "tags": [
+    "dizzy",
+    "swirl",
+    "spin",
+    "cartoon",
+    "woozy",
+    "woozy",
+    "confused",
+    "spinning stars",
+    "bonk"
+   ],
+   "kids": true,
+   "renderer": 4,
+   "file": "presets/dizzy.json",
+   "bytes": 604,
+   "sha256": "519fb3ffece88431457a774b6ab6dcc840cbb0c19da710b68452483f25113321",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/dizzy.webp",
+    "bytes": 44766,
+    "sha256": "2e1acbcbc25a45e3822d6d5b716a195e185e8192415b0133bb81dcaf93e3f33b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "mosaic_pulse",
+   "name": "Mosaic Pulse",
+   "kind": "combo",
+   "category": "3d",
+   "tags": [
+    "mosaic",
+    "pulse",
+    "tiles",
+    "beat",
+    "grid",
+    "grid beat",
+    "tiles",
+    "music",
+    "rhythm"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/mosaic_pulse.json",
+   "bytes": 438,
+   "sha256": "77ef9bb51744c1013cc28250fb0ab1dc3b76e904653b567ffd1afde4ba39e7bb",
+   "added": "2026-12-13",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/mosaic_pulse.webp",
+    "bytes": 45604,
+    "sha256": "fe2a94f9026bd456163ab364510d8f91968b17685988dfe9d63f50a5be2e7cf3",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
   }
  ],
  "aliases": {
@@ -6359,6 +7687,528 @@
    "bytes": 281,
    "sha256": "e1aa7b8f32b6527f908357aae719f0f6ef8e6d90383ef97449438e6e56211758",
    "added": "2026-11-04"
+  },
+  {
+   "id": "heart_corner_pop",
+   "name": "Heart Corner Pop",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "heart",
+    "corner",
+    "love",
+    "pop"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/heart_corner_pop.json",
+   "bytes": 314,
+   "sha256": "78a33b68539bcd11b28d77cc39b4073c4c44217b0c68856c91b8023fdaf5e5cd",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "shooting_star",
+   "name": "Shooting Star",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "star",
+    "shooting",
+    "wish",
+    "corner"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/shooting_star.json",
+   "bytes": 347,
+   "sha256": "853c6f45c58134acdd28f536ea3f4585c4ddde9272feb5a3c0eaa49e8e7549e9",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "diamond_drop",
+   "name": "Diamond Drop",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "diamond",
+    "drop",
+    "top",
+    "gem"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/diamond_drop.json",
+   "bytes": 263,
+   "sha256": "04918559d1e0218d888a1a32afc38aa1e4d434cacb210ece1494fa1c516faacd",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "spin_iris",
+   "name": "Spin Iris",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "iris",
+    "spin",
+    "zoom",
+    "circle"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/spin_iris.json",
+   "bytes": 268,
+   "sha256": "5bdec195d9a4bd76b81f8d411d710e6c903277c0796e17d4fdca4fe3ca4fb6b0",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "barcode_wipe",
+   "name": "Barcode",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "barcode",
+    "bars",
+    "stripes",
+    "scan"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/barcode_wipe.json",
+   "bytes": 277,
+   "sha256": "4965327f165523244ae0acb83123e83cd48141ff56150734421e94a9b26d9021",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "wide_shutters",
+   "name": "Wide Shutters",
+   "kind": "transition",
+   "category": "mask",
+   "tags": [
+    "shutters",
+    "wide",
+    "window",
+    "blinds"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/wide_shutters.json",
+   "bytes": 283,
+   "sha256": "2dfc4fb3c69e8f5627d54724a0806fa1a09917724f20d67a8444aea6c58d5093",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "drain_away",
+   "name": "Drain Away",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "drain",
+    "corner",
+    "shrink",
+    "spin"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/drain_away.json",
+   "bytes": 280,
+   "sha256": "0480336d298d8d8292a2183ccacd869292948a6079e85343c18814135d6033f4",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "trapdoor",
+   "name": "Trapdoor",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "trapdoor",
+    "fall",
+    "3d",
+    "floor"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/trapdoor.json",
+   "bytes": 256,
+   "sha256": "0a751e021b6ebbf41b6d41725a89b63bc3564d9916f1d37a4122a66fb4e4dfca",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "paper_plane",
+   "name": "Paper Plane",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "paper plane",
+    "fly",
+    "away",
+    "sky"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/paper_plane.json",
+   "bytes": 331,
+   "sha256": "5e0767631937513ada6793c9cdf55b36a736fffac9e518613f92c1090a313198",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "elastic_snap",
+   "name": "Elastic Snap",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "elastic",
+    "snap",
+    "anticipation",
+    "spring"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/elastic_snap.json",
+   "bytes": 288,
+   "sha256": "dfc459ebb6f9d7538dcd7529568615be6580cb438d8a50201961fc3b6be494dc",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "tv_switch_off",
+   "name": "TV Switch Off",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "tv",
+    "off",
+    "crt",
+    "retro"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/tv_switch_off.json",
+   "bytes": 356,
+   "sha256": "a03c2afff54f380c2a37b2cfca12a46f53698cccd47058ed302d050b787c452b",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "squeeze_shut",
+   "name": "Squeeze Shut",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "squeeze",
+    "narrow",
+    "close",
+    "squash"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/squeeze_shut.json",
+   "bytes": 221,
+   "sha256": "18f46424b37f2b3158f5c7d55e1242fb5f585bdb32e5a5f6f35112cbb5bde00e",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "ball_drop",
+   "name": "Ball Drop",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "ball",
+    "drop",
+    "bounce",
+    "shrink"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/ball_drop.json",
+   "bytes": 261,
+   "sha256": "93a271beab0e7b2529523a5b4190ff3fddb1af99a8ea3b1c1e4b49f9a5babea2",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "glitch_zoom",
+   "name": "Glitch Zoom",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "glitch",
+    "zoom",
+    "slices",
+    "punch"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/glitch_zoom.json",
+   "bytes": 353,
+   "sha256": "aa7591f9a36d6ecddedd0c5d18592bd3dc09a539d45c362d7830151dda9c29e4",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "ghost_spin",
+   "name": "Ghost Spin",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "ghost",
+    "spin",
+    "trail",
+    "vanish"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/ghost_spin.json",
+   "bytes": 290,
+   "sha256": "a604196601aec758f826ec370bae3109700d99b50835b2403577620a52c43442",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "purple_portal",
+   "name": "Purple Portal",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "portal",
+    "magic",
+    "purple",
+    "swirl"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/purple_portal.json",
+   "bytes": 353,
+   "sha256": "a26031d707252818c6009ccc4ded1e1f148568e2eba740bae616b76b04f73ace",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "cloud_lift",
+   "name": "Cloud Lift",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "cloud",
+    "sky",
+    "lift",
+    "dreamy"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/cloud_lift.json",
+   "bytes": 343,
+   "sha256": "2c20db1ebbaa6131fc8bba20ccb645b6b8603612b4c97d94bd8b4b5ad83f4943",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "starry_dip",
+   "name": "Starry Night Dip",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "night",
+    "dip",
+    "navy",
+    "bedtime"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/starry_dip.json",
+   "bytes": 348,
+   "sha256": "3d940e08a9c02783f523c4238959807d2368efa5c2717a7398b4873e2a36c9a2",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "corner_push",
+   "name": "Corner Push",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "corner",
+    "diagonal",
+    "push",
+    "slide"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/corner_push.json",
+   "bytes": 225,
+   "sha256": "725ea6f0d87304d48a5219c6d2dd079c879e5dca0995d38665083e07b36cbb36",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "swipe_card",
+   "name": "Swipe Card",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "swipe",
+    "card",
+    "tilt",
+    "dating"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/swipe_card.json",
+   "bytes": 247,
+   "sha256": "bdeda5e0af2bb31e939c735e223b0f473afeda09c6707e7b94ae2eefc85da3c7",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "roll_away",
+   "name": "Roll Away",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "roll",
+    "wheel",
+    "tumble",
+    "fun"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/roll_away.json",
+   "bytes": 257,
+   "sha256": "c1f5c375e55cdb4837f0cf528a1f766e06cf6db74648a3d06fe757f317d9c3d0",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "pinpoint",
+   "name": "Pinpoint",
+   "kind": "transition",
+   "category": "zoom",
+   "tags": [
+    "pinpoint",
+    "dot",
+    "shrink",
+    "flash"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/pinpoint.json",
+   "bytes": 266,
+   "sha256": "e40adfecfa2afe9675518dfb6a4ae42530b0e29da7e0d2446d29a2c12910de4b",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "strobe_slices",
+   "name": "Strobe Slices",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "strobe",
+    "slices",
+    "vertical",
+    "beat"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/strobe_slices.json",
+   "bytes": 342,
+   "sha256": "9039b772a26e39e1de9fd009de2ded279bbc5be3c2420c2b202235e4b8200e64",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "split_shift",
+   "name": "Split Shift",
+   "kind": "transition",
+   "category": "slide",
+   "tags": [
+    "split",
+    "halves",
+    "shift",
+    "editorial"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/split_shift.json",
+   "bytes": 272,
+   "sha256": "79db86bf581ae7d479ca75152c7d038efd2b4a9a131309ec6219e7cd073031e0",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "tilt_fall",
+   "name": "Tilt Fall",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "tilt",
+    "fall",
+    "forward",
+    "3d"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/tilt_fall.json",
+   "bytes": 243,
+   "sha256": "9cb858a77271dc9254dcf3202233bd46058db9c91ec47390e1fb9058fde1a8e3",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "hinge_swing",
+   "name": "Hinge Swing",
+   "kind": "transition",
+   "category": "3d",
+   "tags": [
+    "hinge",
+    "swing",
+    "door",
+    "corner"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/hinge_swing.json",
+   "bytes": 272,
+   "sha256": "4724263aaf2ef73fb7e0a12342a3d791c57f6b69cca8587446f848c811a59e8a",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "rgb_spin_out",
+   "name": "RGB Spin Out",
+   "kind": "transition",
+   "category": "glitch",
+   "tags": [
+    "rgb",
+    "spin",
+    "chromatic",
+    "party"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/rgb_spin_out.json",
+   "bytes": 247,
+   "sha256": "c480bf6ea969b13adfd112e4002b952c2e6ae1505076e0b12877242e3c980c46",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "sunset_slide",
+   "name": "Sunset Slide",
+   "kind": "transition",
+   "category": "light",
+   "tags": [
+    "sunset",
+    "warm",
+    "slide",
+    "golden"
+   ],
+   "kids": false,
+   "renderer": 1,
+   "file": "transitions/sunset_slide.json",
+   "bytes": 301,
+   "sha256": "705dba52779535ddda17502a029b26f9ef6170d6a997129603c5145abd237c6c",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "jelly_squash",
+   "name": "Jelly Squash",
+   "kind": "transition",
+   "category": "kids",
+   "tags": [
+    "jelly",
+    "squash",
+    "boing",
+    "down"
+   ],
+   "kids": true,
+   "renderer": 1,
+   "file": "transitions/jelly_squash.json",
+   "bytes": 353,
+   "sha256": "82f277a11d076120ffabfbbc660de9d6ad21f37d8438e57956515cc3c60c3002",
+   "added": "2026-12-13"
   }
  ]
 }

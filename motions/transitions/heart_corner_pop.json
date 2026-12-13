@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#FF7AB6","format":1,"id":"heart_corner_pop","kids":true,"kind":"transition","mask":{"cx":0,"cy":1,"shape":"heart"},"name":"Heart Corner Pop","renderer":1,"tags":["heart","corner","love","pop"],"tracks":{"flash":[[0,0,"linear"],[0.4,0.25,"linear"],[1,0]],"mask":[[0,0,"inCubic"],[1,1]]}}

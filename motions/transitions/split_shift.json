@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"split_shift","kind":"transition","name":"Split Shift","renderer":1,"slices":{"axis":"x","n":2},"tags":["split","halves","shift","editorial"],"tracks":{"alpha":[[0,1,"linear"],[0.7,1,"inQuad"],[1,0]],"slice":[[0,0,"inOutCubic"],[1,1]]}}

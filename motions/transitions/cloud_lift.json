@@ -1,0 +1,1 @@
+{"category":"kids","flash":"#CFEFFF","format":1,"id":"cloud_lift","kids":true,"kind":"transition","name":"Cloud Lift","renderer":1,"tags":["cloud","sky","lift","dreamy"],"tracks":{"blur":[[0,0,"inOutCubic"],[1,0.6]],"flash":[[0,0,"inOutSine"],[0.5,0.45,"inOutSine"],[1,0]],"s":[[0,1,"inOutCubic"],[1,0.75]],"ty":[[0,0,"inOutCubic"],[1,-1.1]]}}

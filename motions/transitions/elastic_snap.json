@@ -1,0 +1,1 @@
+{"category":"slide","format":1,"id":"elastic_snap","kind":"transition","name":"Elastic Snap","renderer":1,"tags":["elastic","snap","anticipation","spring"],"tracks":{"sx":[[0,1,"outQuad"],[0.3,0.9,"inQuad"],[0.7,1.2,"linear"],[1,1.2]],"tx":[[0,0,"outQuad"],[0.3,0.12,"inBack"],[1,-1.1]]}}

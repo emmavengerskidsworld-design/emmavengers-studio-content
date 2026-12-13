@@ -1,0 +1,1 @@
+{"category":"light","flash":"#9B5CFF","format":1,"id":"purple_portal","kind":"transition","mask":{"shape":"circle"},"name":"Purple Portal","renderer":1,"tags":["portal","magic","purple","swirl"],"tracks":{"flash":[[0,0,"inQuad"],[0.5,0.45,"outQuad"],[1,0]],"mask":[[0,0,"inQuad"],[1,1]],"rot":[[0,0,"inQuad"],[1,-160]],"s":[[0,1,"inOutCubic"],[1,0.7]]}}

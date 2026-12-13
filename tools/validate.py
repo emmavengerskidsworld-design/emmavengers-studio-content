@@ -100,6 +100,11 @@ import distinct
 dp, dw = distinct.check()
 for x in dp: bad(x)
 print(f"{len(dw)} close (not failing) pairs; run tools/distinct.py --report to list them")
+# transitions: the newest batch must not look like any other transition (numpy port of the app's Canvas transition renderer)
+import trans_render
+_tp, _tr, _tb = trans_render.check()
+for d, a, b in _tb: bad(f"transition '{a}' looks like '{b}' (distance {d:.3f} < {trans_render.FAIL})")
+print(f"transitions distinct: {len(_tb)} too similar (newest batch vs all; closest new pair gated at {trans_render.FAIL})")
 import fx_distinct
 fxp_ = [json.loads(open(os.path.join(R, e["file"]), "rb").read()) for e in cat["motions"] if e["renderer"] >= 4]
 fp, fclose = fx_distinct.check(fxp_)

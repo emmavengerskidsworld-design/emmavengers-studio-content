@@ -1,0 +1,1 @@
+{"category":"glitch","flash":"#FFFFFF","format":1,"id":"tv_switch_off","kind":"transition","name":"TV Switch Off","renderer":1,"tags":["tv","off","crt","retro"],"tracks":{"flash":[[0,0,"linear"],[0.5,0,"outQuad"],[0.6,0.5,"inQuad"],[1,0]],"sx":[[0,1,"linear"],[0.55,1,"inCubic"],[0.9,0,"linear"],[1,0]],"sy":[[0,1,"inExpo"],[0.55,0.02,"linear"],[1,0.02]]}}

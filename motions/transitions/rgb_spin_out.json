@@ -1,0 +1,1 @@
+{"category":"glitch","format":1,"id":"rgb_spin_out","kind":"transition","name":"RGB Spin Out","renderer":1,"tags":["rgb","spin","chromatic","party"],"tracks":{"rgb":[[0,0,"inQuad"],[1,1]],"rot":[[0,0,"inCubic"],[1,45]],"s":[[0,1,"inBack"],[1,0]]}}

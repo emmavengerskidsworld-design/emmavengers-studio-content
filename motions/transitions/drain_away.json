@@ -1,0 +1,1 @@
+{"category":"zoom","format":1,"id":"drain_away","kind":"transition","name":"Drain Away","renderer":1,"tags":["drain","corner","shrink","spin"],"tracks":{"rot":[[0,0,"inCubic"],[1,-200]],"s":[[0,1,"inCubic"],[1,0]],"tx":[[0,0,"inCubic"],[1,-0.45]],"ty":[[0,0,"inCubic"],[1,0.45]]}}

@@ -1,0 +1,1 @@
+{"category":"light","flash":"#101C4A","format":1,"id":"starry_dip","kind":"transition","name":"Starry Night Dip","renderer":1,"tags":["night","dip","navy","bedtime"],"tracks":{"alpha":[[0,1,"linear"],[0.5,1,"hold"],[0.5,0]],"blur":[[0,0,"inQuad"],[0.5,0.5]],"flash":[[0,0,"inOutSine"],[0.5,1,"inOutSine"],[1,0]],"s":[[0,1,"inOutSine"],[0.5,0.92]]}}

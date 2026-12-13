@@ -1,0 +1,1 @@
+{"category":"zoom","flash":"#FFFFFF","format":1,"id":"pinpoint","kind":"transition","name":"Pinpoint","renderer":1,"tags":["pinpoint","dot","shrink","flash"],"tracks":{"flash":[[0,0,"linear"],[0.85,0,"outQuad"],[0.93,0.7,"inQuad"],[1,0]],"s":[[0,1,"inExpo"],[1,0]]}}

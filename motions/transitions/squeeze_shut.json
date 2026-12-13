@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"squeeze_shut","kind":"transition","name":"Squeeze Shut","renderer":1,"tags":["squeeze","narrow","close","squash"],"tracks":{"sx":[[0,1,"inBack"],[1,0]],"sy":[[0,1,"inOutSine"],[1,1.25]]}}

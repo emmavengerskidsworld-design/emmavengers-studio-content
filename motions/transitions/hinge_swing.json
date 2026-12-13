@@ -1,0 +1,1 @@
+{"category":"3d","format":1,"id":"hinge_swing","kind":"transition","name":"Hinge Swing","renderer":1,"tags":["hinge","swing","door","corner"],"tracks":{"rot":[[0,0,"outBack"],[0.35,12,"inCubic"],[1,75]],"tx":[[0.35,0,"inCubic"],[1,0.3]],"ty":[[0.35,0,"inCubic"],[1,1.3]]}}
