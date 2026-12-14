@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": 2,
+ "version": 3,
  "updated": "2026-12-14",
- "digest": "aec1a1141a2a6d48a6a12a15ed96b3343b7e0e0a24e37b224fdb18c5e2079b35",
+ "digest": "5f5734928322280af3959d137e0409d2085505bf5ef09a48ae2dc0c12d7f2420",
  "note": "Emmavengers Studio online Sound FX. Every sound is CC0 1.0: free for commercial use, no credit required. Provenance: sounds/LICENSES.md",
  "categories": [
   "whoosh",
@@ -386,32 +386,6 @@
    "added": "2026-12-13"
   },
   {
-   "id": "ol_lasso_spin",
-   "name": "Lasso Spin",
-   "category": "whoosh",
-   "tags": [
-    "lasso",
-    "spin",
-    "whoosh",
-    "cowboy",
-    "lassoing",
-    "swing",
-    "swinging",
-    "swish",
-    "whooshing",
-    "woosh"
-   ],
-   "durationMs": 1835,
-   "bytes": 23355,
-   "sha256": "4f1b070f332c46d0e9fa1ac0340c9811eb8dcf02751aa750e227bad44680cb42",
-   "file": "audio/ol_lasso_spin.m4a",
-   "license": "CC0-1.0",
-   "source": "Freesound",
-   "author": "zapsplat.com",
-   "url": "https://freesound.org/people/zapsplat.com/sounds/719638/",
-   "added": "2026-12-13"
-  },
-  {
    "id": "ol_light_swoosh",
    "name": "Light Swoosh",
    "category": "whoosh",
@@ -648,6 +622,32 @@
    "source": "Freesound",
    "author": "ssierra1202",
    "url": "https://freesound.org/people/ssierra1202/sounds/391968/",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "ol_rope_whoosh",
+   "name": "Rope Whoosh",
+   "category": "whoosh",
+   "tags": [
+    "rope",
+    "whoosh",
+    "flup",
+    "jump",
+    "swing",
+    "swish",
+    "swoosh",
+    "swosh",
+    "throw",
+    "whip"
+   ],
+   "durationMs": 4501,
+   "bytes": 54765,
+   "sha256": "6e8c48c8904018c7956773f029ae9db925d86fb2ce711a7fe4044659c1c83dae",
+   "file": "audio/ol_rope_whoosh.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "IENBA",
+   "url": "https://freesound.org/people/IENBA/sounds/875462/",
    "added": "2026-12-14"
   },
   {
@@ -3639,6 +3639,26 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_cuckoo_clock",
+   "name": "Cuckoo Clock",
+   "category": "cartoon",
+   "tags": [
+    "cuckoo",
+    "clock",
+    "mounted",
+    "wall"
+   ],
+   "durationMs": 3797,
+   "bytes": 47399,
+   "sha256": "29c63a97e29e2d27d2d200d3dda3099ee943dd4b2d32d31eba1588d19649389b",
+   "file": "audio/ol_cuckoo_clock.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Iamgiorgio",
+   "url": "https://freesound.org/people/Iamgiorgio/sounds/371784/",
+   "added": "2026-12-14"
+  },
+  {
    "id": "ol_funny_honk",
    "name": "Funny Honk",
    "category": "cartoon",
@@ -4113,28 +4133,6 @@
    "author": "LeBelgeElectrod",
    "url": "https://freesound.org/people/LeBelgeElectrod/sounds/134056/",
    "added": "2026-12-13"
-  },
-  {
-   "id": "ol_wolf_whistle",
-   "name": "Wolf Whistle",
-   "category": "cartoon",
-   "tags": [
-    "wolf",
-    "whistle",
-    "cartoon",
-    "comical",
-    "toon",
-    "whistling"
-   ],
-   "durationMs": 875,
-   "bytes": 11670,
-   "sha256": "272d6b6ba65af65a39ce6f5e875636927ab654c6c4fb46ba138e260d0922653d",
-   "file": "audio/ol_wolf_whistle.m4a",
-   "license": "CC0-1.0",
-   "source": "Freesound",
-   "author": "deleted_user_4389770",
-   "url": "https://freesound.org/people/deleted_user_4389770/sounds/241258/",
-   "added": "2026-12-14"
   },
   {
    "id": "ol_xylophone_run",
@@ -5460,6 +5458,32 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_coin_bag_shake",
+   "name": "Coin Bag Shake",
+   "category": "game",
+   "tags": [
+    "coin",
+    "bag",
+    "shake",
+    "coins",
+    "drop",
+    "fabric",
+    "gold",
+    "money",
+    "pickup",
+    "purse"
+   ],
+   "durationMs": 1365,
+   "bytes": 17736,
+   "sha256": "e8a4f72eda989f1fba8d91cfe33d228af7bfd245bba671582c34acd4fdfd63e0",
+   "file": "audio/ol_coin_bag_shake.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "ralph.whitehead",
+   "url": "https://freesound.org/people/ralph.whitehead/sounds/565700/",
+   "added": "2026-12-14"
+  },
+  {
    "id": "ol_dice_roll",
    "name": "Dice Roll",
    "category": "game",
@@ -5704,29 +5728,6 @@
    "source": "Freesound",
    "author": "SpaceJoe",
    "url": "https://freesound.org/people/SpaceJoe/sounds/486578/",
-   "added": "2026-12-14"
-  },
-  {
-   "id": "ol_slot_machine_payout",
-   "name": "Slot Machine Payout",
-   "category": "game",
-   "tags": [
-    "slot",
-    "machine",
-    "payout",
-    "slots",
-    "coins",
-    "jackpot",
-    "slotmachine"
-   ],
-   "durationMs": 3819,
-   "bytes": 47879,
-   "sha256": "035666880b7969f3c11d89012a0abe84ae9fc1155365b856ec5b2f86422146fc",
-   "file": "audio/ol_slot_machine_payout.m4a",
-   "license": "CC0-1.0",
-   "source": "Freesound",
-   "author": "jack126guy",
-   "url": "https://freesound.org/people/jack126guy/sounds/361346/",
    "added": "2026-12-14"
   },
   {

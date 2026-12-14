@@ -4,7 +4,9 @@ Served from sounds/catalog.json + sounds/audio/<id>.m4a. **Every sound is CC0 1.
 
 Rules: individual Freesound recordings only, licence read per sound from Freesound (http://creativecommons.org/publicdomain/zero/1.0/), rated >= 4.0 with >= 3 votes. Excluded: CC BY / BY-SA / NC / Sampling+, Pixabay, Mixkit, AI-generated and synthetic test tones, and every recording already bundled in the app (the 50 ce_* Creator Essentials sounds). At most 3 sounds per uploader across app + online, 2 per uploader per category, 1 per Freesound pack per category (2 overall), so no repetitive packs.
 
-Batch log: batch 1-2 (2026-12-13): 128 sounds in 8 categories. Batch 3 (2026-12-14): +177 sounds, 4 new categories (Impacts & Hits, Game & Arcade, Magic & Sparkle, Animals). Batch 3 rules on top of the above: the recording's own title must name the sound and a human reviewed every recording (final names say what you hear, no numbered packs, no near-identical names); at most 2 sounds per uploader per batch; every Freesound ID is recorded once in tools/sounds/used.json and never reused; description screened for forbidden sources (Zapsplat, Sonniss, Pixabay, BBC, Mixkit), AI-generated / voice-changer content and extra restrictions; sources with clipped (distorted) audio, near-pure tones or max-momentary loudness below -23 LUFS after limiting are refused; previews used are Freesound's public 128 kbps MP3 previews, re-encoded to AAC 96 kbps mono. Pipeline: tools/sfx_batch.py (README "Sound FX weekly batch").
+Batch log: batch 1-2 (2026-12-13): 128 sounds in 8 categories. Batch 3 (2026-12-14): +176 sounds, 4 new categories (Impacts & Hits, Game & Arcade, Magic & Sparkle, Animals). Batch 3 rules on top of the above: the recording's own title must name the sound and a human reviewed every recording (final names say what you hear, no numbered packs, no near-identical names); at most 2 sounds per uploader per batch; every Freesound ID is recorded once in tools/sounds/used.json and never reused; description screened for forbidden sources (Zapsplat, Sonniss, Pixabay, BBC, Mixkit), AI-generated / voice-changer content and extra restrictions; sources with clipped (distorted) audio, near-pure tones or max-momentary loudness below -23 LUFS after limiting are refused; previews used are Freesound's public 128 kbps MP3 previews, re-encoded to AAC 96 kbps mono. Pipeline: tools/sfx_batch.py (README "Sound FX weekly batch").
+
+Kid-safety swap (2026-12-14, Emmanuel): removed Wolf Whistle (Freesound 241258, catcall), Slot Machine Payout (361346, gambling) and Lasso Spin (719638, batch 2, uploader zapsplat.com). Replaced in the same categories by Cuckoo Clock (371784, Iamgiorgio, cartoon), Coin Bag Shake (565700, ralph.whitehead, game) and Rope Whoosh (875462, IENBA, whoosh), all CC0, checked against the whole library. The removed Freesound IDs are listed under "banned" in tools/sounds/used.json and can never come back; zapsplat uploaders and the kid-safety exclusion list (catcalls / wolf whistles, gambling, guns, screams of pain / gore, alcohol, crude bodily humour, adult content) are enforced by tools/sfx_batch.py. Online library stays 304 sounds (50 bundled + 304 = 354); catalog version 3.
 
 QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambience -20 LUFS integrated, 6 s), true peak <= -1 dBTP, AAC 96 kbps mono 48 kHz; rejected automatically if too quiet, clipping, out of range or a near-pure tone; a duplicate check compares every file with every other file (bundled + online: SHA-256 and spectrum / loudness-envelope / duration similarity).
 
@@ -26,7 +28,6 @@ QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambienc
 | ol_heavy_whoosh | Heavy Whoosh | whoosh | CC0-1.0 | 234547 | Electroviolence | Big Swoosh | https://freesound.org/people/Electroviolence/sounds/234547/ |
 | ol_helicopter_pass | Helicopter Pass | whoosh | CC0-1.0 | 154926 | kerouac21 | London Exterior  helicopter passes overhead.mp3 | https://freesound.org/people/kerouac21/sounds/154926/ |
 | ol_iron_whoosh | Iron Whoosh | whoosh | CC0-1.0 | 443466 | squidge316 | iron whoosh | https://freesound.org/people/squidge316/sounds/443466/ |
-| ol_lasso_spin | Lasso Spin | whoosh | CC0-1.0 | 719638 | zapsplat.com | Lasso rope being spun, spinning through air then throw | https://freesound.org/people/zapsplat.com/sounds/719638/ |
 | ol_light_swoosh | Light Swoosh | whoosh | CC0-1.0 | 349698 | Mikes-MultiMedia | light slow swoosh.mp3 | https://freesound.org/people/Mikes-MultiMedia/sounds/349698/ |
 | ol_long_swish | Long Swish | whoosh | CC0-1.0 | 568834 | JSilverSound | swish/whoosh | https://freesound.org/people/JSilverSound/sounds/568834/ |
 | ol_metallic_swipe | Metallic Swipe | whoosh | CC0-1.0 | 240640 | MissCellany | Metallic Whoosh.wav | https://freesound.org/people/MissCellany/sounds/240640/ |
@@ -37,6 +38,7 @@ QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambienc
 | ol_record_rewind | Record Rewind | whoosh | CC0-1.0 | 178555 | richienoodles | record rewind.mp3 | https://freesound.org/people/richienoodles/sounds/178555/ |
 | ol_rocket_launch | Rocket Launch | whoosh | CC0-1.0 | 521377 | Jarusca | Rocket Launch | https://freesound.org/people/Jarusca/sounds/521377/ |
 | ol_rope_swing | Rope Swing | whoosh | CC0-1.0 | 391968 | ssierra1202 | swinging rope | https://freesound.org/people/ssierra1202/sounds/391968/ |
+| ol_rope_whoosh | Rope Whoosh | whoosh | CC0-1.0 | 875462 | IENBA | Whooshes | https://freesound.org/people/IENBA/sounds/875462/ |
 | ol_sliding_door | Sliding Door | whoosh | CC0-1.0 | 452755 | musicandsoundyay | Sliding door opening and closing.wav | https://freesound.org/people/musicandsoundyay/sounds/452755/ |
 | ol_smoke_puff | Smoke Puff | whoosh | CC0-1.0 | 714257 | qubodup | Puff of Smoke | https://freesound.org/people/qubodup/sounds/714257/ |
 | ol_stick_swish | Stick Swish | whoosh | CC0-1.0 | 352719 | Dalesome | Woosh (stick swung in the air) | https://freesound.org/people/Dalesome/sounds/352719/ |
@@ -165,6 +167,7 @@ QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambienc
 | ol_cartoon_splat | Cartoon Splat | cartoon | CC0-1.0 | 55234 | SlykMrByches | Splattt.mp3 | https://freesound.org/people/SlykMrByches/sounds/55234/ |
 | ol_cartoon_stampede | Cartoon Stampede | cartoon | CC0-1.0 | 200185 | martian | cartoon crowd step run stampede.wav | https://freesound.org/people/martian/sounds/200185/ |
 | ol_comic_bonk | Comic Bonk | cartoon | CC0-1.0 | 466202 | Harrisando | Bonk.wav | https://freesound.org/people/Harrisando/sounds/466202/ |
+| ol_cuckoo_clock | Cuckoo Clock | cartoon | CC0-1.0 | 371784 | Iamgiorgio | G4_cuckoo in clock.mp3 | https://freesound.org/people/Iamgiorgio/sounds/371784/ |
 | ol_funny_honk | Funny Honk | cartoon | CC0-1.0 | 251611 | inplay | Clown_Horn.mp3 | https://freesound.org/people/inplay/sounds/251611/ |
 | ol_group_yay | Group Yay | cartoon | CC0-1.0 | 162395 | zut50 | yay.mp3 | https://freesound.org/people/zut50/sounds/162395/ |
 | ol_hiccup | Hiccup | cartoon | CC0-1.0 | 250140 | Hephaestus | Adult Male Hiccup | https://freesound.org/people/Hephaestus/sounds/250140/ |
@@ -187,7 +190,6 @@ QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambienc
 | ol_water_gulp | Water Gulp | cartoon | CC0-1.0 | 56271 | Q.K. | Water_Gulp.wav | https://freesound.org/people/Q.K./sounds/56271/ |
 | ol_wind_up_toy | Wind Up Toy | cartoon | CC0-1.0 | 162804 | timgormly | Wind-up4.aif | https://freesound.org/people/timgormly/sounds/162804/ |
 | ol_wobble | Wobble | cartoon | CC0-1.0 | 134056 | LeBelgeElectrod | Wobble.wav | https://freesound.org/people/LeBelgeElectrod/sounds/134056/ |
-| ol_wolf_whistle | Wolf Whistle | cartoon | CC0-1.0 | 241258 | deleted_user_4389770 | Wolf  Whistle.wav | https://freesound.org/people/deleted_user_4389770/sounds/241258/ |
 | ol_xylophone_run | Xylophone Run | cartoon | CC0-1.0 | 823182 | HappyPizzaBread | glissando_xylophone | https://freesound.org/people/HappyPizzaBread/sounds/823182/ |
 | ol_audience_laugh | Audience Laugh | comedy | CC0-1.0 | 324894 | deleted_user_2104797 | Crowd laugh.wav | https://freesound.org/people/deleted_user_2104797/sounds/324894/ |
 | ol_big_crowd_cheer | Big Crowd Cheer | comedy | CC0-1.0 | 333404 | jayfrosting | Cheer 2.wav | https://freesound.org/people/jayfrosting/sounds/333404/ |
@@ -246,6 +248,7 @@ QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambienc
 | ol_arcade_game_over | Arcade Game Over | game | CC0-1.0 | 382310 | Mountain_Man | Game Over Arcade | https://freesound.org/people/Mountain_Man/sounds/382310/ |
 | ol_basketball_backboard | Basketball Backboard | game | CC0-1.0 | 324247 | PerMagnusLindborg | Basketball backboard.wav | https://freesound.org/people/PerMagnusLindborg/sounds/324247/ |
 | ol_chess_piece_bounce | Chess Piece Bounce | game | CC0-1.0 | 646781 | pbimal | chess-piece-bounce.ogg | https://freesound.org/people/pbimal/sounds/646781/ |
+| ol_coin_bag_shake | Coin Bag Shake | game | CC0-1.0 | 565700 | ralph.whitehead | Coin Bag Jangling Shake.wav | https://freesound.org/people/ralph.whitehead/sounds/565700/ |
 | ol_dice_roll | Dice Roll | game | CC0-1.0 | 177208 | joanneneedsthesound | Dice Rolling - Dungeon and Dragons | https://freesound.org/people/joanneneedsthesound/sounds/177208/ |
 | ol_domino_fall | Domino Fall | game | CC0-1.0 | 326470 | miekyj | Dominos OWI.wav | https://freesound.org/people/miekyj/sounds/326470/ |
 | ol_hit_marker | Hit Marker | game | CC0-1.0 | 322640 | aruscio28 | Hitmarker Sound Effect.mp3 | https://freesound.org/people/aruscio28/sounds/322640/ |
@@ -257,7 +260,6 @@ QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambienc
 | ol_riffle_card_shuffle | Riffle Card Shuffle | game | CC0-1.0 | 256508 | Kodack | Riffle Card Shuffle | https://freesound.org/people/Kodack/sounds/256508/ |
 | ol_roulette_spin | Roulette Spin | game | CC0-1.0 | 709621 | poenia | Casino_RouletteSound_EndSpiner | https://freesound.org/people/poenia/sounds/709621/ |
 | ol_rubik_cube_turn | Rubik Cube Turn | game | CC0-1.0 | 486578 | SpaceJoe | Rubik Cube Turn - 25 | https://freesound.org/people/SpaceJoe/sounds/486578/ |
-| ol_slot_machine_payout | Slot Machine Payout | game | CC0-1.0 | 361346 | jack126guy | slot machine payout.wav | https://freesound.org/people/jack126guy/sounds/361346/ |
 | ol_treasure_chest_open | Treasure Chest Open | game | CC0-1.0 | 771164 | steprock | Treasure Chest Open | https://freesound.org/people/steprock/sounds/771164/ |
 | ol_alien_twinkle | Alien Twinkle | magic | CC0-1.0 | 569404 | EntoClash | Sci-fi twinkle.wav | https://freesound.org/people/EntoClash/sounds/569404/ |
 | ol_angelic_shimmer | Angelic Shimmer | magic | CC0-1.0 | 61521 | hjohnl | Final angelic sound.wav | https://freesound.org/people/hjohnl/sounds/61521/ |
