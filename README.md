@@ -66,9 +66,22 @@ At p = 1 the outgoing clip must be gone (the validator checks this).
   The catalog version goes up by itself when the content changes. A template needing a newer app sets minSchema; older apps skip it.
 
 ## Sound FX (online library)
-* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
-* 128 real CC0 recordings (ids ol_*) in the app's 8 categories, on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice.
-* Licences and provenance: sounds/LICENSES.md. Pipeline: tools/sounds/ (curate.py -> pick.py -> process2.py QA -> simcheck.py duplicate check -> publish.py). curate.py reads the Freesound key from the app project's local.properties and never prints it.
+* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes; now 2) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
+* 305 real CC0 recordings (ids ol_*) in 12 categories, on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice. Batch 1-2 = 128 sounds in 8 categories; batch 3 (2026-12-14) = +177 and 4 new categories: impact, game, magic, animals. Apps older than batch 3 skip entries whose category they do not know (they keep working, they just do not list those sounds).
+* Licences and provenance: sounds/LICENSES.md. Used Freesound IDs / uploaders / packs: tools/sounds/used.json (the no-repeat ledger).
+
+### Sound FX weekly batch (tools/sfx_batch.py)
+One command per stage, state in /workspace/sfx-work/batchNNN (SFX_WORK), Freesound key read from the app project's local.properties (SFX_APP_REPO) inside the script only: sent as an Authorization header, never printed, logged or written.
+1. Write tools/sounds/batches/batchNNN.py: slots (final name, category, "alt query|alt query", min s, max s, electronic_ok). New categories also need Sfx.kt CATEGORIES, SfxPanel.catLabel and strings.xml in the app.
+2. python3 tools/sfx_batch.py ledger            rebuild used.json from the app index + the published catalog.
+3. python3 tools/sfx_batch.py curate NNN        Freesound search (CC0, rated >= 4.0 with >= 3 votes, forbidden uploaders / sources / synthetic words filtered).
+4. python3 tools/sfx_batch.py pick NNN --propose   proposals (title must name the thing; uploader, pack and used-ID caps). A HUMAN reads title / tags / description and writes tools/sounds/batches/batchNNN_review.json: {slot: {id, name, cat, title}} (+ "_dropped": [slots]). Names must say what you hear (a "Donkey Bray" that is a sneeze becomes "Donkey Sneeze"); imitations, AI voices, gore and mislabelled files are dropped.
+5. python3 tools/sfx_batch.py pick NNN && screen NNN   locks the reviewed IDs (caps re-checked) and re-reads each full Freesound description for forbidden sources / AI / extra restrictions.
+6. python3 tools/sfx_batch.py process NNN       previews -> trim -> -16 LUFS max-momentary (ambience -20 LUFS, 6 s) with <= 6 dB look-ahead limiting -> AAC 96 kbps mono; refused: clipped source, near-pure tone, mostly silent, too quiet (< -23 LUFS after limiting), wrong duration, true peak > -1 dBTP.
+7. python3 tools/sfx_batch.py check NNN         must print PROBLEMS: 0. Names (unique, no numbers, no near-identical), provenance caps, peak / loudness / duration re-measured from the encoded files, and every new sound compared with ALL sounds (sha256 + spectrum + loudness-envelope + duration).
+8. python3 tools/sfx_batch.py publish NNN       re-runs check, copies audio, extends catalog.json (version + 1), LICENSES.md, used.json, qa_batchNNN.json.
+9. python3 tools/sfx_batch.py reel NNN          75 s preview reel + order list. Then copy the catalog into the app's test resources (app/src/test/resources/sfx/online_catalog.json) and run the app unit tests.
+Rules a batch must keep: CC0 only; no Pixabay / BBC / Zapsplat / Sonniss / Mixkit; no AI-generated content; every Freesound ID used once ever; <= 3 sounds per uploader over the whole library, 2 per category, 2 per batch; <= 1 per Freesound pack per category.
 
 ## Renderer 6
 Glass cracks (prop kind cracks), cube faces / lit edge bevels (prop kind cube) and glass piece rims (piece.rim). Apps with RENDERER < 6 skip those catalog entries and keep their bundled copy.
