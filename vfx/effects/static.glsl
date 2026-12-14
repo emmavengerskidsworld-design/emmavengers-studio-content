@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float n = hash(floor(u * R / max(1., min(R.x, R.y) / 360.)) + floor(t * 30.)); float roll = smoothstep(.0, .1, abs(fract(u.y + t * .6) - .5)); vec3 b = mix(unpm(c), vec3(n) * roll, A * .55); return vec4(b * c.a, c.a); }

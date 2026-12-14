@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float e = exp(-t * 6.) * A; vec2 d = (u - .5) * .04 * e; vec4 c = src(u); float r = src(u + d).r, b = src(u - d).b; float z = 1. + .08 * e; vec4 m = src((u - .5) / z + .5); return vec4(r, m.g, b, c.a); }

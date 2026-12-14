@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float z = 1. + .25 * A * clamp(t / max(D, .1), 0., 1.); return src((u - .5) / z + .5); }

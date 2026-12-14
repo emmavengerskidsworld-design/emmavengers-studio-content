@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec3 col = hsv(vec3(fract(u.x * .6 + u.y * .3 - t * .25), .7, 1.)); vec3 b = unpm(c);
+    vec3 r = mix(b, b * .6 + col * .55 * (.4 + lum(b)), A * .8); return vec4(r * c.a, c.a); }

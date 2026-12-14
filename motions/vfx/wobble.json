@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ vec2 o = vec2(sin(u.y * 10. + t * 4.), cos(u.x * 10. + t * 3.)) * .01 * A; return src(u + o); }","format":1,"fxRenderer":1,"id":"wobble","kind":"video","name":"Wobble","params":[],"rev":1}

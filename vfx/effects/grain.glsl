@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float n = hash(floor(u * R / max(1., min(R.x, R.y) / 540.)) + floor(t * 24.) * 1.37) - .5; vec3 b = unpm(c); b += n * .22 * A * (1. - abs(lum(b) - .5)); return vec4(clamp(b, 0., 1.) * c.a, c.a); }

@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u), b = blurD(u, .03); vec3 g = max(unpm(b) - .45, 0.) * b.a; return addl(c, g * 1.6 * A); }

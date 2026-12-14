@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec3 b = unpm(c); float n = 90.; vec2 q = rot(.6) * (u * ASP) * n; vec2 f = fract(q) - .5; float l = lum(b);
+    float dot_ = smoothstep(.05, -.05, length(f) - .55 * sqrt(1. - l)); vec3 r = mix(b * 1.1, b * .25, dot_); return vec4(mix(b, clamp(r, 0., 1.), A) * c.a, c.a); }

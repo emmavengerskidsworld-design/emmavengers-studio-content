@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float f = exp(-t * 6.) + exp(-max(D - t, 0.) * 6.) * .0; vec3 b = unpm(c); return vec4(mix(b, vec3(1.), clamp(f * A * 1.2, 0., 1.)) * c.a, c.a); }

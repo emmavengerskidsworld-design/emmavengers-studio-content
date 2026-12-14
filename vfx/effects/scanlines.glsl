@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float s = .5 + .5 * sin(u.y * min(R.x, R.y) * .9 * PI); return vec4(c.rgb * (1. - .35 * A * s), c.a); }

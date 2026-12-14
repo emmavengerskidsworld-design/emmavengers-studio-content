@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec3 b = unpm(c); float n = mix(16., 3., A); return vec4(floor(b * n + .5) / n * c.a, c.a); }

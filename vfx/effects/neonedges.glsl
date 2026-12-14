@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec2 px = 1.5 / R * max(1., min(R.x, R.y) / 720.); float e = length(vec2(lum(src(u + vec2(px.x, 0.)).rgb) - lum(src(u - vec2(px.x, 0.)).rgb), lum(src(u + vec2(0., px.y)).rgb) - lum(src(u - vec2(0., px.y)).rgb))) * 4.;
+    vec3 col = hsv(vec3(fract(u.x * .5 + u.y * .5 + t * .2), .8, 1.)) * clamp(e, 0., 1.) * 1.5; vec3 r = mix(unpm(c), unpm(c) * .15 + col, A); return vec4(clamp(r, 0., 1.) * c.a, c.a); }

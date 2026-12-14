@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float z = 1. + .12 * A * pow(.5 + .5 * sin(t * PI * 2. * .9), 2.); return src((u - .5) / z + .5); }

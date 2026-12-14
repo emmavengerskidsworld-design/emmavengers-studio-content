@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float on = step(.5, fract(t * 6.)); vec3 b = unpm(c); b = mix(b, mix(vec3(1.), b * .3, on), A * .85); return vec4(b * c.a, c.a); }

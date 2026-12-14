@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec2 o = (vec2(noise(vec2(t * 18., S)), noise(vec2(S, t * 18.))) - .5) * .05 * A; return src((u - .5) / (1. + .06 * A) + .5 + o); }

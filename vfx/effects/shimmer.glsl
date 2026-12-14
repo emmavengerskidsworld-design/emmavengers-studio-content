@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float ph = fract(t / 1.6); float x = (u.x + u.y * .5) - (ph * 2.4 - .6);
+    float b = exp(-x * x * 120.) + .4 * exp(-x * x * 20.); return addl(c, vec3(1., .97, .85) * b * .55 * A * c.a); }

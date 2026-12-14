@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ float e = exp(-t * 5.); vec2 o = (vec2(noise(vec2(t * 26., S)), noise(vec2(S + 5., t * 26.))) - .5) * .09 * A * e; return src((u - .5) / (1. + .1 * A * e) + .5 + o); }","format":1,"fxRenderer":1,"id":"beatshake","kind":"video","name":"Hit shake (beat)","params":[],"rev":1}

@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u), b = blurD(u, .04); vec3 x = unpm(c), y = unpm(b); vec3 sl = 1. - (1. - x) * (1. - y * .85); vec3 r = mix(x, sl * vec3(1.02, .98, 1.04) + .03, A * .9); return vec4(clamp(r, 0., 1.) * c.a, c.a); }

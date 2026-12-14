@@ -1,0 +1,4 @@
+vec4 fx(vec2 u){ vec2 uu = u + vec2(0., (hash1(floor(t * 12.) + S) - .5) * .004 * A); vec4 c = src(uu); vec3 b = unpm(c); float l = lum(b);
+    vec3 sep = vec3(l) * vec3(1.07, .93, .72) + .03; float fl = .92 + .08 * hash1(floor(t * 12.)); vec2 q = (u - .5) * ASP / max(ASP.x, ASP.y); float vg = 1. - smoothstep(.3, .95, length(q) * 1.25);
+    float scr = smoothstep(.003, .0, abs(u.x - hash1(floor(t * 6.) + 1.))) * step(.5, hash1(floor(t * 6.) + 2.)); float dust = step(.997, hash(floor(u * R / 3.) + floor(t * 12.)));
+    vec3 r = mix(b, sep * fl * vg, A); r = mix(r, vec3(.95), (scr * .5 + dust * .6) * A); r += (hash(u * R + floor(t * 24.)) - .5) * .08 * A; return vec4(clamp(r, 0., 1.) * c.a, c.a); }

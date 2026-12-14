@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ float z = 1. + .25 * A * clamp(t / max(D, .1), 0., 1.); return src((u - .5) / z + .5); }","format":1,"fxRenderer":1,"id":"slowzoom","kind":"video","name":"Slow zoom","params":[],"rev":1}

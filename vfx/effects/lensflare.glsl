@@ -1,0 +1,3 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec2 lp = vec2(.75 + .1 * sin(t * .5), .8); vec2 p = (u - lp) * ASP, ax = (vec2(.5) - lp) * ASP; vec3 s = vec3(1., .9, .7) * exp(-dot(p, p) * 30.) * 1.2;
+    for (int i = 1; i < 6; i++){ float fi = float(i); vec2 g = p - ax * fi * .45; float r = .03 + .025 * fi; s += hsv(vec3(fi * .17, .5, 1.)) * smoothstep(r, r * .7, length(g)) * .18; }
+    s += vec3(1., .85, .6) * exp(-abs(p.y) * 120.) * exp(-abs(p.x) * 3.) * .5; return addl(c, s * A); }

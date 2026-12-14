@@ -1,0 +1,1661 @@
+{
+ "about": "Video effects of the Effects track. Edit this file + vfx/effects/<id>.glsl, then python3 tools/generate.py && python3 tools/validate.py (see README).",
+ "fxRenderer": 2,
+ "headRenderer": 1,
+ "categories": [
+  [
+   "magic",
+   "Magic"
+  ],
+  [
+   "party",
+   "Party"
+  ],
+  [
+   "weather",
+   "Weather"
+  ],
+  [
+   "light",
+   "Light"
+  ],
+  [
+   "retro",
+   "Retro"
+  ],
+  [
+   "motion",
+   "Motion"
+  ],
+  [
+   "distort",
+   "Distort"
+  ],
+  [
+   "mirror",
+   "Mirror"
+  ],
+  [
+   "art",
+   "Art"
+  ]
+ ],
+ "effects": [
+  {
+   "id": "sparkle",
+   "name": "Sparkle",
+   "cat": "magic",
+   "tags": [
+    "sparkles",
+    "shine",
+    "magic",
+    "glitter",
+    "stars"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 9
+  },
+  {
+   "id": "glitter",
+   "name": "Glitter",
+   "cat": "magic",
+   "tags": [
+    "sparkles",
+    "shiny",
+    "magic",
+    "princess"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "magicdust",
+   "name": "Magic dust",
+   "cat": "magic",
+   "tags": [
+    "fairy",
+    "dust",
+    "magic",
+    "sparkles",
+    "wand"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "twinkle",
+   "name": "Twinkle stars",
+   "cat": "magic",
+   "tags": [
+    "stars",
+    "night",
+    "twinkle",
+    "magic"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "bokeh",
+   "name": "Bokeh",
+   "cat": "magic",
+   "tags": [
+    "lights",
+    "blur",
+    "circles",
+    "dreamy"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 10
+  },
+  {
+   "id": "fireflies",
+   "name": "Fireflies",
+   "cat": "magic",
+   "tags": [
+    "glow",
+    "night",
+    "bugs",
+    "lights",
+    "forest"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "shimmer",
+   "name": "Shimmer sweep",
+   "cat": "magic",
+   "tags": [
+    "sweep",
+    "shine",
+    "gleam",
+    "light"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 8
+  },
+  {
+   "id": "halo",
+   "name": "Halo rays",
+   "cat": "magic",
+   "tags": [
+    "rays",
+    "light",
+    "angel",
+    "glow"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 11
+  },
+  {
+   "id": "confetti",
+   "name": "Confetti",
+   "cat": "party",
+   "tags": [
+    "party",
+    "celebrate",
+    "birthday",
+    "colourful"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "bubbles",
+   "name": "Bubbles",
+   "cat": "party",
+   "tags": [
+    "bubbles",
+    "water",
+    "soap",
+    "float"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "hearts",
+   "name": "Floating hearts",
+   "cat": "party",
+   "tags": [
+    "love",
+    "hearts",
+    "cute",
+    "valentine"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks",
+   "cat": "party",
+   "tags": [
+    "celebrate",
+    "new year",
+    "night",
+    "sparks"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "rainbow",
+   "name": "Rainbow glow",
+   "cat": "party",
+   "tags": [
+    "rainbow",
+    "colours",
+    "glow",
+    "happy"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "disco",
+   "name": "Disco lights",
+   "cat": "party",
+   "tags": [
+    "dance",
+    "party",
+    "lights",
+    "club"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "starrain",
+   "name": "Star shower",
+   "cat": "party",
+   "tags": [
+    "stars",
+    "shower",
+    "falling",
+    "magic"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "balloons",
+   "name": "Balloons",
+   "cat": "party",
+   "tags": [
+    "party",
+    "birthday",
+    "balloons",
+    "float"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "snow",
+   "name": "Snow",
+   "cat": "weather",
+   "tags": [
+    "winter",
+    "snowflakes",
+    "cold",
+    "christmas"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "cat": "weather",
+   "tags": [
+    "rain",
+    "weather",
+    "drops",
+    "storm"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "leaves",
+   "name": "Falling leaves",
+   "cat": "weather",
+   "tags": [
+    "autumn",
+    "fall",
+    "leaves",
+    "nature"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "fog",
+   "name": "Fog",
+   "cat": "weather",
+   "tags": [
+    "mist",
+    "smoke",
+    "mystery",
+    "haze"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 12
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "cat": "weather",
+   "tags": [
+    "storm",
+    "thunder",
+    "flash",
+    "weather"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "sunbeams",
+   "name": "Sunbeams",
+   "cat": "weather",
+   "tags": [
+    "sun",
+    "rays",
+    "light",
+    "morning"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 6
+  },
+  {
+   "id": "glow",
+   "name": "Glow",
+   "cat": "light",
+   "tags": [
+    "soft",
+    "light",
+    "shine",
+    "warm"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 1
+  },
+  {
+   "id": "bloom",
+   "name": "Bloom",
+   "cat": "light",
+   "tags": [
+    "glow",
+    "bright",
+    "soft",
+    "dreamy"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 2
+  },
+  {
+   "id": "lightleak",
+   "name": "Light leak",
+   "cat": "light",
+   "tags": [
+    "film",
+    "warm",
+    "leak",
+    "vintage"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 4
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "cat": "light",
+   "tags": [
+    "white",
+    "flash",
+    "bright",
+    "cut"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 7
+  },
+  {
+   "id": "strobe",
+   "name": "Strobe",
+   "cat": "light",
+   "tags": [
+    "flash",
+    "blink",
+    "party",
+    "beat"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "vignettepulse",
+   "name": "Vignette pulse",
+   "cat": "light",
+   "tags": [
+    "vignette",
+    "dark edges",
+    "pulse",
+    "focus"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 13
+  },
+  {
+   "id": "dreamy",
+   "name": "Dreamy",
+   "cat": "light",
+   "tags": [
+    "soft",
+    "dream",
+    "blur",
+    "fantasy"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 3
+  },
+  {
+   "id": "lensflare",
+   "name": "Lens flare",
+   "cat": "light",
+   "tags": [
+    "sun",
+    "lens",
+    "flare",
+    "cinematic"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 5
+  },
+  {
+   "id": "grain",
+   "name": "Film grain",
+   "cat": "retro",
+   "tags": [
+    "film",
+    "noise",
+    "vintage",
+    "texture"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 14
+  },
+  {
+   "id": "vhs",
+   "name": "VHS",
+   "cat": "retro",
+   "tags": [
+    "tape",
+    "retro",
+    "video",
+    "80s"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 16
+  },
+  {
+   "id": "oldfilm",
+   "name": "Old film",
+   "cat": "retro",
+   "tags": [
+    "old",
+    "sepia",
+    "film",
+    "vintage",
+    "scratches"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 15
+  },
+  {
+   "id": "scanlines",
+   "name": "Scanlines",
+   "cat": "retro",
+   "tags": [
+    "lines",
+    "tv",
+    "retro",
+    "screen"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 17
+  },
+  {
+   "id": "glitch",
+   "name": "Glitch",
+   "cat": "retro",
+   "tags": [
+    "glitch",
+    "digital",
+    "error",
+    "broken"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 19
+  },
+  {
+   "id": "rgbsplit",
+   "name": "RGB split",
+   "cat": "retro",
+   "tags": [
+    "rgb",
+    "colour split",
+    "chromatic",
+    "glitch"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 20
+  },
+  {
+   "id": "crt",
+   "name": "Old TV",
+   "cat": "retro",
+   "tags": [
+    "old tv",
+    "screen",
+    "curved",
+    "retro"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 18
+  },
+  {
+   "id": "static",
+   "name": "TV static",
+   "cat": "retro",
+   "tags": [
+    "noise",
+    "tv",
+    "snow",
+    "signal"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "shake",
+   "name": "Shake",
+   "cat": "motion",
+   "tags": [
+    "shake",
+    "camera",
+    "wobble",
+    "action"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 21
+  },
+  {
+   "id": "earthquake",
+   "name": "Earthquake",
+   "cat": "motion",
+   "tags": [
+    "quake",
+    "shake",
+    "rumble",
+    "action"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "zoompulse",
+   "name": "Zoom pulse",
+   "cat": "motion",
+   "tags": [
+    "zoom",
+    "pulse",
+    "beat",
+    "bounce"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 22
+  },
+  {
+   "id": "heartbeat",
+   "name": "Heartbeat zoom",
+   "cat": "motion",
+   "tags": [
+    "heart",
+    "pulse",
+    "zoom",
+    "beat"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "motionblur",
+   "name": "Motion blur",
+   "cat": "motion",
+   "tags": [
+    "speed",
+    "blur",
+    "fast",
+    "action"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 24
+  },
+  {
+   "id": "lensblur",
+   "name": "Lens blur",
+   "cat": "motion",
+   "tags": [
+    "blur",
+    "focus",
+    "soft",
+    "background"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 26
+  },
+  {
+   "id": "zoomblur",
+   "name": "Zoom blur",
+   "cat": "motion",
+   "tags": [
+    "zoom",
+    "speed",
+    "blur",
+    "warp"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 25
+  },
+  {
+   "id": "swingcam",
+   "name": "Swing",
+   "cat": "motion",
+   "tags": [
+    "swing",
+    "sway",
+    "camera",
+    "rock"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 27
+  },
+  {
+   "id": "beatpunch",
+   "name": "Zoom punch (beat)",
+   "cat": "motion",
+   "tags": [
+    "zoom",
+    "punch",
+    "beat",
+    "music"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 28
+  },
+  {
+   "id": "beatshake",
+   "name": "Hit shake (beat)",
+   "cat": "motion",
+   "tags": [
+    "hit",
+    "shake",
+    "beat",
+    "music"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "beatrgb",
+   "name": "RGB hit (beat)",
+   "cat": "motion",
+   "tags": [
+    "rgb",
+    "hit",
+    "beat",
+    "music"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "slowzoom",
+   "name": "Slow zoom",
+   "cat": "motion",
+   "tags": [
+    "zoom",
+    "slow",
+    "ken burns",
+    "cinematic"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 23
+  },
+  {
+   "id": "wobble",
+   "name": "Wobble",
+   "cat": "motion",
+   "tags": [
+    "wobble",
+    "jelly",
+    "wiggle",
+    "funny"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "heatwave",
+   "name": "Heat wave",
+   "cat": "distort",
+   "tags": [
+    "heat",
+    "haze",
+    "wavy",
+    "desert"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 29
+  },
+  {
+   "id": "underwater",
+   "name": "Underwater",
+   "cat": "distort",
+   "tags": [
+    "water",
+    "sea",
+    "ocean",
+    "waves"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "ripple",
+   "name": "Ripple",
+   "cat": "distort",
+   "tags": [
+    "ripple",
+    "water",
+    "waves",
+    "drop"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 30
+  },
+  {
+   "id": "swirl",
+   "name": "Swirl",
+   "cat": "distort",
+   "tags": [
+    "swirl",
+    "twist",
+    "spin",
+    "hypnotic"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "fisheye",
+   "name": "Fisheye",
+   "cat": "distort",
+   "tags": [
+    "fisheye",
+    "lens",
+    "bulge",
+    "funny"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "bulge",
+   "name": "Bulge pulse",
+   "cat": "distort",
+   "tags": [
+    "bulge",
+    "pulse",
+    "funny",
+    "pop"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror",
+   "cat": "mirror",
+   "tags": [
+    "mirror",
+    "symmetry",
+    "reflection",
+    "twin"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 31
+  },
+  {
+   "id": "mirror4",
+   "name": "Mirror ×4",
+   "cat": "mirror",
+   "tags": [
+    "mirror",
+    "four",
+    "symmetry",
+    "pattern"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "kaleidoscope",
+   "name": "Kaleidoscope",
+   "cat": "mirror",
+   "tags": [
+    "kaleidoscope",
+    "pattern",
+    "colourful",
+    "magic"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 32
+  },
+  {
+   "id": "mirrorv",
+   "name": "Mirror top",
+   "cat": "mirror",
+   "tags": [
+    "mirror",
+    "top",
+    "reflection",
+    "symmetry"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "mirrorr",
+   "name": "Mirror right",
+   "cat": "mirror",
+   "tags": [
+    "mirror",
+    "right",
+    "reflection",
+    "symmetry"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "mirrorb",
+   "name": "Mirror bottom",
+   "cat": "mirror",
+   "tags": [
+    "mirror",
+    "bottom",
+    "reflection",
+    "symmetry"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "kaleido4",
+   "name": "Kaleido 4",
+   "cat": "mirror",
+   "tags": [
+    "kaleidoscope",
+    "pattern",
+    "four"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "kaleido8",
+   "name": "Kaleido 8",
+   "cat": "mirror",
+   "tags": [
+    "kaleidoscope",
+    "pattern",
+    "eight"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "kaleido12",
+   "name": "Kaleido 12",
+   "cat": "mirror",
+   "tags": [
+    "kaleidoscope",
+    "pattern",
+    "twelve"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "kaleidospin",
+   "name": "Kaleido spin",
+   "cat": "mirror",
+   "tags": [
+    "kaleidoscope",
+    "spin",
+    "pattern",
+    "hypnotic"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "tile4",
+   "name": "Tiles 2×2",
+   "cat": "mirror",
+   "tags": [
+    "tiles",
+    "grid",
+    "copies",
+    "four"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "tile9",
+   "name": "Tiles 3×3",
+   "cat": "mirror",
+   "tags": [
+    "tiles",
+    "grid",
+    "copies",
+    "nine"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "mirrortile",
+   "name": "Mirror tiles",
+   "cat": "mirror",
+   "tags": [
+    "tiles",
+    "mirror",
+    "pattern",
+    "grid"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "pixel",
+   "name": "Pixel",
+   "cat": "distort",
+   "tags": [
+    "pixel",
+    "8-bit",
+    "game",
+    "blocks",
+    "mosaic"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "cartoon",
+   "name": "Cartoon",
+   "cat": "art",
+   "tags": [
+    "cartoon",
+    "comic",
+    "toon",
+    "drawing"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "posterize",
+   "name": "Posterize",
+   "cat": "art",
+   "tags": [
+    "poster",
+    "pop art",
+    "flat colours",
+    "comic"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 34
+  },
+  {
+   "id": "edges",
+   "name": "Edge outline",
+   "cat": "art",
+   "tags": [
+    "outline",
+    "lines",
+    "drawing",
+    "sketch"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "halftone",
+   "name": "Comic dots",
+   "cat": "art",
+   "tags": [
+    "comic",
+    "dots",
+    "pop art",
+    "print"
+   ],
+   "kids": true,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": [],
+   "trending": 33
+  },
+  {
+   "id": "sketch",
+   "name": "Pencil sketch",
+   "cat": "art",
+   "tags": [
+    "pencil",
+    "drawing",
+    "sketch",
+    "black and white"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "neonedges",
+   "name": "Neon edges",
+   "cat": "art",
+   "tags": [
+    "neon",
+    "glow",
+    "outline",
+    "night"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "emboss",
+   "name": "Emboss",
+   "cat": "art",
+   "tags": [
+    "emboss",
+    "stone",
+    "relief",
+    "metal"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  },
+  {
+   "id": "thermal",
+   "name": "Heat vision",
+   "cat": "art",
+   "tags": [
+    "heat",
+    "thermal",
+    "infrared",
+    "predator"
+   ],
+   "kids": false,
+   "core": true,
+   "legacy": true,
+   "added": "2026-12-14",
+   "rev": 1,
+   "fxRenderer": 1,
+   "kind": "video",
+   "needs": [],
+   "params": []
+  }
+ ]
+}

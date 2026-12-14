@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ float z = 1. + .2 * A * exp(-t * 7.); return src((u - .5) / z + .5); }","format":1,"fxRenderer":1,"id":"beatpunch","kind":"video","name":"Zoom punch (beat)","params":[],"rev":1}

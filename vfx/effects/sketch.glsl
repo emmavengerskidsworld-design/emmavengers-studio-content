@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec2 px = 1.5 / R; float l = lum(unpm(c)); float bl = lum(unpm(blurD(u, .01)));
+    float s = clamp(l / max(bl, .01), 0., 1.); s = pow(s, 3.); float hat = .92 + .08 * sin((u.x + u.y) * R.y * .7); vec3 r = vec3(s * hat) * vec3(1., .98, .94); return vec4(mix(unpm(c), r, A) * c.a, c.a); }

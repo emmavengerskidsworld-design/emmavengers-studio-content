@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ vec2 o = (vec2(noise(vec2(t * 30., S)), noise(vec2(S + 3., t * 30.))) - .5) * .12 * A; float r = (noise(vec2(t * 20., 9.)) - .5) * .06 * A; vec2 p = rot(r) * (u - .5); return src(p / (1. + .14 * A) + .5 + o); }","format":1,"fxRenderer":1,"id":"earthquake","kind":"video","name":"Earthquake","params":[],"rev":1}

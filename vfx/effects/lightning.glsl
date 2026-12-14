@@ -1,0 +1,3 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float k = floor(t / 1.3), ph = fract(t / 1.3); float fl = (exp(-ph * 30.) + .6 * exp(-abs(ph - .12) * 40.)) * step(.2, hash1(k + S));
+    float x = .3 + .4 * hash1(k * 3. + S); float bolt = 0.; float px = x; for (int i = 0; i < 10; i++){ float y0 = 1. - float(i) * .1; float nx = px + (hash1(k * 11. + float(i)) - .5) * .12; if (u.y < y0 && u.y > y0 - .1){ float xx = mix(px, nx, (y0 - u.y) / .1); bolt = max(bolt, smoothstep(.006, .0, abs(u.x - xx))); } px = nx; }
+    vec3 b = unpm(c) * (1. - .3 * A) + vec3(.7, .75, 1.) * fl * .7 * A; return addl(vec4(b * c.a, c.a), vec3(.85, .9, 1.) * bolt * fl * 2. * A); }

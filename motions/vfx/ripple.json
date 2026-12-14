@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ vec2 p = (u - .5) * ASP; float d = length(p); vec2 o = normalize(p + 1e-5) * sin(d * 40. - t * 6.) * .008 * A * smoothstep(1., .0, d); return src(u + o / ASP); }","format":1,"fxRenderer":1,"id":"ripple","kind":"video","name":"Ripple","params":[],"rev":1}

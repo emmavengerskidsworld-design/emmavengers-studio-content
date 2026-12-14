@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float a = sin(t * 2.2) * .07 * A; vec2 p = rot(a) * ((u - .5) * ASP) / ASP; return src(p / (1. + .1 * A) + .5); }

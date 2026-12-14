@@ -1,0 +1,3 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec3 b = unpm(blurD(u, .006)); b = floor(b * 6. + .5) / 6.; vec2 px = 1.5 / R;
+    float e = length(vec2(lum(src(u + vec2(px.x, 0.)).rgb) - lum(src(u - vec2(px.x, 0.)).rgb), lum(src(u + vec2(0., px.y)).rgb) - lum(src(u - vec2(0., px.y)).rgb)));
+    b = mix(b, vec3(.05), smoothstep(.12, .3, e)); b = mix(vec3(lum(b)), b, 1.3); return vec4(mix(unpm(c), clamp(b, 0., 1.), A) * c.a, c.a); }

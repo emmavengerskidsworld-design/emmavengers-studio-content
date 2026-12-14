@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ return mix(src(u), src(KAL(u, 8.)), step(.001, A)); }","format":1,"fxRenderer":1,"id":"kaleido8","kind":"video","name":"Kaleido 8","params":[],"rev":1}

@@ -133,6 +133,8 @@ fxp_ = [json.loads(open(os.path.join(R, e["file"]), "rb").read()) for e in cat["
 fp, fclose = fx_distinct.check(fxp_)
 for x in fp: bad(x)
 print(f"effects: {len(fxp_)} checked for distinctness ({len(fp)} too similar); run tools/fx_distinct.py --report for the closest pairs")
+import vfx_lint
+for x in vfx_lint.check(): bad(x)
 print(f"{len(cat['motions'])} presets checked, {len(errs)} problems")
 for x in errs: print(" -", x)
 sys.exit(1 if errs else 0)

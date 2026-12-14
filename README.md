@@ -5,6 +5,7 @@ Online content for the Emmavengers Studio Android app, served free by GitHub Pag
 * Motion catalog: https://emmavengerskidsworld-design.github.io/emmavengers-studio-content/motions/catalog.json
 * Motion presets: `motions/presets/<id>.json` (format 1, see `motions/schema.json`)
 * Transitions: `motions/transitions/<id>.json` (kind "transition", listed under `transitions` in the same catalog)
+* Video effects (the Effects track): `motions/vfx/<id>.json`, listed under `videoEffects` in the same catalog (see "Video effects" below)
 * `app-bundle/builtin.json`: the small offline set the app ships inside the APK (generated; copied into the app project by the app build notes)
 
 All motions here are original work made for Emmanuel's Emmavengers Studio.
@@ -98,3 +99,27 @@ Write them with t2(...) in generate.py (the generator sets renderer itself: 2 wh
 * new channels: sweep (gleam band across A, colour sweepColor), kx (skew), gray (desaturate), pixel (mosaic).
 * Geometry lives in tools/trans_geom.py and the app's TransGeom.kt; tools/trans_golden.py writes the parity golden the app's TransV2Test checks.
   tools/trans_render.py draws previews and fails validate.py when a transition of the newest batch looks like any other.
+
+## Video effects (the Effects track, Effects 2.0)
+Whole-frame GLSL effects drawn over the finished video (the purple Effects track). Sources live in `vfx/`:
+* `vfx/effects/<id>.glsl`: one effect body defining `vec4 fx(vec2 u)` (plus helpers). It reads the picture with `src(uv)` and may use the
+  head library (`vfx/head/r1.glsl`: hash, noise, fbm, hsv, blurD, blurDir, glint, cell, over, addl...), the inputs `t` (seconds), `A` (amount 0..1),
+  `D` (layer length), `S` (seed), `R` (size), `ASP` and, with `fxRenderer: 2`, `uP` (p0..p3 controls), `fxColor(own)`, `fxMask(uv)`, `fxDepth(uv)`.
+* `vfx/library.json`: name, category, tags (search), kids, trending rank, core (bundled in the APK), legacy (one of the original 79), rev, fxRenderer,
+  kind (video | body | photo), needs (mask | pose | depth), params (`{key: p0..p3, label, min, max, default}`), optional measured cost (L/M/H).
+* `vfx/revs.lock.json` (generated): the body checksum of each rev. **Changing a shader needs a higher `rev`** (generate.py refuses otherwise):
+  phones then replace their copy of that effect (built-ins too, keeping the APK copy as fallback).
+
+`python3 tools/generate.py` publishes `motions/vfx/<id>.json` (sha256 + bytes in `catalog.json` `videoEffects`, categories in
+`videoEffectCategories`) and `app-bundle/vfx.json` (the core set; `tools/sync_app.py` copies it to the app's `assets/fx/effects.json`).
+`python3 tools/validate.py` runs `tools/vfx_lint.py` (`--report` lists the closest pairs):
+* static safety rules (`tools/vfx.py`; the app re-checks the same rules in `VfxGuard.kt` before compiling a download): no `#` lines, no own
+  uniforms / varyings / samplers, no direct `texture2D` (use `src()`), no `main`, `discard`, `while`; loops only `for (int i = A; i < B; i++)`
+  with number bounds (max 64 runs, 256 nested), about 160 texture reads per pixel at most, 8 KB per body
+* compiles headless as GLSL ES 1.00 (the renderer-2 program, and the v0.7.8 program for fxRenderer 1), draws the same pixels twice, no black frame,
+  changes the picture; **a new effect must not look like any other** (distance 0.035, relative to how much the effects change the picture)
+* the published files, catalog entries and app bundle match.
+
+Each entry carries `fxRenderer` (the effects renderer it needs): older apps skip newer entries, and apps before Effects 2.0 ignore the
+whole section (schema stays 1). The app pins an online effect only after the SHA-256, its own shader guard and a compile test on the phone pass.
+`tools/shader/vfx_contract.json` is the app's renderer-2 shader contract (copied from the app by generate.py; the app's VfxCatalogTest checks it).

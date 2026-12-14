@@ -1,0 +1,3 @@
+vec4 fx(vec2 u){ float k = floor(t * 10.); float on = step(.45, hash1(k + S)); float band = step(.7, hash(vec2(floor(u.y * 18.), k)));
+    vec2 uu = u + vec2((hash(vec2(floor(u.y * 18.), k + 1.)) - .5) * .12 * band * on * A, 0.); float s = .012 * A * (.3 + on);
+    vec4 r = src(uu + vec2(s, 0.)), g = src(uu), b = src(uu - vec2(s, 0.)); vec3 col = vec3(r.r, g.g, b.b); col = mix(col, 1. - col, band * on * step(.85, hash1(k * 3.)) * A); return vec4(col, max(g.a, max(r.a, b.a))); }

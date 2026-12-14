@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ return blurDir(u, vec2(.06 * A, 0.)); }

@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec4 c = src(u); float f = fbm(u * ASP * 2.5 + vec2(t * .08, t * .03)) * .8 + fbm(u * ASP * 6. - vec2(t * .12, 0.)) * .3;
+    f *= .5 + .7 * (1. - u.y); return over(c, vec3(.92, .94, .97), clamp(f, 0., 1.) * .75 * A); }

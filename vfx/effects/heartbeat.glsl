@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float x = fract(t * 1.1); float b = exp(-pow((x - .1) / .05, 2.)) + .6 * exp(-pow((x - .3) / .06, 2.)); float z = 1. + .1 * A * b; return src((u - .5) / z + .5); }

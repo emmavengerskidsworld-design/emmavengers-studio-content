@@ -1,0 +1,4 @@
+vec4 fx(vec2 u){ float j = (noise(vec2(u.y * 40., t * 8.)) - .5) * .006 * A + step(.985, hash(vec2(floor(u.y * 60.), floor(t * 12.)))) * .02 * A; vec2 uu = u + vec2(j, 0.);
+    float sh = .004 * A; vec4 r = src(uu + vec2(sh, 0.)), g = src(uu), b = src(uu - vec2(sh, 0.)); vec3 col = vec3(r.r, g.g, b.b);
+    col *= .92 + .08 * sin(u.y * R.y * 1.2); col = mix(col, vec3(lum(col)) * vec3(1.05, 1., .9), .25 * A); col += (hash(u * R + t) - .5) * .06 * A;
+    float bar = smoothstep(.0, .04, abs(fract(u.y - t * .15) - .5) - .45) ; col *= 1. - (1. - bar) * .15 * A; return vec4(clamp(col, 0., 1.), g.a); }

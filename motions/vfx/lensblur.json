@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ return blurD(u, .035 * A); }","format":1,"fxRenderer":1,"id":"lensblur","kind":"video","name":"Lens blur","params":[],"rev":1}

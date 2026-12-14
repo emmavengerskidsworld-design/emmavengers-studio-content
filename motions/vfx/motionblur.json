@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ return blurDir(u, vec2(.06 * A, 0.)); }","format":1,"fxRenderer":1,"id":"motionblur","kind":"video","name":"Motion blur","params":[],"rev":1}

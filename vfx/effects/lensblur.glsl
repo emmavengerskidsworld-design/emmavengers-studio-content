@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ return blurD(u, .035 * A); }

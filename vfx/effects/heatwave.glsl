@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float n = noise(vec2(u.x * 12., u.y * 18. - t * 4.)) - .5; return src(u + vec2(n * .012, n * .008) * A * (1.2 - u.y)); }

@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ return src(abs(u * 2. - 1.) * .5 + .25); }","format":1,"fxRenderer":1,"id":"mirror4","kind":"video","name":"Mirror \u00d74","params":[],"rev":1}

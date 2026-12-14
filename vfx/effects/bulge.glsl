@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec2 p = (u - .5) * ASP; float d = length(p); float k = .35 * A * (.5 + .5 * sin(t * 3.)); vec2 q = p * (1. - k * smoothstep(.6, 0., d)); return src(q / ASP + .5); }

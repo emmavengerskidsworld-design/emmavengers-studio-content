@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec2 o = vec2(sin(u.y * 14. + t * 2.), cos(u.x * 11. + t * 1.6)) * .006 * A; vec4 c = src(u + o); vec3 b = unpm(c);
+    float cau = pow(noise(u * ASP * 9. + vec2(t * .6, t * .4)) * noise(u * ASP * 7. - t * .5), 1.5) * 1.6; b = mix(b, b * vec3(.55, .85, 1.05) + vec3(0., .05, .1) + cau * vec3(.25, .4, .45), A); return vec4(clamp(b, 0., 1.) * c.a, c.a); }

@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec2 m = vec2(u.x, u.y > .5 ? u.y : 1. - u.y);   /* GL v runs bottom -> top */ return mix(src(u), src(m), step(.001, A)); }

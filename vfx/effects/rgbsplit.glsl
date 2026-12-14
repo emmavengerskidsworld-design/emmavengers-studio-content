@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float s = (.006 + .004 * sin(t * 4.)) * A; vec2 d = (u - .5) * s * 2. + vec2(s, 0.); vec4 r = src(u + d), g = src(u), b = src(u - d); return vec4(r.r, g.g, b.b, max(g.a, max(r.a, b.a))); }

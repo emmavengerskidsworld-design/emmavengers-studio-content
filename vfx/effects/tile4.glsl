@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ return mix(src(u), src(fract(u * 2.)), step(.001, A)); }

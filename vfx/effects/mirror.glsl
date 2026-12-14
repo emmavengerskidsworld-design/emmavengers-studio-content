@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec2 m = vec2(u.x < .5 ? u.x : 1. - u.x, u.y); return mix(src(u), src(m), step(.001, A)); }

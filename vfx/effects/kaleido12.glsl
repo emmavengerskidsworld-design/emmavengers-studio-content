@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ return mix(src(u), src(KAL(u, 12.)), step(.001, A)); }

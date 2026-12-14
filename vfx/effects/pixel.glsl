@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ float n = mix(min(R.x, R.y), 24., A); vec2 g = vec2(n) * ASP; return src((floor(u * g) + .5) / g); }

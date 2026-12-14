@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 s = vec4(0.); for (int i = 0; i < 24; i++){ float k = float(i) / 23.; s += src(.5 + (u - .5) * (1. - k * .14 * A)); } return s / 24.; }

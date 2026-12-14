@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec4 c = src(u); vec4 b = blurD(u, .06) * .6 + blurD(u, .02) * .4; vec3 g = max(b.rgb - .55, 0.) * 2.2; return addl(c, g * A); }

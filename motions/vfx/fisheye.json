@@ -1,0 +1,1 @@
+{"body":"vec4 fx(vec2 u){ vec2 p = (u - .5) * 2.; float r = length(p); vec2 q = p * mix(1., .55 + .45 * r * r, A * .9); vec2 uu = q * .5 + .5; float m = step(0., uu.x) * step(uu.x, 1.) * step(0., uu.y) * step(uu.y, 1.); return src(uu) * m; }","format":1,"fxRenderer":1,"id":"fisheye","kind":"video","name":"Fisheye","params":[],"rev":1}

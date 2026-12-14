@@ -1,0 +1,1 @@
+vec4 fx(vec2 u){ vec2 g = u * 3., f = fract(g), k = floor(g); f = mix(f, 1. - f, mod(k, 2.)); return mix(src(u), src(f), step(.001, A)); }

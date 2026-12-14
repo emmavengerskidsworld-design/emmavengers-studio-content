@@ -1,0 +1,2 @@
+vec4 fx(vec2 u){ vec2 p = (u - .5) * ASP; float r = length(p), a = atan(p.y, p.x) + t * .6; float s = 2. * PI / 8.; a = mod(a, s); a = abs(a - s * .5);
+    vec2 q = vec2(cos(a), sin(a)) * r; return mix(src(u), src(clamp(q / ASP + .5, 0., 1.)), step(.001, A)); }
