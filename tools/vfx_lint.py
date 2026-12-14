@@ -73,6 +73,9 @@ def check(report=False):
         d = json.loads(fb)
         if d.get("id") != i or d.get("format") != 1 or d.get("body") != vfx.body(i) or d.get("rev") != ce["rev"] or d.get("fxRenderer") != ce["fxRenderer"]: bad(f"vfx {i}: published file differs (run generate.py)")
         th = ce.get("thumb")
+        if not th: bad(f"vfx {i}: no moving thumbnail (run generate.py)")
+        elif any(th.get(k) != v for k, v in vfx.THUMB.items()) or th["bytes"] > 128 * 1024: bad(f"vfx {i}: thumbnail spec / size")
+        if ce.get("core") and not os.path.exists(os.path.join(HERE, "..", "app-bundle", "vfx-thumbs", i + ".webp")): bad(f"vfx {i}: core effect without APK thumbnail (run generate.py)")
         if th:
             tb = open(os.path.join(R, th["file"]), "rb").read()
             if hashlib.sha256(tb).hexdigest() != th["sha256"] or len(tb) != th["bytes"]: bad(f"vfx {i}: thumbnail sha/bytes mismatch (run generate.py)")

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 24,
+ "version": 25,
  "updated": "2026-12-14",
  "minRenderer": 1,
  "categories": [
@@ -10180,7 +10180,16 @@
    "sha256": "04422ee830e94a6af2a43ee95dfadb7c5ca25bbdeb61a2493f1cbe4d5650dbc2",
    "added": "2026-12-14",
    "core": true,
-   "trending": 9
+   "trending": 9,
+   "thumb": {
+    "file": "vfx-thumbs/sparkle.webp",
+    "bytes": 39262,
+    "sha256": "28b5d2b09b33390e46dd684f32b8c77808725c639a4b108cc332c3c5e1e4f95b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "glitter",
@@ -10203,7 +10212,16 @@
    "bytes": 445,
    "sha256": "fc5ab42cf30cf9150e6e81cb1e06ad04020b14f5b6dd2944d6904473751cf225",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/glitter.webp",
+    "bytes": 37552,
+    "sha256": "ebf1a298b73de1a4f21ae611f64fb4121dec66835572eb961faab371fe9bb0b1",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "magicdust",
@@ -10227,7 +10245,16 @@
    "bytes": 551,
    "sha256": "ccf93579c34f2d0cc28dac3eddf1b36a5190a9f65b93de9d8f477dcbad19ed8b",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/magicdust.webp",
+    "bytes": 44510,
+    "sha256": "2118210a9644634492ad1354194f263857c2d1b839df3e5989aaff0663906f89",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "twinkle",
@@ -10250,7 +10277,16 @@
    "bytes": 538,
    "sha256": "7a600c43ff5c04c1b26208d3456f027be3c038cd1c71e3d08407627a70a141ff",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/twinkle.webp",
+    "bytes": 35782,
+    "sha256": "e23789fc250f5dfed65760adf626dbf36eb155ad12f71b77a460d1cd98e636d4",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "bokeh",
@@ -10274,7 +10310,16 @@
    "sha256": "f49523b0ef3002431cb94dde032689e528148b1d88baba590a5a17df28f9a5ab",
    "added": "2026-12-14",
    "core": true,
-   "trending": 10
+   "trending": 10,
+   "thumb": {
+    "file": "vfx-thumbs/bokeh.webp",
+    "bytes": 39158,
+    "sha256": "47c3e733783e10579418aec6ca14e5f1cecca625e68dbf563cb339b2ecfa9873",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "fireflies",
@@ -10298,7 +10343,16 @@
    "bytes": 487,
    "sha256": "0bc7f4a90bb5e804de16a214a91e85edbaa377b06f71244894d73b989b07ddc7",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/fireflies.webp",
+    "bytes": 30354,
+    "sha256": "fc0796c8205fc4608262a8c7ce7dc694ed6bd960e6666c7055e3efbd2827d7aa",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "shimmer",
@@ -10322,7 +10376,16 @@
    "sha256": "e844d5e40649b4f25aa5271d59461d5f73a2ed33116c76ff342e9805ebad6c85",
    "added": "2026-12-14",
    "core": true,
-   "trending": 8
+   "trending": 8,
+   "thumb": {
+    "file": "vfx-thumbs/shimmer.webp",
+    "bytes": 30282,
+    "sha256": "9e20ba3d58cca268de29ad9c9a8b76c33a34b9e6af2b9727390f842767ed2a70",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "halo",
@@ -10346,7 +10409,16 @@
    "sha256": "ff45dc87d4510a2096e654a4029a7cf0a89ae80e72a24356c09ca3e377e4f81f",
    "added": "2026-12-14",
    "core": true,
-   "trending": 11
+   "trending": 11,
+   "thumb": {
+    "file": "vfx-thumbs/halo.webp",
+    "bytes": 32838,
+    "sha256": "7603c51ca0254d4657415560e9f40cb8b43646c7a4fc9b6a587ee1a58d498641",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "confetti",
@@ -10369,7 +10441,16 @@
    "bytes": 665,
    "sha256": "1c0d62a488b6bb0f13b204688953b02b3d2886195f4bd890423375e53908cc85",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/confetti.webp",
+    "bytes": 39062,
+    "sha256": "968de524ef33c4d69f3d73dc7db4bb9942bd8bb2b54dd4f9bd9aa9120c64ad15",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "bubbles",
@@ -10392,7 +10473,16 @@
    "bytes": 753,
    "sha256": "ff58adaba4647d6df3f5faa8c4926b529a0ead10e61c71129aef5bcbed5f7649",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/bubbles.webp",
+    "bytes": 39728,
+    "sha256": "eb820e9511e33d4938e269ddd4d3ff78a21a5e2aee2135867865f7f8d38d4388",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "hearts",
@@ -10415,7 +10505,16 @@
    "bytes": 680,
    "sha256": "d964b07fd7cd0e5823fd59675074bd09b143a995ba7b0f0b7845d555ed21e99d",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/hearts.webp",
+    "bytes": 39670,
+    "sha256": "eb9922aafdf413f453a7df1990507e72eff44899639e04cde29357bafdf741c0",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "fireworks",
@@ -10438,7 +10537,16 @@
    "bytes": 860,
    "sha256": "714b1b07cde56cace6d9c4f713e658aa3fab80e1dcd3ae8c8c613a48814f3ff7",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/fireworks.webp",
+    "bytes": 33124,
+    "sha256": "9c4d86eb981e7e89c63eb53e7e178e84695448c6f5b7836db7508a3cb16e8ab5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "rainbow",
@@ -10461,7 +10569,16 @@
    "bytes": 323,
    "sha256": "30094c62205491585a5ed950f2dcca5befa80889687f853c038c6a8fe5b23959",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/rainbow.webp",
+    "bytes": 27020,
+    "sha256": "e18fa252e70062a05a3ecb5d86b3d1a1e403c96606bb00263884fdc86e2cb677",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "disco",
@@ -10484,7 +10601,16 @@
    "bytes": 530,
    "sha256": "052940ab4eb5379b92064345a3bf4a851376e8be52f9f934c30fb58f51d39a3b",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/disco.webp",
+    "bytes": 31424,
+    "sha256": "8a95021ac550120910fcb68be9e2cd857b6593af24c84963341e1c1e02157625",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "starrain",
@@ -10507,7 +10633,16 @@
    "bytes": 505,
    "sha256": "7b9c9172310e944e88b314bdd0011327d9897184dc49c2fbe20b1f8747f2ccf8",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/starrain.webp",
+    "bytes": 39082,
+    "sha256": "0dfb42d98680b9b44608fcd514694ef0f1f28cf165d9539e9c2f8054e8a0d8a5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "balloons",
@@ -10530,7 +10665,16 @@
    "bytes": 642,
    "sha256": "5937e6de058920ffba59147fc550e3294de299103cc7fb13215b6c3847603348",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/balloons.webp",
+    "bytes": 36500,
+    "sha256": "9b3a8c8aae38557ba2f876444bf8782eadc4c1985bcc8bbd2ee1fd1f004363ef",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "snow",
@@ -10553,7 +10697,16 @@
    "bytes": 475,
    "sha256": "2b8270c1179a866dbaf155eafdc4b95e5f56af38e097d5e043afcd57449ddf9b",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/snow.webp",
+    "bytes": 39618,
+    "sha256": "3548704f392db29a9f531c84e9e7bb7a6e50f669919ed69504ec388372868366",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "rain",
@@ -10576,7 +10729,16 @@
    "bytes": 628,
    "sha256": "68078fe086272bede0fa5d99a7c8fb7c948cf93766c523d4ccc35e8627b62478",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/rain.webp",
+    "bytes": 38258,
+    "sha256": "c08dd908fd49d3988758569327bb45be36234b45860d98cbc7a82e76fcd0362a",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "leaves",
@@ -10599,7 +10761,16 @@
    "bytes": 717,
    "sha256": "53c5710b7a1461fdac15233952ef637f89977cddbb350a784a53d27f3f400a26",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/leaves.webp",
+    "bytes": 39672,
+    "sha256": "a7dd6f50a588f9624f89ea7de0814d4fdf960d326af0efa2c797ded0ace11ee6",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "fog",
@@ -10623,7 +10794,16 @@
    "sha256": "8c057478dc4a0ce0549d7d3ef86d0cd8c48938df34347ce84987b892b69d86ed",
    "added": "2026-12-14",
    "core": true,
-   "trending": 12
+   "trending": 12,
+   "thumb": {
+    "file": "vfx-thumbs/fog.webp",
+    "bytes": 24696,
+    "sha256": "e68788bbbb51770d7e7e7fe7d43194f44a09dd69e4db79ba46c05ac15e04220a",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "lightning",
@@ -10646,7 +10826,16 @@
    "bytes": 756,
    "sha256": "c8116baba23e0be938b3704e68c4ccaee61f8ef61d939d014ac125274fd62078",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/lightning.webp",
+    "bytes": 24336,
+    "sha256": "214601fd8d8c6de31fc043b324cbbfe5af49dc5b12c26bcf75022b6bd10a57d9",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "sunbeams",
@@ -10670,7 +10859,16 @@
    "sha256": "523429baf0dbe3d4b1ebd43273503442b12cce01d9fd3a845d03686ec33a9941",
    "added": "2026-12-14",
    "core": true,
-   "trending": 6
+   "trending": 6,
+   "thumb": {
+    "file": "vfx-thumbs/sunbeams.webp",
+    "bytes": 31426,
+    "sha256": "3084af244a44516132ab4664fcd5402f3a9d17ba38ec4d883f71684716fed23c",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "glow",
@@ -10694,7 +10892,16 @@
    "sha256": "e6bb6aec0707cb62589c21d04d471fcd5b62c8afb610234efc2a21cc937974a6",
    "added": "2026-12-14",
    "core": true,
-   "trending": 1
+   "trending": 1,
+   "thumb": {
+    "file": "vfx-thumbs/glow.webp",
+    "bytes": 29808,
+    "sha256": "3b2ad7fecdc9dd62b145a4c443c38cf0654b673c94c21a811a1473603c47f6cf",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "bloom",
@@ -10718,7 +10925,16 @@
    "sha256": "b3bbe64138294b3a9c59d038657aa9952c43e0cb985f801b80188098f2f86ac5",
    "added": "2026-12-14",
    "core": true,
-   "trending": 2
+   "trending": 2,
+   "thumb": {
+    "file": "vfx-thumbs/bloom.webp",
+    "bytes": 30720,
+    "sha256": "2fcf13f095e42d2a89c6bfdadba9056fc005363d3d975a5d96c3146f98693e57",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "lightleak",
@@ -10742,7 +10958,16 @@
    "sha256": "36791d20c260f01d6c90503b7456b0edcf66334c905642b7b9d413f1ef00ebd5",
    "added": "2026-12-14",
    "core": true,
-   "trending": 4
+   "trending": 4,
+   "thumb": {
+    "file": "vfx-thumbs/lightleak.webp",
+    "bytes": 24764,
+    "sha256": "6be0ea48e9b60fd9adc201ccb7a6ca29b149ebacd860f118c3d27602d1e01c4b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "flash",
@@ -10766,7 +10991,16 @@
    "sha256": "8a9a14708884a10a5d917dab08936e8806a05970542fb36ccea1b4694d76096e",
    "added": "2026-12-14",
    "core": true,
-   "trending": 7
+   "trending": 7,
+   "thumb": {
+    "file": "vfx-thumbs/flash.webp",
+    "bytes": 27248,
+    "sha256": "c604f800ecf76e26a6718dc8b7d7525d4d9ce339de6a75994d8d24627ddab33b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "strobe",
@@ -10789,7 +11023,16 @@
    "bytes": 266,
    "sha256": "a09edd12d72f48ca8397bc34c961b133e1d9dfad47b104965d708d90ccd08b6e",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/strobe.webp",
+    "bytes": 15008,
+    "sha256": "39dc01654893eb70733a3b43a0fad61924146486ad60e95d2210503740f14a52",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "vignettepulse",
@@ -10813,7 +11056,16 @@
    "sha256": "95f21ee9c0c8262c7171eb057e7c70a955857082d0cb8914a6abcfc3a3a25e95",
    "added": "2026-12-14",
    "core": true,
-   "trending": 13
+   "trending": 13,
+   "thumb": {
+    "file": "vfx-thumbs/vignettepulse.webp",
+    "bytes": 26472,
+    "sha256": "d089d1410b807cebb4501080edf817a21594f58b162f951906da319f6a4c0c0d",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "dreamy",
@@ -10837,7 +11089,16 @@
    "sha256": "db21a83cef1b18a470c651c5bcf59833726c9139b300ae5ac4c6a634b3600302",
    "added": "2026-12-14",
    "core": true,
-   "trending": 3
+   "trending": 3,
+   "thumb": {
+    "file": "vfx-thumbs/dreamy.webp",
+    "bytes": 23246,
+    "sha256": "1ca929aa46eeab6c42354fce886a48a0ca7dfd676fa4159adfcf51fdbe33912e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "lensflare",
@@ -10861,7 +11122,16 @@
    "sha256": "51b82a4fd370e3080f537239f5fe731f1d25c36b103cc65e27d3275ca897e085",
    "added": "2026-12-14",
    "core": true,
-   "trending": 5
+   "trending": 5,
+   "thumb": {
+    "file": "vfx-thumbs/lensflare.webp",
+    "bytes": 30352,
+    "sha256": "c8a1562b68dfa46517e127c1e4a47f4d75014f69ec5508855fd7753942f2cdf5",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "grain",
@@ -10885,7 +11155,16 @@
    "sha256": "66e713986077a1ac5433ddf878178b2ef6443866316bd0efb7f27177cfd04d4c",
    "added": "2026-12-14",
    "core": true,
-   "trending": 14
+   "trending": 14,
+   "thumb": {
+    "file": "vfx-thumbs/grain.webp",
+    "bytes": 38140,
+    "sha256": "87a83587f45adc8c57051d8dd2a67ca0deb834b2f9a426ed4a94df7b5b4b89a0",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "vhs",
@@ -10909,7 +11188,16 @@
    "sha256": "44abce784cb4d971ac5c4658646f33654c9a3850ec4baa29580fbbafa719ccb5",
    "added": "2026-12-14",
    "core": true,
-   "trending": 16
+   "trending": 16,
+   "thumb": {
+    "file": "vfx-thumbs/vhs.webp",
+    "bytes": 28410,
+    "sha256": "1631902d21fbafa18f4fc925d9df099ee5ef124fd8f921093255e8f89809de08",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "oldfilm",
@@ -10934,7 +11222,16 @@
    "sha256": "2079a305a45c5086f8f5a793253a9de01da549f75b2a91df42fb3ded69c55f8d",
    "added": "2026-12-14",
    "core": true,
-   "trending": 15
+   "trending": 15,
+   "thumb": {
+    "file": "vfx-thumbs/oldfilm.webp",
+    "bytes": 23486,
+    "sha256": "561442e6f021e942917f5afeca4b39597dfe92ee3f13869d773b779722b878da",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "scanlines",
@@ -10958,7 +11255,16 @@
    "sha256": "ddcf2dd3054edfe304e9fc1c036fc441bb9535bf134134b96a90d15ab5615abc",
    "added": "2026-12-14",
    "core": true,
-   "trending": 17
+   "trending": 17,
+   "thumb": {
+    "file": "vfx-thumbs/scanlines.webp",
+    "bytes": 34782,
+    "sha256": "26ac4fa47edde212d4ce60b55886f9521d9952095c6d1c66530cfb90d9ef8b95",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "glitch",
@@ -10982,7 +11288,16 @@
    "sha256": "727673aca7eb90c5e8b1b0d31b24d0e5a3e6f659f8fb48574811f854dd107798",
    "added": "2026-12-14",
    "core": true,
-   "trending": 19
+   "trending": 19,
+   "thumb": {
+    "file": "vfx-thumbs/glitch.webp",
+    "bytes": 30016,
+    "sha256": "d66913cc2bb26082d7a9fdae9c5ba350e97da911dbb9d5782f5b34df7ef89ce9",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "rgbsplit",
@@ -11006,7 +11321,16 @@
    "sha256": "c6419dfa21afdafff3d0c160f632091444c9d584d989595c11f179a4ebc367a5",
    "added": "2026-12-14",
    "core": true,
-   "trending": 20
+   "trending": 20,
+   "thumb": {
+    "file": "vfx-thumbs/rgbsplit.webp",
+    "bytes": 28506,
+    "sha256": "d65584bbf468e64bc7561f16a9b1a348f6b1d19736362a56a6ff00ee8bc26b21",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "crt",
@@ -11030,7 +11354,16 @@
    "sha256": "8142aacba85c25559e489f2a25bcf8d47202a853abe487229f94b5bfdd28468d",
    "added": "2026-12-14",
    "core": true,
-   "trending": 18
+   "trending": 18,
+   "thumb": {
+    "file": "vfx-thumbs/crt.webp",
+    "bytes": 34378,
+    "sha256": "810aa1273faed07874e2e9ca05cf546af40db77edb6d3fa20d7e23848c83fab6",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "static",
@@ -11053,7 +11386,16 @@
    "bytes": 358,
    "sha256": "ae1b854230d4de3802c1b0e48595ace29fab6104084d148c9543c8e3c7a94168",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/static.webp",
+    "bytes": 66140,
+    "sha256": "2478643114fe31954a537ca8520c22cb35158e6d90e3a2113d955886bb4ea2c0",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "shake",
@@ -11077,7 +11419,16 @@
    "sha256": "dbf9e1dbd2890fcf1d0ddf8c6651657482a1206eae10c29aace30648a960a1e6",
    "added": "2026-12-14",
    "core": true,
-   "trending": 21
+   "trending": 21,
+   "thumb": {
+    "file": "vfx-thumbs/shake.webp",
+    "bytes": 25894,
+    "sha256": "31b0a24ab5a50ec2605f03407b21738b04b9eda025d242349252627df3ebe892",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "earthquake",
@@ -11100,7 +11451,16 @@
    "bytes": 337,
    "sha256": "6dcca10354139680403824b819bd7eea82da647bda40a17d5060d07157565c27",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/earthquake.webp",
+    "bytes": 25744,
+    "sha256": "a1e3c8f6fc8801eb7d0865b5f1bdcb9770fab270dd71a9604f8c61cfbbb229e6",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "zoompulse",
@@ -11124,7 +11484,16 @@
    "sha256": "adae8c6681f10d1c0d464a878adf55dbce3cd77a3bbcdf046eeb7b879bad6f25",
    "added": "2026-12-14",
    "core": true,
-   "trending": 22
+   "trending": 22,
+   "thumb": {
+    "file": "vfx-thumbs/zoompulse.webp",
+    "bytes": 27370,
+    "sha256": "900f1553a7979b14819dc560411fdfbe3ed23a0f0a1a018a2ea24f6e58ccc6ec",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "heartbeat",
@@ -11147,7 +11516,16 @@
    "bytes": 293,
    "sha256": "bad97e8812c52561123ace2e2ab7934a421d99530c9fd141c80b6f9a15e0729a",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/heartbeat.webp",
+    "bytes": 28920,
+    "sha256": "356ed4e926b84ee5570d0adc60d135ad1a0cd6b4ab39a4fc2bab0250e1ccef3a",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "motionblur",
@@ -11171,7 +11549,16 @@
    "sha256": "e0ae48443378d1e6900879864eb9e1fc792a7892f1fee877574d9f97ca4d6344",
    "added": "2026-12-14",
    "core": true,
-   "trending": 24
+   "trending": 24,
+   "thumb": {
+    "file": "vfx-thumbs/motionblur.webp",
+    "bytes": 20700,
+    "sha256": "4405e6a7460efeefb5d27522f1ea4d5d0bc100e4261d063285b71e58d87df7db",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "lensblur",
@@ -11195,7 +11582,16 @@
    "sha256": "270b7f835ad3a6bcf7acf3ac2050f310bb470971e92ccfeae9d48367948d9395",
    "added": "2026-12-14",
    "core": true,
-   "trending": 26
+   "trending": 26,
+   "thumb": {
+    "file": "vfx-thumbs/lensblur.webp",
+    "bytes": 16002,
+    "sha256": "9882686489f20f680067d4da0d2d415ebe5008cca59d7aa643772e4b6f98bafa",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "zoomblur",
@@ -11219,7 +11615,16 @@
    "sha256": "7d23bc30ab3bd2ff3a5f79469bf0a8e6059372866fdde3e2a35fa718ba2ba003",
    "added": "2026-12-14",
    "core": true,
-   "trending": 25
+   "trending": 25,
+   "thumb": {
+    "file": "vfx-thumbs/zoomblur.webp",
+    "bytes": 21236,
+    "sha256": "d9387de6fb4db8e998cddab88be8cad63d546b49b9fb8923403bb38bf112bc85",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "swingcam",
@@ -11243,7 +11648,16 @@
    "sha256": "ebe7ed33ad16fe6c7093ccc05141cdd775a513476fe001587fb7484100c20e8e",
    "added": "2026-12-14",
    "core": true,
-   "trending": 27
+   "trending": 27,
+   "thumb": {
+    "file": "vfx-thumbs/swingcam.webp",
+    "bytes": 26154,
+    "sha256": "41ef787f02e0788841ed3a9c4116273d9adbd747d125465c49b4107e9484f42a",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "beatpunch",
@@ -11267,7 +11681,16 @@
    "sha256": "689aed78bf2ca19fd5fbf109a0f013f2f6e5ed171232ed5d57f96bcaf4381c11",
    "added": "2026-12-14",
    "core": true,
-   "trending": 28
+   "trending": 28,
+   "thumb": {
+    "file": "vfx-thumbs/beatpunch.webp",
+    "bytes": 28962,
+    "sha256": "3df8eadb6f787d726e2311539d46852062a91307c456640f84e00a8b8142d222",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "beatshake",
@@ -11290,7 +11713,16 @@
    "bytes": 299,
    "sha256": "cad48d0feafcbb8c1af5e369032c84158ca60f729969324ed5dd9e70ef573eef",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/beatshake.webp",
+    "bytes": 28882,
+    "sha256": "9880f9c8dc0decc8c0b6fbe3d41811b61fbf803c6d28e83d7ac9eb2e0ba2bc4c",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "beatrgb",
@@ -11313,7 +11745,16 @@
    "bytes": 331,
    "sha256": "35311da4bc3d67290ffb1285fcf6d471a2f879a7f9343f3ca3f8a7e98dd1e9a0",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/beatrgb.webp",
+    "bytes": 29868,
+    "sha256": "85e6a2bcee75858e9bc1792fe0a163434b1e66e4b16b849bdf6d4f70d2bfeded",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "slowzoom",
@@ -11337,7 +11778,16 @@
    "sha256": "6b380b8048dff5cb7cca465603600e68283ebc8e476a6d72935d7c74107a5b12",
    "added": "2026-12-14",
    "core": true,
-   "trending": 23
+   "trending": 23,
+   "thumb": {
+    "file": "vfx-thumbs/slowzoom.webp",
+    "bytes": 26184,
+    "sha256": "64ea567b7727da84486bebdb157fa734fbbb2b99a5e8eb05a1ccaabf3668bc95",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "wobble",
@@ -11360,7 +11810,16 @@
    "bytes": 214,
    "sha256": "b6467e88393ba669ccd9d9dbcf12f6bb8149bab9a9643772da7eeda7b20d1d1e",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/wobble.webp",
+    "bytes": 26434,
+    "sha256": "723f2a96570f2bcb1461c435ec1c64a97e0564e06c870dd4f0a4e5a34d0c393a",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "heatwave",
@@ -11384,7 +11843,16 @@
    "sha256": "df17a9a55e36dd506b5d044830574304688b5c91234a1e9e110623b08defea46",
    "added": "2026-12-14",
    "core": true,
-   "trending": 29
+   "trending": 29,
+   "thumb": {
+    "file": "vfx-thumbs/heatwave.webp",
+    "bytes": 28840,
+    "sha256": "eb436ac0d49daa57d556c52eb2813c09bc5ef002f32d7d490c5b90997122ec3c",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "underwater",
@@ -11407,7 +11875,16 @@
    "bytes": 482,
    "sha256": "01c9789b22bddbc067dc5dd44b6fc1cfd09ae9b1e521f51ace3ed2a5966c4d6d",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/underwater.webp",
+    "bytes": 24676,
+    "sha256": "4d6ac50fc302b170e7bdf88dbc685584161907f15f9f8ace131b43c84c7873ba",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "ripple",
@@ -11431,7 +11908,16 @@
    "sha256": "341eff636da0d188cc5ca0c4b80d7e0dd083b28e5e3dd68f9d336f78ef802113",
    "added": "2026-12-14",
    "core": true,
-   "trending": 30
+   "trending": 30,
+   "thumb": {
+    "file": "vfx-thumbs/ripple.webp",
+    "bytes": 28184,
+    "sha256": "08d2dfc54112caa6e9184e9bb208bb0d35fce8293cc17e5129b590213af06ce4",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "swirl",
@@ -11454,7 +11940,16 @@
    "bytes": 271,
    "sha256": "a04b41dc316d69883b385a8a201a73e059c5041e839da52075f7f8d5a6c12029",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/swirl.webp",
+    "bytes": 29760,
+    "sha256": "b760f146a8c29c15b8727c171a363ff17b1731e6109dfcf1a6bbe6f019b63654",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "fisheye",
@@ -11477,7 +11972,16 @@
    "bytes": 336,
    "sha256": "4cf9a537c5c56669dc169f0e871cd26a6fd8323ed492381f6e364e0477b5254f",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/fisheye.webp",
+    "bytes": 34896,
+    "sha256": "528da2e0b5e1942e8ad8bdbd0205b05d62aa991eb6b44677e2b99df8e7f19e98",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "bulge",
@@ -11500,7 +12004,16 @@
    "bytes": 288,
    "sha256": "3b33f459e3a321b47830ec2e459557595579d5307b522eb73a6dbe8be9e42e68",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/bulge.webp",
+    "bytes": 27636,
+    "sha256": "be05faabe721cab8744035c203ebea5a5fe48275fc0cde3a7911171d755b706d",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "mirror",
@@ -11524,7 +12037,16 @@
    "sha256": "7b4c5e2a72a44b3b80d3c929cbd1204b4c9963b5bace742b58c8d74eae9aee82",
    "added": "2026-12-14",
    "core": true,
-   "trending": 31
+   "trending": 31,
+   "thumb": {
+    "file": "vfx-thumbs/mirror.webp",
+    "bytes": 35012,
+    "sha256": "1832daad6de40b5e6a6223bd70329783d28a76f2657e942b442aa4dae3b6c5bf",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "mirror4",
@@ -11547,7 +12069,16 @@
    "bytes": 170,
    "sha256": "3fad19f34bf3e593a8b1d5002813c25dd7407264fb3e53d02813446da97fa674",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/mirror4.webp",
+    "bytes": 33040,
+    "sha256": "fc3db06ae690a9972bd99f03c81946d8e373655f1b0c695b50f3419d960e5617",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "kaleidoscope",
@@ -11571,7 +12102,16 @@
    "sha256": "24d5805613ab8783f2e079aeb8d0082d5208923c90beb92a05ab5e2fde7658c6",
    "added": "2026-12-14",
    "core": true,
-   "trending": 32
+   "trending": 32,
+   "thumb": {
+    "file": "vfx-thumbs/kaleidoscope.webp",
+    "bytes": 18964,
+    "sha256": "82fcad627a3c67b612c3e950863709fe6b22df78fbcde310b40a5199c6b73c38",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "mirrorv",
@@ -11594,7 +12134,16 @@
    "bytes": 247,
    "sha256": "0172f5818b3d405aa93c9a9a34bb4c53609f51b8f59e8a5ab39149441c92588c",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/mirrorv.webp",
+    "bytes": 25480,
+    "sha256": "12bc493d2295f30c969e8a4db802c55008de520577748bb699cf00304df9c154",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "mirrorr",
@@ -11617,7 +12166,16 @@
    "bytes": 217,
    "sha256": "66e369fe5c1d5b88eb2b4d7fe3a9a39f9f367be6bfffdc0c459009b1b9788d6c",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/mirrorr.webp",
+    "bytes": 24480,
+    "sha256": "5e1074e37b523c6749ffd19c05f21fd5479abf2b62d1830c410c0e29302ab846",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "mirrorb",
@@ -11640,7 +12198,16 @@
    "bytes": 218,
    "sha256": "56ae3fb4be000029bdaa8096e711e721172b6376746b0f35cd2c82017a89db33",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/mirrorb.webp",
+    "bytes": 32740,
+    "sha256": "62b0801f73e85e4ee9d9fbd43f20919452bef4fbdf713c4cc32f78ed79134213",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "kaleido4",
@@ -11662,7 +12229,16 @@
    "bytes": 177,
    "sha256": "b6c7a5f12d6da45fa91e0409e0f2ea3c5b57f41a04b851c0988e09b462d2a6df",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/kaleido4.webp",
+    "bytes": 18254,
+    "sha256": "608b222a0940c9c727c7c59b6bec8f6d3fb931d0838f1ab0868e46a9b29aacfc",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "kaleido8",
@@ -11684,7 +12260,16 @@
    "bytes": 177,
    "sha256": "fd87fe15523699e56d6a807cf1d7614a8b1367e67f3deff03442ed56adfed445",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/kaleido8.webp",
+    "bytes": 18852,
+    "sha256": "ca51c762126b9c0fa53f95cec282d0e1421a91e7d31796546116aa77e634beb7",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "kaleido12",
@@ -11706,7 +12291,16 @@
    "bytes": 180,
    "sha256": "818f79533fd17ce216d81d372c2b96592d3a7693cd5dceb6777f37b74a55379a",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/kaleido12.webp",
+    "bytes": 18968,
+    "sha256": "16e0f565d27bd041e02ed1c80132fda6e4643c0f8480af67a7c8eeae7d765cb4",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "kaleidospin",
@@ -11729,7 +12323,16 @@
    "bytes": 375,
    "sha256": "0068729e628e1254837651f8d3622b1ad62327dd98f3844c524ca9d5bd63e30d",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/kaleidospin.webp",
+    "bytes": 20616,
+    "sha256": "c68767771fbee011d659268b3da160e4b46cbc8a83e1c58007a75693ec73f7a0",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "tile4",
@@ -11752,7 +12355,16 @@
    "bytes": 182,
    "sha256": "ccb007f0859e4a46ce79ae94f26ed216bddb60fe9aa311caef1be32e871a9d4d",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/tile4.webp",
+    "bytes": 39520,
+    "sha256": "15a53d30dcdb7436e9009ae0ce30e588c47ddfe5112c1c3930d0570e9767226b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "tile9",
@@ -11775,7 +12387,16 @@
    "bytes": 182,
    "sha256": "0f7371a48713fe83fb2739c7bf57fad2ab42dd4343853df4ba67f1fe78875585",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/tile9.webp",
+    "bytes": 41292,
+    "sha256": "a3212a4b155694d04de9abad02bf5acc6340ae6a506da9adbcafdd99721ffd48",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "mirrortile",
@@ -11798,7 +12419,16 @@
    "bytes": 250,
    "sha256": "a2343b5c55cad8f439e27ae58ae15457ae492f65edf966b469f0cfe09ea6aec7",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/mirrortile.webp",
+    "bytes": 41710,
+    "sha256": "9d724a7cc0a54c04d9e3c3a33192ced5559a7fa8c448a90014210a7d700ed7e9",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "pixel",
@@ -11822,7 +12452,16 @@
    "bytes": 217,
    "sha256": "bb07eb45db2827c775ac3fdd175cfefa1a67f50c2df753675cc46a6629430d0a",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/pixel.webp",
+    "bytes": 26902,
+    "sha256": "73281ec05bc3bbf16b5675647bc1c104539aae499ee2516b94cfdb930e17241e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "cartoon",
@@ -11845,7 +12484,16 @@
    "bytes": 527,
    "sha256": "f1da435d8c366cda84c2173747d533f11f8fa4c31f40d77ad4b0a7fe8e1a5b99",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/cartoon.webp",
+    "bytes": 39844,
+    "sha256": "8ad70096c762a98287a52e0f40631728c6b3fe90c432c78b992aade3894913eb",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "posterize",
@@ -11869,7 +12517,16 @@
    "sha256": "7ec8f1855fceea0eee0fb84b211acdc92d69a35c36f2e0a452f7e7cd7e29100b",
    "added": "2026-12-14",
    "core": true,
-   "trending": 34
+   "trending": 34,
+   "thumb": {
+    "file": "vfx-thumbs/posterize.webp",
+    "bytes": 32828,
+    "sha256": "8f75267e3a6d3be22a638eaffec0c9e5f001816c85e2ff234d29bcc3aefe4b7b",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "edges",
@@ -11892,7 +12549,16 @@
    "bytes": 542,
    "sha256": "c41da15cd013a9375635a28691daa663a134ebd44403f5db7f605a59a80077ea",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/edges.webp",
+    "bytes": 42636,
+    "sha256": "438a13d79e98013212121e705a3ea07af09605da23520060aeb60b9ddbf963aa",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "halftone",
@@ -11916,7 +12582,16 @@
    "sha256": "7899e85f4855c5cb986d5b0053eb1ae7ef8fa2062dd98f9bc14c0975d2c21057",
    "added": "2026-12-14",
    "core": true,
-   "trending": 33
+   "trending": 33,
+   "thumb": {
+    "file": "vfx-thumbs/halftone.webp",
+    "bytes": 80950,
+    "sha256": "411b7a03c49335ecec7c00e0e1b53616902b49a363f776dc4ac0bd9dbe614fbf",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "sketch",
@@ -11939,7 +12614,16 @@
    "bytes": 430,
    "sha256": "3adaa4deb2bbcb1f9c20a0d3f1b69308678e67baa2e40f243fdd9f9c55542472",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/sketch.webp",
+    "bytes": 31800,
+    "sha256": "27dcbd372c403005f78b61ca17d2308b671e3f5dbc27b02ff6cdfe68c0e2d78e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "neonedges",
@@ -11962,7 +12646,16 @@
    "bytes": 548,
    "sha256": "4c9c474cc4d73758d18d284f6359a6e68ea4491adcf63e5cc44d7014354c1743",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/neonedges.webp",
+    "bytes": 38610,
+    "sha256": "8cbb3d0ed2b7c3d89dd3a0b06552f4f5d3442be7b5b08fd499af5326458204cc",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "emboss",
@@ -11985,7 +12678,16 @@
    "bytes": 319,
    "sha256": "9d0dc14504d8c2c6ada52ddb41f3a762f3d7bb5a7929f9c961491bdb6ca5b11d",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/emboss.webp",
+    "bytes": 30046,
+    "sha256": "0ba868798cde4762c37bfc3928bc6bf35d92104ade7c2d2e8c246cc83fc7692f",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   },
   {
    "id": "thermal",
@@ -12008,7 +12710,16 @@
    "bytes": 405,
    "sha256": "09103fb85ed317e998815911d6b452cea713e55c73be8abac429c2dd6ff7cc77",
    "added": "2026-12-14",
-   "core": true
+   "core": true,
+   "thumb": {
+    "file": "vfx-thumbs/thermal.webp",
+    "bytes": 27154,
+    "sha256": "d4c6bbb7ae77e515cee597dc15e0f45130228b60a302a3a6076e16d192cdaaae",
+    "frames": 24,
+    "cols": 6,
+    "fps": 12,
+    "size": 96
+   }
   }
  ]
 }
