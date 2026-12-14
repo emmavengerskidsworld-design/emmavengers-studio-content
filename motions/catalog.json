@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 22,
+ "version": 23,
  "updated": "2026-12-14",
  "minRenderer": 1,
  "categories": [
@@ -6829,6 +6829,789 @@
     "file": "thumbs/rainy_window.webp",
     "bytes": 37728,
     "sha256": "e087b647a60de80a057d87ddea6cf865f993597723d1f3cdac9948dd879d03b6",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "spy_scope",
+   "name": "Spy Scope",
+   "kind": "in",
+   "category": "mask",
+   "tags": [
+    "spy",
+    "scope",
+    "lens",
+    "agent",
+    "cinematic",
+    "binoculars",
+    "secret agent",
+    "007",
+    "mission",
+    "surveillance",
+    "thriller",
+    "movie intro"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/spy_scope.json",
+   "bytes": 804,
+   "sha256": "5ac0c23dab7a34ef90aa75df8a78988dbb6f26baec426f6ad4f60720ec414064",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/spy_scope.webp",
+    "bytes": 23764,
+    "sha256": "ed8449ae7a4d4504c7ca40b2538013af409bc87d3272fae6e2714002680c73ef",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "clock_tick",
+   "name": "Clock Tick",
+   "kind": "in",
+   "category": "mask",
+   "tags": [
+    "clock",
+    "tick",
+    "time",
+    "countdown",
+    "wedges",
+    "timer",
+    "deadline",
+    "hour",
+    "watch",
+    "new year countdown",
+    "schedule"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/clock_tick.json",
+   "bytes": 771,
+   "sha256": "8b7b4d3c1db1d002beaa21caa53e997e7fb99dd9b826316ff017c2eee0fe0e68",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/clock_tick.webp",
+    "bytes": 27040,
+    "sha256": "c431e552582c23b5b6d98f33753a8d68e9e123f05e9f4900a25db5428a3a125e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "puzzle_snap",
+   "name": "Puzzle Snap",
+   "kind": "in",
+   "category": "3d",
+   "tags": [
+    "puzzle",
+    "jigsaw",
+    "pieces",
+    "assemble",
+    "game",
+    "build",
+    "fit together",
+    "brain teaser",
+    "solve",
+    "pieces together"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/puzzle_snap.json",
+   "bytes": 740,
+   "sha256": "1bace3646a30b0454cdb1dee6832791eb160b1a54481c2bb9199789b60262785",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/puzzle_snap.webp",
+    "bytes": 30258,
+    "sha256": "60ef5b38c3167767b4fefa25f6f5cacfa935d62faf59c196bbff929092228a5f",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "origami_unfold",
+   "name": "Origami Unfold",
+   "kind": "in",
+   "category": "3d",
+   "tags": [
+    "origami",
+    "paper",
+    "unfold",
+    "fold",
+    "craft",
+    "japanese paper",
+    "crane",
+    "folding",
+    "crafts",
+    "unfold paper"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/origami_unfold.json",
+   "bytes": 648,
+   "sha256": "253d08e30f32374cb04da12ee4e355df7451dd800ec9bda9aff0371b802407c8",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/origami_unfold.webp",
+    "bytes": 43204,
+    "sha256": "3041db33093f4098d8a1b9490f5e64c20d975897120b0aada06a869ea7bb3843",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "sticker_peel",
+   "name": "Sticker Peel",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "sticker",
+    "peel",
+    "corner",
+    "stick",
+    "label",
+    "sticker",
+    "stick on",
+    "decal",
+    "scrapbook",
+    "label maker"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/sticker_peel.json",
+   "bytes": 654,
+   "sha256": "b4d29ecf530e416db27227e929713bf8438fb9448642a52ab518fca5dfe7a2d1",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/sticker_peel.webp",
+    "bytes": 33878,
+    "sha256": "b3b71239de3f57b77af4d5db638902bbd973d0cf8380631ac3c3038307721615",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "champagne_pop",
+   "name": "Champagne Pop",
+   "kind": "in",
+   "category": "particles",
+   "tags": [
+    "champagne",
+    "pop",
+    "celebrate",
+    "toast",
+    "gold",
+    "cheers",
+    "party",
+    "new year",
+    "wedding",
+    "anniversary",
+    "winner",
+    "bubbly"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/champagne_pop.json",
+   "bytes": 853,
+   "sha256": "1f8bb3a9f319cb91ecd6586b137f5a715bbcdd8d6370c75ecd3c1b885a9b51df",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/champagne_pop.webp",
+    "bytes": 37352,
+    "sha256": "dedaceeadec08901f598fe6e0152eb700c18a849922e54e497918a7b544941e1",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "heat_haze",
+   "name": "Heat Haze",
+   "kind": "in",
+   "category": "light",
+   "tags": [
+    "heat",
+    "mirage",
+    "desert",
+    "summer",
+    "shimmer",
+    "hot",
+    "sahara",
+    "dubai summer",
+    "sun",
+    "western",
+    "road trip"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/heat_haze.json",
+   "bytes": 720,
+   "sha256": "c4f88c6a4f5d33d891370ee7639ba89c26e551eb1d047796fe373a6aeae14ac2",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/heat_haze.webp",
+    "bytes": 34636,
+    "sha256": "cd3ce3ae0a4baf378157aacef4e4205e296594c95dea661d6c11b04536a430fc",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "teleport_beam",
+   "name": "Teleport Beam",
+   "kind": "in",
+   "category": "glitch",
+   "tags": [
+    "teleport",
+    "beam",
+    "sci-fi",
+    "transport",
+    "energy",
+    "beam me up",
+    "star trek",
+    "transporter",
+    "spaceship",
+    "future",
+    "materialize"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/teleport_beam.json",
+   "bytes": 977,
+   "sha256": "a891d9973e01d0b72e251482c37f118c50aea3664e572aae8fc965109d18146a",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/teleport_beam.webp",
+    "bytes": 29720,
+    "sha256": "873b2bd58f8d8c317ad889cd02ae8fe6bf321344cfbef1d9ae8253602edfdb50",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "speaker_thump",
+   "name": "Speaker Thump",
+   "kind": "in",
+   "category": "vibration",
+   "tags": [
+    "bass",
+    "speaker",
+    "beat",
+    "music",
+    "kick",
+    "bass boost",
+    "drop",
+    "edm",
+    "hip hop",
+    "dance",
+    "subwoofer",
+    "phonk"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/speaker_thump.json",
+   "bytes": 1036,
+   "sha256": "acc45c33970d4eaf54df08f46d7fd8880fdfadde49e3c1e0ff8f41fcf352c5bd",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/speaker_thump.webp",
+    "bytes": 35368,
+    "sha256": "1f0ca5c537458f9f7acf7343dcbf3722b420fb879bdeabc2c6104d968c62c875",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "darkroom_develop",
+   "name": "Darkroom Develop",
+   "kind": "in",
+   "category": "scenes",
+   "tags": [
+    "darkroom",
+    "develop",
+    "film",
+    "photo",
+    "retro",
+    "photography",
+    "analog",
+    "developing",
+    "safelight",
+    "film camera",
+    "vintage",
+    "polaroid"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/darkroom_develop.json",
+   "bytes": 740,
+   "sha256": "796fc5123ee2fa90a65c301bdb766467e8db17ad69d1da592ec386d75d023cf8",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1800,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/darkroom_develop.webp",
+    "bytes": 29406,
+    "sha256": "590e4534b2dc8954fd2fafd185b11a9478956ab1bde58d1212d3b123015cbd53",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "katana_slice",
+   "name": "Katana Slice",
+   "kind": "out",
+   "category": "vibration",
+   "tags": [
+    "katana",
+    "slice",
+    "sword",
+    "cut",
+    "action",
+    "samurai",
+    "ninja",
+    "blade",
+    "slash",
+    "anime",
+    "fight",
+    "game"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/katana_slice.json",
+   "bytes": 938,
+   "sha256": "2fc6aa5da7af3b9753e2307ad5ec8ee0b029f791262ddd51a7d8a82e8d391f3b",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1200,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/katana_slice.webp",
+    "bytes": 32728,
+    "sha256": "6a1543d60d79473693094a709cb6184096156cc3a89eca4bcf7e77e06941a5f0",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "acid_melt",
+   "name": "Acid Melt",
+   "kind": "out",
+   "category": "particles",
+   "tags": [
+    "acid",
+    "melt",
+    "toxic",
+    "slime",
+    "horror",
+    "slime",
+    "radioactive",
+    "zombie",
+    "goo",
+    "corrode",
+    "halloween",
+    "sci-fi"
+   ],
+   "kids": false,
+   "renderer": 7,
+   "file": "presets/acid_melt.json",
+   "bytes": 847,
+   "sha256": "05236e355aaf8b8e27eb3d2b88d6e384875f6dbc5b682a58d22e2572b0d708c5",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/acid_melt.webp",
+    "bytes": 37924,
+    "sha256": "0fc22ca7d24c3f05f32f35daa5a116358612b4261709c58dde2c2cfab2ed06bf",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "tornado_twist",
+   "name": "Tornado Twist",
+   "kind": "out",
+   "category": "particles",
+   "tags": [
+    "tornado",
+    "twister",
+    "spin",
+    "storm",
+    "wind",
+    "hurricane",
+    "whirlwind",
+    "cyclone",
+    "wizard of oz",
+    "weather",
+    "disaster"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/tornado_twist.json",
+   "bytes": 869,
+   "sha256": "74b38d3fbf0e63019b82483c72fdc2b134d9439111a01b4d04a44ee779b73c70",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/tornado_twist.webp",
+    "bytes": 34376,
+    "sha256": "c638934f65bcaa75ae227c80f3a1fe890d21a23ffe6c444fb2f74e3c5c156a37",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "record_scratch",
+   "name": "Record Scratch",
+   "kind": "out",
+   "category": "mask",
+   "tags": [
+    "record",
+    "vinyl",
+    "scratch",
+    "dj",
+    "music",
+    "vinyl",
+    "turntable",
+    "dj scratch",
+    "disc",
+    "lp",
+    "spin down"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/record_scratch.json",
+   "bytes": 748,
+   "sha256": "fdf28e8a7d26e0743f24815c854d804c5c800ce8825add108821ebc353fa9dd8",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/record_scratch.webp",
+    "bytes": 32180,
+    "sha256": "c520d943405a644291accc8265bce952d4871a0562884ee78b2201164226edcb",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "pixie_vanish",
+   "name": "Pixie Vanish",
+   "kind": "out",
+   "category": "particles",
+   "tags": [
+    "fairy",
+    "pixie",
+    "vanish",
+    "sparkle",
+    "magic",
+    "fairy dust",
+    "disappear",
+    "enchanted",
+    "princess",
+    "tinker",
+    "poof"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/pixie_vanish.json",
+   "bytes": 831,
+   "sha256": "c32786f09d2d4591c7e63a628b0445d4c6313411631e935486e53e9c94aa3f21",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/pixie_vanish.webp",
+    "bytes": 36942,
+    "sha256": "f50b9b977efe9b27b0e1a4a7f4b6a5d70afff07e78b86929882de7a8003dc17d",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "cracked_screen",
+   "name": "Cracked Screen",
+   "kind": "combo",
+   "category": "glitch",
+   "tags": [
+    "cracked",
+    "screen",
+    "prank",
+    "broken",
+    "phone",
+    "broken phone",
+    "prank",
+    "joke",
+    "smashed",
+    "glass",
+    "april fools"
+   ],
+   "kids": false,
+   "renderer": 6,
+   "file": "presets/cracked_screen.json",
+   "bytes": 653,
+   "sha256": "bea4f88c77fd562176f76e803c61ce72e03d1c41f201c11f0b1401c489ce98e7",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/cracked_screen.webp",
+    "bytes": 66508,
+    "sha256": "3f5e06656e3d7f77d8d66488bce91740cb06ed0f84528de066f3f4e93a488132",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "power_surge",
+   "name": "Power Surge",
+   "kind": "combo",
+   "category": "glitch",
+   "tags": [
+    "electric",
+    "power",
+    "surge",
+    "sparks",
+    "energy",
+    "electricity",
+    "lightning",
+    "charged",
+    "superpower",
+    "sci-fi",
+    "voltage",
+    "gaming"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/power_surge.json",
+   "bytes": 930,
+   "sha256": "51f0ab938296ad5b4aa730dec4f6b2c3ca94e243047ce664162689884da4ca7d",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/power_surge.webp",
+    "bytes": 44762,
+    "sha256": "81f95805d99f3a1cd2a5f29daec420604be1b9d4d98fd5cf53220e0b99839d19",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "angel_halo",
+   "name": "Angel Halo",
+   "kind": "combo",
+   "category": "light",
+   "tags": [
+    "angel",
+    "halo",
+    "heaven",
+    "holy",
+    "glow",
+    "heavenly",
+    "blessed",
+    "divine",
+    "church",
+    "bible",
+    "peaceful",
+    "dreamy"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/angel_halo.json",
+   "bytes": 960,
+   "sha256": "2d2a4466ec43f17e1d852100f187f912468e5735b4b1b9d086c56ea47b6fa515",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/angel_halo.webp",
+    "bytes": 43708,
+    "sha256": "dfbbd2d119cb937d23626523cc744d552b61fdf199665da4f8eaecc8a0d4fe4e",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "night_vision",
+   "name": "Night Vision",
+   "kind": "combo",
+   "category": "light",
+   "tags": [
+    "night vision",
+    "green",
+    "military",
+    "spy",
+    "goggles",
+    "nvg",
+    "surveillance",
+    "ghost hunt",
+    "camera",
+    "dark",
+    "tactical",
+    "found footage"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/night_vision.json",
+   "bytes": 793,
+   "sha256": "7e2cdc3fe470544f09ef7710e39caa0bf638cd03bdc012175cb38a37f6ca1ce4",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/night_vision.webp",
+    "bytes": 24798,
+    "sha256": "7f7c33bfb004751fd2b51efe84f292f90b54cb1f561e2c204a3232763c6f5e20",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "sakura_breeze",
+   "name": "Sakura Breeze",
+   "kind": "combo",
+   "category": "particles",
+   "tags": [
+    "sakura",
+    "cherry blossom",
+    "spring",
+    "petals",
+    "pink",
+    "japan",
+    "hanami",
+    "blossom",
+    "romantic",
+    "garden",
+    "spring time",
+    "anime"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/sakura_breeze.json",
+   "bytes": 745,
+   "sha256": "ee267035dcc7d83b464cf44b9e3a79fd9e4840d6ff4f92464528be13b12db636",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/sakura_breeze.webp",
+    "bytes": 41050,
+    "sha256": "0e578c8a73d393b09d98e82f40366f1dd7196d76521dd1402424c75c1a33e983",
     "frames": 24,
     "cols": 6,
     "fps": 15,
