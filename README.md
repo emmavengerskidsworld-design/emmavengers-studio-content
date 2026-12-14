@@ -73,6 +73,9 @@ At p = 1 the outgoing clip must be gone (the validator checks this).
 ## Renderer 6
 Glass cracks (prop kind cracks), cube faces / lit edge bevels (prop kind cube) and glass piece rims (piece.rim). Apps with RENDERER < 6 skip those catalog entries and keep their bundled copy.
 
+## Renderer 7
+Particles can be upright (no random base rotation; spin still applies) and stretched (height x 0.2-12: a stretched soft dot is a rain streak). Apps with RENDERER < 7 skip those catalog entries.
+
 ## Transition engine v2 (renderer 2, app TransCodec.RENDERER = 2)
 Write them with t2(...) in generate.py (the generator sets renderer itself: 2 when a transition uses any v2 feature). Apps with renderer 1 (v0.7.5) skip them.
 * tiles: {"cols", "rows" (1-16), "order": index|reverse|lr|rl|tb|bt|diag|center|edges|random, "spread" (0-0.95), "seed", "alt": [channels mirrored on odd tiles],

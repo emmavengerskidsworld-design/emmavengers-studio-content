@@ -10,6 +10,7 @@ def renderer_for(d):
     if (d.get("fx") or {}).get("props") or "pixel" in tr or any(w["ch"] == "pixel" for w in wv): r = 5     # scene props, pixelate
     fx_ = d.get("fx") or {}
     if any(q.get("kind") in ("cracks", "cube") for q in fx_.get("props", [])) or (fx_.get("piece") or {}).get("rim"): r = 6     # glass cracks, cube faces, piece rims
+    if any(q.get("upright") or float(q.get("stretch", 1)) != 1 for q in fx_.get("particles", [])): r = 7     # upright / stretched particles (rain streaks)
     return r
 FX_CH = {"swirl", "ripple", "pinch", "wave", "zoomblur", "glitch", "scan", "dissolve", "sweep", "tint", "gray", "bloom",
          "curl", "mask", "frame", "clone", "cloneA", "curtain", "flare", "hole", "smoke", "rainbow", "vignette", "leak", "pixel"}
@@ -59,7 +60,8 @@ def fx(id, name, kind, cat, tags, tracks=None, waves=None, kids=False, keywords=
     REG.append(d)
     return d
 def P(type, n, emit, **kw):
-    """A particle system: type dot|sparkle|star|heart|confetti|balloon|petal|smoke|drop|bubble|flower|ring."""
+    """A particle system: type dot|sparkle|star|heart|confetti|balloon|petal|smoke|drop|bubble|flower|ring.
+    Renderer 7: upright=True (no random base rotation), stretch=k (height x k: a stretched soft dot is a rain streak)."""
     return dict(type=type, n=n, emit=emit, **kw)
 def Prop(kind, **kw):
     """A scene prop (renderer 5): book|shadow|stage|balloon|news|print|table|phone|glass|envback|envfront|flap|rocket|paw|arcade|door|backdrop|cracks|cube (renderer 6).

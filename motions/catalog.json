@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 21,
- "updated": "2026-12-13",
+ "version": 22,
+ "updated": "2026-12-14",
  "minRenderer": 1,
  "categories": [
   "fade",
@@ -6389,6 +6389,446 @@
     "file": "thumbs/mosaic_pulse.webp",
     "bytes": 45604,
     "sha256": "fe2a94f9026bd456163ab364510d8f91968b17685988dfe9d63f50a5be2e7cf3",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "thunder_strike",
+   "name": "Thunder Strike",
+   "kind": "in",
+   "category": "light",
+   "tags": [
+    "lightning",
+    "thunder",
+    "storm",
+    "strike",
+    "epic",
+    "bolt",
+    "zeus",
+    "power",
+    "action",
+    "dramatic",
+    "weather",
+    "cinematic"
+   ],
+   "kids": false,
+   "renderer": 7,
+   "file": "presets/thunder_strike.json",
+   "bytes": 1789,
+   "sha256": "259a6e8fc1b2ffbbe2d77ffe79151ae4bd112c59a93e8f9c81f506cbe01a90aa",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1400,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/thunder_strike.webp",
+    "bytes": 31244,
+    "sha256": "47203db07d5ec0f9e47905042daa903618d096ed4417b1e2388f91ffea501e70",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "velocity_whip",
+   "name": "Velocity Whip",
+   "kind": "in",
+   "category": "vibration",
+   "tags": [
+    "velocity",
+    "whip",
+    "speed",
+    "pan",
+    "beat",
+    "whip pan",
+    "speed ramp",
+    "fast",
+    "transition",
+    "dance",
+    "sports",
+    "edit"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/velocity_whip.json",
+   "bytes": 1005,
+   "sha256": "d8d02bfeee0cda4a303d85087591cc21a1eb99c0ed9c56caa0bec56a315bceeb",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1000,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/velocity_whip.webp",
+    "bytes": 34410,
+    "sha256": "1e02f990265a589412a2196ea20617db04d020b7e29c2baa57fb2ab619ff30e2",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "red_carpet",
+   "name": "Red Carpet Flash",
+   "kind": "in",
+   "category": "light",
+   "tags": [
+    "paparazzi",
+    "red carpet",
+    "camera",
+    "flash",
+    "glam",
+    "celebrity",
+    "premiere",
+    "fashion",
+    "photoshoot",
+    "star",
+    "vip",
+    "award"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/red_carpet.json",
+   "bytes": 1329,
+   "sha256": "d113cace81ea8ee1bfa40d76d8aa8d128cb162562ba30eed1b8b0bdd9639c6ca",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/red_carpet.webp",
+    "bytes": 29574,
+    "sha256": "04fea3718096ce7dd382806d217edb5c5244cc57d1d109efdd337176404d24c9",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "haunted_flicker",
+   "name": "Haunted Flicker",
+   "kind": "in",
+   "category": "glitch",
+   "tags": [
+    "horror",
+    "haunted",
+    "ghost",
+    "creepy",
+    "flicker",
+    "scary",
+    "halloween",
+    "spooky",
+    "nightmare",
+    "thriller",
+    "paranormal",
+    "dark"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/haunted_flicker.json",
+   "bytes": 1321,
+   "sha256": "dfac2f32280e3229f49ec6e3c8d793f6342363d7ff3b938bc0a568187ab62f65",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/haunted_flicker.webp",
+    "bytes": 23650,
+    "sha256": "544004eb5d21171cffc84e43f74622335295cb8be6487bcb90f8c6744d7dfe68",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "shockwave_slam",
+   "name": "Shockwave Slam",
+   "kind": "in",
+   "category": "vibration",
+   "tags": [
+    "shockwave",
+    "slam",
+    "impact",
+    "hit",
+    "landing",
+    "superhero landing",
+    "boom",
+    "earthquake",
+    "punch",
+    "action",
+    "drop",
+    "bass"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/shockwave_slam.json",
+   "bytes": 1073,
+   "sha256": "73d86befadf220718917bb8f69cc6f792e337af1022728078bcfbf6a8d84e908",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "trending": true,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/shockwave_slam.webp",
+    "bytes": 33246,
+    "sha256": "d40082defcc10172affa095413500a3fddb61149dc85562f7b6cbc6ff4e2e32d",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "candle_bokeh",
+   "name": "Candlelight Bokeh",
+   "kind": "in",
+   "category": "light",
+   "tags": [
+    "romance",
+    "candle",
+    "bokeh",
+    "love",
+    "warm",
+    "valentine",
+    "wedding",
+    "date night",
+    "couple",
+    "anniversary",
+    "romantic",
+    "cozy"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/candle_bokeh.json",
+   "bytes": 988,
+   "sha256": "02eb6d95f463ac038753f551420d9aa5d2115486a5157c54ff744e281e591ccb",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1600,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/candle_bokeh.webp",
+    "bytes": 33634,
+    "sha256": "1b429caa256493e1f352d317f9cdc81eb37b9460b3f4a2845d8fe563ba852e07",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "domino_topple",
+   "name": "Domino Topple",
+   "kind": "out",
+   "category": "3d",
+   "tags": [
+    "domino",
+    "topple",
+    "fall",
+    "tiles",
+    "chain",
+    "chain reaction",
+    "knock over",
+    "dominoes",
+    "fall down",
+    "blocks"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/domino_topple.json",
+   "bytes": 724,
+   "sha256": "04c35f4b3c738f52691b26d002eb2a6219393070cc280f287ce89c3404d82af7",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1500,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/domino_topple.webp",
+    "bytes": 29836,
+    "sha256": "e6a5e507fb9bbf964f021ced6de897e691f5b5e793c14d927e32c2ca60664c36",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "dust_drift",
+   "name": "Dust Drift",
+   "kind": "out",
+   "category": "particles",
+   "tags": [
+    "dust",
+    "disintegrate",
+    "ash",
+    "vanish",
+    "snap",
+    "thanos",
+    "disappear",
+    "fade to dust",
+    "sand",
+    "wind",
+    "dramatic",
+    "cinematic"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/dust_drift.json",
+   "bytes": 1109,
+   "sha256": "0dca4e9f858bb44c42d1d41345b8f2c99ec90ab712fde1ba6304e54d6e122ed5",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1700,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/dust_drift.webp",
+    "bytes": 34848,
+    "sha256": "387e6211cffc5f024a0f6637cf43209c219bf9762822b92423b9c39fb06c9756",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "blast_radius",
+   "name": "Blast Radius",
+   "kind": "out",
+   "category": "3d",
+   "tags": [
+    "explosion",
+    "blast",
+    "burst",
+    "tiles",
+    "action",
+    "boom",
+    "explode",
+    "kaboom",
+    "detonate",
+    "game",
+    "epic",
+    "movie"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/blast_radius.json",
+   "bytes": 1330,
+   "sha256": "07226aa1bb3afd48767a005b9940046618c6ac127916458492b0749d27694a92",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "dur": 1300,
+   "core": true,
+   "thumb": {
+    "file": "thumbs/blast_radius.webp",
+    "bytes": 38178,
+    "sha256": "23143df0d548f7a59094f5b3dbb2f39259fcda7cff1fd819609bca1fea9ad359",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "old_film_reel",
+   "name": "Old Film Reel",
+   "kind": "combo",
+   "category": "scenes",
+   "tags": [
+    "film",
+    "reel",
+    "vintage",
+    "sepia",
+    "projector",
+    "silent movie",
+    "1920s",
+    "cinema",
+    "old movie",
+    "retro",
+    "nostalgia",
+    "black and white"
+   ],
+   "kids": false,
+   "renderer": 4,
+   "file": "presets/old_film_reel.json",
+   "bytes": 1123,
+   "sha256": "ff1dbaefe4db196374a3fa55eb9e8d909e620ffc66632fc90cde8f79ecedc324",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/old_film_reel.webp",
+    "bytes": 25968,
+    "sha256": "f3ec4aa258b751183a149170a0e866b40867a61964e04708a677e6c819ac0a96",
+    "frames": 24,
+    "cols": 6,
+    "fps": 15,
+    "size": 112
+   }
+  },
+  {
+   "id": "rainy_window",
+   "name": "Rainy Window",
+   "kind": "combo",
+   "category": "particles",
+   "tags": [
+    "rain",
+    "window",
+    "moody",
+    "night",
+    "blue",
+    "rainy day",
+    "sad",
+    "lofi",
+    "storm",
+    "cozy",
+    "melancholy",
+    "cinematic",
+    "weather"
+   ],
+   "kids": false,
+   "renderer": 7,
+   "file": "presets/rainy_window.json",
+   "bytes": 1065,
+   "sha256": "bd890c9c2934a7fdb3f0528895c8c2dfb46f75366cb008b795285d3a9d4a445d",
+   "added": "2026-12-14",
+   "targets": [
+    "clip"
+   ],
+   "core": true,
+   "thumb": {
+    "file": "thumbs/rainy_window.webp",
+    "bytes": 37728,
+    "sha256": "e087b647a60de80a057d87ddea6cf865f993597723d1f3cdac9948dd879d03b6",
     "frames": 24,
     "cols": 6,
     "fps": 15,

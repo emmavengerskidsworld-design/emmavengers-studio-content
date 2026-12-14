@@ -365,6 +365,7 @@ def particles(ps, sysi, u, As, sec=0.0):
     cols = [hexcol(c) for c in ps.get("colors", ["#FFFFFF"])]; op = float(ps.get("opacity", 1)); grow = ps.get("grow", "pop")
     seed = int(ps.get("seed", 1)) * 131 + sysi
     period = float(ps.get("period", 0))
+    upright = bool(ps.get("upright", False)); stretch = clamp(float(ps.get("stretch", 1)), .2, 12)     # renderer 7
     L = life * (t1 - t0)
     if L <= 0 and period <= 0: return []
     out = []
@@ -413,13 +414,13 @@ def particles(ps, sysi, u, As, sec=0.0):
         al = op * min(1.0, a / .08) * min(1.0, (1 - a) / .2) if grow != "none" else op * min(1.0, a / .05) * min(1.0, (1 - a) / .1)
         size = (s0 + (s1 - s0) * h[3]) * sc
         if size <= 1e-4 or al <= 1e-3: continue
-        rot = math.radians(h[4] * 360 + spin * a)
+        rot = math.radians((0.0 if upright else h[4] * 360) + spin * a)
         flip = math.cos(a * 12 * (.5 + h[5]) + h[5] * 6) if k == 4 else 1.0
         c = cols[int(h[5] * len(cols)) % len(cols)]
         hs = size / 2; cs_, sn_ = math.cos(rot), math.sin(rot)
         corners = []
         for qx, qy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            lx, ly = qx * hs * flip, qy * hs                  # y-up local
+            lx, ly = qx * hs * flip, qy * hs * stretch        # y-up local
             wx = lx * cs_ - ly * sn_; wy = lx * sn_ + ly * cs_
             X = x + wx; Y = y - wy                            # screen y is down
             corners.append((X / As * 2 - 1, 1 - Y * 2, qx, qy))
