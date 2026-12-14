@@ -1,6 +1,6 @@
 """Batch 007 - 20 more effects (2026-12-14 afternoon, Emmanuel's request "20 more, don't repeat any").
 Trend-inspired KINDS (spy scope intro, puzzle snap, origami, sticker peel, champagne pop, teleport, beat thump, darkroom develop,
-katana slice, acid melt, tornado, record scratch, campfire, power surge, angel halo, night vision, sakura...) built only
+katana slice, acid melt, tornado, record scratch, cracked-screen prank, power surge, angel halo, night vision, sakura...) built only
 from the app's own fx.glsl building blocks - our names, choreography and code, no downloaded assets. CORE = True: bundled in v0.7.8.
 Performance budget: few full-picture draws (no clones, no blur/zoom-blur loops, no smoke overlay)."""
 from dsl import *
@@ -140,15 +140,15 @@ fx("pixie_vanish", "Pixie Vanish", "out", "particles", ["fairy", "pixie", "vanis
    dur=1500, keywords=["fairy dust", "disappear", "enchanted", "princess", "tinker", "poof"])
 
 # ================================ COMBO ================================
-# Campfire glow: cosy fireside - warm flickering firelight from below, a soft orange glow breathing on the picture, embers drifting up.
-#   (Replaces "Cracked Screen", whose full-screen glass shader measured 22 ms preview / 45 ms 1080p on the Galaxy A06 - too slow.)
-fx("campfire_glow", "Campfire Glow", "combo", "light", ["campfire", "fire", "cosy", "embers", "warm"],
-   {"tint": [[0, .32]], "leak": [[0, .55]], "vignette": [[0, .55]], "bloom": [[0, .15]]},
-   waves=[w("tint", .12, 7, "noise", phase=1), w("leak", .3, 5, "noise", phase=3), w("glow", .12, 6, "noise", phase=5)],
-   tintColor="#FF8A3D", overlay=[O("leak", path=[[.5, 1.05], [.5, 1.05]], color="#FF7A2E"), O("vignette")],
-   particles=[P("dot", 45, "rise", period=2.2, speed=.9, sway=2, size=[.006, .014], colors=["#FFB347", "#FF7A2E", "#FFE08A"], seed=861),
-              P("sparkle", 8, "rise", period=2.8, speed=.7, sway=1.5, size=[.02, .035], opacity=.8, colors=["#FFD27A"], grow="twinkle", seed=862)],
-   seed=86, keywords=["bonfire", "camping", "fireplace", "winter night", "story time", "marshmallow", "cozy"])
+# Cracked screen: a prank - the phone glass looks smashed by one impact (spiderweb cracks with a frosted centre), a glint runs
+#   across the glass and the picture twitches now and then. Light version (v0.7.8 fix): the glass shader only covers a square around
+#   the impact (about 30% of a 9:16 frame, 14% of 16:9) instead of the whole screen, and no RGB split - the full-screen first cut
+#   measured 22 ms preview / 45 ms 1080p on the Galaxy A06.
+fx("cracked_screen", "Cracked Screen", "combo", "glitch", ["cracked", "screen", "prank", "broken", "phone"],
+   {"glitch": [[0, 0]], "gray": [[0, .18]], "sweep": [[0, -1]]}, waves=[w("glitch", .3, 3, "pulse"), w("tx", .004, 3, "pulse", phase=.5), w("sweep", 3, .62, "saw")],
+   sweepColor="#E8F4FF",
+   props=[Prop("cracks", box=[.35, .32, .42, .42], seed=29, tracks={"p0": [[0, .46]], "p1": [[0, 0]], "p2": [[0, 0]], "p3": [[0, 0]]}, waves=[w("p1", 1, 1, "saw")])],
+   seed=86, keywords=["broken phone", "prank", "joke", "smashed", "glass", "april fools"])
 
 # Power surge: electric sparks crawl around the edges, the picture pulses with cyan power and twitches on each surge.
 fx("power_surge", "Power Surge", "combo", "glitch", ["electric", "power", "surge", "sparks", "energy"],
