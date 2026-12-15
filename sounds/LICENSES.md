@@ -1,6 +1,6 @@
 # Online Sound FX - licences and provenance
 
-Served from sounds/catalog.json + sounds/audio/<id>.m4a. **Every sound is CC0 1.0** (public-domain dedication): free for commercial use in monetised videos and in the Emmavengers Studio app, no attribution required. We still credit every source below.
+Served from sounds/catalog.json + sounds/audio/<id>.m4a. **Every Freesound sound is CC0 1.0** (public-domain dedication): free for commercial use in monetised videos and in the Emmavengers Studio app, no attribution required. We still credit every source below.
 
 Rules: individual Freesound recordings only, licence read per sound from Freesound (http://creativecommons.org/publicdomain/zero/1.0/), rated >= 4.0 with >= 3 votes. Excluded: CC BY / BY-SA / NC / Sampling+, Pixabay, Mixkit, AI-generated and synthetic test tones, and every recording already bundled in the app (the 50 ce_* Creator Essentials sounds). At most 3 sounds per uploader across app + online, 2 per uploader per category, 1 per Freesound pack per category (2 overall), so no repetitive packs.
 
@@ -9,6 +9,22 @@ Batch log: batch 1-2 (2026-12-13): 128 sounds in 8 categories. Batch 3 (2026-12-
 Library change (2026-12-14): Wolf Whistle (Freesound 241258), Slot Machine Payout (361346) and Lasso Spin (719638, batch 2, uploader zapsplat.com) were taken out and Cuckoo Clock (371784, Iamgiorgio, cartoon), Coin Bag Shake (565700, ralph.whitehead, game) and Rope Whoosh (875462, IENBA, whoosh) were added. Update 2026-12-15 (Emmanuel): Emmavengers Studio is a general video editor, so it carries no content restrictions. Wolf Whistle and Slot Machine Payout are back in the library, and the three added sounds stay. Lasso Spin stays out because its uploader zapsplat.com is on the blocked-uploader list (a licensing rule, not a content rule); 719638 stays under "banned" in tools/sounds/used.json. Online library: 306 sounds (50 bundled + 306 = 356); catalog version 4.
 
 QA (tools/sounds/): silence trimmed, 5 ms fades, -16 LUFS max momentary (ambience -20 LUFS integrated, 6 s), true peak <= -1 dBTP, AAC 96 kbps mono 48 kHz; rejected automatically if too quiet, clipping, out of range or a near-pure tone; a duplicate check compares every file with every other file (bundled + online: SHA-256 and spectrum / loudness-envelope / duration similarity).
+
+## Emmavengers Originals (Suno) - owned by Emmavengers, not CC0
+
+Category "originals", added 2026-12-15 with Emmanuel's approval (catalog version 5). These are **Emmavengers originals made with Suno Pro**: generated in Suno on Emmanuel's own Suno Pro (paid) account, downloaded by him through Suno, and owned by Emmavengers. Under Suno's Terms of Service (effective 3 September 2026, https://suno.com/terms) the rights to output made and downloaded on a paid plan are assigned to the subscriber, including commercial use. They are **not** Freesound recordings and **not** CC0, so they carry the licence value "Emmavengers-Original", source "Suno". They are listed under "originals" in tools/sounds/used.json and are outside the Freesound rules above (CC0 only, no AI-generated content, uploader and pack caps, Freesound ID ledger): the weekly Freesound pipeline skips them in the ledger rebuild and the library audit and never flags them.
+
+Source file: "Cinematic Stingers" (Suno, created 2026-12-15 07:39 Dubai time), Drive folder "Emmavengers Originals - Suno drops". Suno wrote one continuous orchestral piece (1:47.96); the five sounds below are cut from it, downmixed to mono and encoded like the rest of the library (AAC 96 kbps mono 48 kHz, max momentary -16 LUFS, true peak <= -1 dBTP, short fades).
+
+| ID | Name | Category | Licence | Source | Owner | Cut from source | File |
+|---|---|---|---|---|---|---|---|
+| ol_emmavengers_logo_sting | Emmavengers Logo Sting | originals | Emmavengers-Original | Suno (Pro account, downloaded via Suno) | Emmavengers | 0.08-3.97 s (opening) | audio/ol_emmavengers_logo_sting.m4a |
+| ol_orchestral_theme_phrase | Orchestral Theme Phrase | originals | Emmavengers-Original | Suno (Pro account, downloaded via Suno) | Emmavengers | 7.90-11.78 s | audio/ol_orchestral_theme_phrase.m4a |
+| ol_bright_orchestral_phrase | Bright Orchestral Phrase | originals | Emmavengers-Original | Suno (Pro account, downloaded via Suno) | Emmavengers | 17.42-21.00 s | audio/ol_bright_orchestral_phrase.m4a |
+| ol_minor_orchestral_phrase | Minor Orchestral Phrase | originals | Emmavengers-Original | Suno (Pro account, downloaded via Suno) | Emmavengers | 26.95-30.60 s | audio/ol_minor_orchestral_phrase.m4a |
+| ol_heroic_outro_finale | Heroic Outro Finale | originals | Emmavengers-Original | Suno (Pro account, downloaded via Suno) | Emmavengers | 101.20-106.60 s (final chord and ending) | audio/ol_heroic_outro_finale.m4a |
+
+Online library: 311 sounds (306 Freesound CC0 + 5 Emmavengers Originals); with the 50 bundled sounds, 361 in total.
 
 | ID | Name | Category | Licence | Freesound ID | Author | Original title | URL |
 |---|---|---|---|---|---|---|---|

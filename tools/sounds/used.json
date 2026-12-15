@@ -920,5 +920,58 @@
    "banned": "2026-12-14"
   }
  },
+ "originals": {
+  "ol_bright_orchestral_phrase": {
+   "name": "Bright Orchestral Phrase",
+   "category": "originals",
+   "license": "Emmavengers-Original",
+   "source": "Suno",
+   "author": "Emmavengers",
+   "url": "https://suno.com/terms",
+   "sha256": "0db9be0bb2e178b88002a8a00af95cc99d1d4b70bcf16f7052c8fc3a6fe0015e",
+   "added": "2026-12-15"
+  },
+  "ol_emmavengers_logo_sting": {
+   "name": "Emmavengers Logo Sting",
+   "category": "originals",
+   "license": "Emmavengers-Original",
+   "source": "Suno",
+   "author": "Emmavengers",
+   "url": "https://suno.com/terms",
+   "sha256": "923339baf55b673d72e0959d7fdaa6f3ce7f6c9245e99dee5513b070462cc330",
+   "added": "2026-12-15"
+  },
+  "ol_heroic_outro_finale": {
+   "name": "Heroic Outro Finale",
+   "category": "originals",
+   "license": "Emmavengers-Original",
+   "source": "Suno",
+   "author": "Emmavengers",
+   "url": "https://suno.com/terms",
+   "sha256": "687d376cdff1029aa5afc174848888ce39e4dddc5365654020b2b1f890b84194",
+   "added": "2026-12-15"
+  },
+  "ol_minor_orchestral_phrase": {
+   "name": "Minor Orchestral Phrase",
+   "category": "originals",
+   "license": "Emmavengers-Original",
+   "source": "Suno",
+   "author": "Emmavengers",
+   "url": "https://suno.com/terms",
+   "sha256": "c458f0eada4f4a6144d9565cf05a358cc700693dedd7e45419658b89b50a3915",
+   "added": "2026-12-15"
+  },
+  "ol_orchestral_theme_phrase": {
+   "name": "Orchestral Theme Phrase",
+   "category": "originals",
+   "license": "Emmavengers-Original",
+   "source": "Suno",
+   "author": "Emmavengers",
+   "url": "https://suno.com/terms",
+   "sha256": "4d278b3695845e03b24872daa234a6db5a03df66ad8686fd8611b3db57c73429",
+   "added": "2026-12-15"
+  }
+ },
+ "originals_note": "Emmavengers Originals: made for Emmavengers with Suno (Emmanuel's Suno Pro account), downloaded via Suno, owned by Emmavengers. Not Freesound, not CC0; exempt from the Freesound no-repeat / CC0 / uploader rules. See sounds/LICENSES.md.",
  "updated": "2026-12-15"
 }

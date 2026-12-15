@@ -38,7 +38,12 @@ SOUNDS = os.path.join(CONTENT, 'sounds'); AUDIO = os.path.join(SOUNDS, 'audio')
 TOOLS = os.path.join(HERE, 'sounds'); LEDGER = os.path.join(TOOLS, 'used.json')
 SR = 48000
 # chip order in the app (Sfx.kt SfxCatalog.CATEGORIES). New categories must also be added in the app (Sfx.kt, SfxPanel.catLabel, strings.xml).
-CATS = ['whoosh', 'cinematic', 'impact', 'notify', 'pop', 'cartoon', 'comedy', 'ui', 'game', 'magic', 'animals', 'ambience']
+CATS = ['originals', 'whoosh', 'cinematic', 'impact', 'notify', 'pop', 'cartoon', 'comedy', 'ui', 'game', 'magic', 'animals', 'ambience']
+# 'originals' (Emmavengers Originals, 2026-12-15) = sounds made for Emmavengers in Suno on Emmanuel's Suno Pro account, owned by Emmavengers.
+# They are NOT Freesound / CC0: they never go through the Freesound weekly batch (its rules - CC0 only, no AI-generated content - apply to Freesound picks only).
+ORIGINAL_CATS = ['originals']
+ORIGINAL_LICENSE = 'Emmavengers-Original'
+def is_original(s): return s.get('category') in ORIGINAL_CATS or s.get('source') == 'Suno'
 MAXDUR = {'ambience': 6.0, 'cinematic': 5.5}; DEFMAX = 4.5
 BAD_UPLOADERS = {'zapsplat.com', 'zapsplat', 'sonniss', 'sonniss.com', 'bbcsoundeffects', 'bbc'}
 BAD_TEXT = re.compile(r'zapsplat|sonniss|pixabay|mixkit|soundsnap|bbc sound|\bbbc\b|ripped from|taken from the game|from the game|copyrighted|all rights reserved|youtube\.com/|not cc0|cc[- ]by|\bAI\b|\bRVC\b|voice changer|text[- ]to[- ]speech|eleven ?labs|ai[- ]generated', re.I)
@@ -109,7 +114,11 @@ def ledger_rebuild():
     for it in bundled_items():
         if 'freesound.org' in it['url']: ids[str(fsid_of(it['url']))] = it['id']; users[it['author']] += 1
         else: users[it['author']] += 0
+    originals = {}
     for s in online_catalog()['sounds']:
+        if is_original(s):                                   # Emmavengers Originals (Suno): no Freesound ID; recorded separately, never flagged
+            originals[s['id']] = dict(name=s['name'], category=s['category'], license=s['license'], source=s.get('source', ''), author=s.get('author', ''),
+                                      url=s.get('url', ''), sha256=s['sha256'], added=s.get('added', '')); continue
         ids[str(fsid_of(s['url']))] = s['id']; users[s['author']] += 1
     packmap = dict(old.get('pack_of', {}))
     for p in glob.glob(os.path.join(TOOLS, 'qa*.json')):    # batch 2 QA file recorded the Freesound pack of each sound
@@ -118,7 +127,9 @@ def ledger_rebuild():
     for k, v in packmap.items(): packs[v] += 1
     banned = dict(old.get('banned', {}))                      # removed / refused IDs: kept forever so a rebuild never lets them back
     for k in banned: ids.pop(k, None)
-    out = dict(freesound_ids=ids, uploaders=dict(users), packs=dict(packs), pack_of=packmap, banned=banned, updated=datetime.date.today().isoformat())
+    out = dict(freesound_ids=ids, uploaders=dict(users), packs=dict(packs), pack_of=packmap, banned=banned, originals=originals,
+               originals_note='Emmavengers Originals: made for Emmavengers with Suno (Emmanuel\'s Suno Pro account), downloaded via Suno, owned by Emmavengers. Not Freesound, not CC0; exempt from the Freesound no-repeat / CC0 / uploader rules. See sounds/LICENSES.md.',
+               updated=datetime.date.today().isoformat())
     jsave(LEDGER, out); return out
 
 # ---------------------------------------------------------------- DSP (ITU-R BS.1770-4, same as the batch-2 pipeline)
@@ -353,7 +364,7 @@ def cmd_check(bid, limit_new=None):
         if v['pack']: packs[v['pack']] += 1; pcat[(v['cat'], v['pack'])] += 1
         if 'publicdomain/zero' not in v['lic']: problems.append('not CC0: ' + id)
         if v['user'].lower() in BAD_UPLOADERS: problems.append('forbidden uploader: ' + id)
-        if v['cat'] not in CATS: problems.append('unknown category ' + id)
+        if v['cat'] not in CATS or v['cat'] in ORIGINAL_CATS: problems.append('unknown category ' + id)   # originals are never added by a Freesound batch
     problems += ['Freesound ID twice in this batch: %s' % k for k, c in seen.items() if c > 1]
     problems += ['uploader over cap (3): %s=%d' % (k, c) for k, c in users.items() if c > 3]
     problems += ['uploader over cap in category: %s' % (k,) for k, c in ucat.items() if c > 2]
@@ -390,6 +401,11 @@ def cmd_check(bid, limit_new=None):
     # 5 whole-library audit: banned uploaders and banned IDs over every online sound
     lib_flags = []
     for s_ in online_catalog()['sounds']:
+        if is_original(s_):                                  # Emmavengers Originals: own licence, checked here instead of the Freesound rules
+            if s_.get('license') != ORIGINAL_LICENSE or s_.get('source') != 'Suno' or s_['category'] not in ORIGINAL_CATS: lib_flags.append('original with wrong licence/source/category: ' + s_['id'])
+            if s_['id'] not in led.get('originals', {}) and 'originals' in led: lib_flags.append('original missing from the ledger: ' + s_['id'])
+            continue
+        if s_['category'] in ORIGINAL_CATS: lib_flags.append('non-original sound in the originals category: ' + s_['id'])
         if s_['author'].lower() in BAD_UPLOADERS: lib_flags.append('forbidden uploader in library: ' + s_['id'])
         if str(fsid_of(s_['url'])) in led.get('banned', {}): lib_flags.append('banned ID in library: ' + s_['id'])
     problems += lib_flags
@@ -423,10 +439,15 @@ def cmd_publish(bid):
     old = online_catalog(); version = old.get('version', 0) + (0 if old.get('digest') == digest else 1)
     out = {'schema': 1, 'version': version, 'updated': B.DATE, 'digest': digest, 'note': old.get('note', ''), 'categories': CATS, 'sounds': cat['sounds']}
     jsave(os.path.join(SOUNDS, 'catalog.json'), out)
-    head = open(os.path.join(SOUNDS, 'LICENSES.md')).read().split('| ID |')[0].rstrip() + '\n\n'
+    head = open(os.path.join(SOUNDS, 'LICENSES.md')).read().split('| ID | Name | Category | Licence | Freesound ID')[0].rstrip() + '\n\n'   # the Freesound table header (the Emmavengers Originals section has its own table)
     head = re.sub(r'\nBatch log:.*?(?=\n\n)', '', head, flags=re.S)
-    L = [head.rstrip(), '', '| ID | Name | Category | Licence | Freesound ID | Author | Original title | URL |', '|---|---|---|---|---|---|---|---|']
-    for s in cat['sounds']: L.append('| ' + ' | '.join(rows[s['id']]) + ' |')
+    orig_sec = ''
+    if '\n## Emmavengers Originals' in head:                 # keep the Suno originals section (it sits between the header text and the Freesound table)
+        head, rest = head.split('\n## Emmavengers Originals', 1); orig_sec = '\n## Emmavengers Originals' + rest
+    L = [head.rstrip()] + ([orig_sec.rstrip(), ''] if orig_sec else []) + ['', '| ID | Name | Category | Licence | Freesound ID | Author | Original title | URL |', '|---|---|---|---|---|---|---|---|']
+    for s in cat['sounds']:
+        if is_original(s): continue                          # listed in the Emmavengers Originals section, not in the Freesound table
+        L.append('| ' + ' | '.join(rows[s['id']]) + ' |')
     open(os.path.join(SOUNDS, 'LICENSES.md'), 'w').write('\n'.join(L) + '\n')
     led = ledger_rebuild(); tot = sum(os.path.getsize(os.path.join(AUDIO, f)) for f in os.listdir(AUDIO))
     shutil.copy(os.path.join(d, 'qa.json'), os.path.join(TOOLS, 'qa_batch%s.json' % bid)); shutil.copy(os.path.join(d, 'check.json'), os.path.join(TOOLS, 'check_batch%s.json' % bid))

@@ -66,8 +66,8 @@ At p = 1 the outgoing clip must be gone (the validator checks this).
   The catalog version goes up by itself when the content changes. A template needing a newer app sets minSchema; older apps skip it.
 
 ## Sound FX (online library)
-* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes; now 4) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
-* 306 real CC0 recordings (ids ol_*) in 12 categories, on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice. Batch 1-2 = 128 sounds in 8 categories; batch 3 (2026-12-14) = +176 and 4 new categories: impact, game, magic, animals. Apps older than batch 3 skip entries whose category they do not know (they keep working, they just do not list those sounds).
+* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes; now 5) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
+* 311 online sounds in 13 categories: 306 real CC0 recordings (ids ol_*) in 12 categories plus 5 Emmavengers Originals (category originals, added 2026-12-15, catalog v5: sounds made for Emmavengers with Suno on Emmanuel's Suno Pro account, owned by Emmavengers, licence Emmavengers-Original, not CC0; see sounds/LICENSES.md), on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice. Batch 1-2 = 128 sounds in 8 categories; batch 3 (2026-12-14) = +176 and 4 new categories: impact, game, magic, animals. Apps older than batch 3 (and any app that does not know the originals category or its licence) skip entries whose category or licence they do not know (they keep working, they just do not list those sounds).
 * Licences and provenance: sounds/LICENSES.md. Used Freesound IDs / uploaders / packs: tools/sounds/used.json (the no-repeat ledger).
 
 ### Sound FX weekly batch (tools/sfx_batch.py)
