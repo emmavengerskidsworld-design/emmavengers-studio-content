@@ -265,8 +265,8 @@ def main():
         th = os.path.join(OUT, "vfx-thumbs", e["id"] + ".webp")
         if os.path.exists(th):
             import thumbs as _t; tb = open(th, "rb").read(); e["thumb"] = dict(_t.meta(tb, "vfx-thumbs/" + e["id"] + ".webp"), **vfx.THUMB)
-    version = old.get("version", 0) + (1 if [e["sha256"] for e in old.get("motions", []) + old.get("transitions", [])] + [e["sha256"] + str(e.get("thumb", {}).get("sha256")) for e in old.get("videoEffects", [])]
-                                         != [e["sha256"] for e in entries + tentries] + [e["sha256"] + str(e.get("thumb", {}).get("sha256")) for e in ventries] else 0)
+    version = old.get("version", 0) + (1 if [e["sha256"] for e in old.get("motions", []) + old.get("transitions", [])] + [e["sha256"] + str(e.get("thumb", {}).get("sha256")) + str(e.get("cost")) for e in old.get("videoEffects", [])]
+                                         != [e["sha256"] for e in entries + tentries] + [e["sha256"] + str(e.get("thumb", {}).get("sha256")) + str(e.get("cost")) for e in ventries] else 0)
     cats = ALL_CATS
     cat = {"schema": 1, "version": max(version, 1), "updated": datetime.date.today().isoformat(), "minRenderer": 1, "categories": cats, "chips": CHIPS,
            "thumbSpec": {"frames": thumbs.FRAMES, "cols": thumbs.COLS, "fps": thumbs.FPS, "size": thumbs.SIZE}, "motions": entries,
