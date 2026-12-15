@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": 3,
- "updated": "2026-12-14",
- "digest": "5f5734928322280af3959d137e0409d2085505bf5ef09a48ae2dc0c12d7f2420",
+ "version": 4,
+ "updated": "2026-12-15",
+ "digest": "61a41560f817bac2842e87ed027c364d248c7760d60f67e97fd1f501c52265ad",
  "note": "Emmavengers Studio online Sound FX. Every sound is CC0 1.0: free for commercial use, no credit required. Provenance: sounds/LICENSES.md",
  "categories": [
   "whoosh",
@@ -4135,6 +4135,28 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_wolf_whistle",
+   "name": "Wolf Whistle",
+   "category": "cartoon",
+   "tags": [
+    "wolf",
+    "whistle",
+    "cartoon",
+    "comical",
+    "toon",
+    "whistling"
+   ],
+   "durationMs": 875,
+   "bytes": 11670,
+   "sha256": "272d6b6ba65af65a39ce6f5e875636927ab654c6c4fb46ba138e260d0922653d",
+   "file": "audio/ol_wolf_whistle.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "deleted_user_4389770",
+   "url": "https://freesound.org/people/deleted_user_4389770/sounds/241258/",
+   "added": "2026-12-14"
+  },
+  {
    "id": "ol_xylophone_run",
    "name": "Xylophone Run",
    "category": "cartoon",
@@ -5728,6 +5750,29 @@
    "source": "Freesound",
    "author": "SpaceJoe",
    "url": "https://freesound.org/people/SpaceJoe/sounds/486578/",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "ol_slot_machine_payout",
+   "name": "Slot Machine Payout",
+   "category": "game",
+   "tags": [
+    "slot",
+    "machine",
+    "payout",
+    "slots",
+    "coins",
+    "jackpot",
+    "slotmachine"
+   ],
+   "durationMs": 3819,
+   "bytes": 47879,
+   "sha256": "035666880b7969f3c11d89012a0abe84ae9fc1155365b856ec5b2f86422146fc",
+   "file": "audio/ol_slot_machine_payout.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "jack126guy",
+   "url": "https://freesound.org/people/jack126guy/sounds/361346/",
    "added": "2026-12-14"
   },
   {

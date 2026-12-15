@@ -138,5 +138,5 @@ a('ui', [
 
 # 25 highlights for the preview reel (names as published)
 REEL = ['Funky Swoosh', 'Braam Hit', 'Short Riser', 'Orchestral Bass Drum Hit', 'Horror Sting', 'Glass Shatter', 'Metal Door Slam', 'Wood Smash', 'Kyoto Temple Bell', 'Tubular Bell',
-        'Sleigh Bells', 'Bubbling Water', 'Soda Bottle Fizz', 'Cuckoo Clock', 'Sneeze', 'Evil Laugh', 'Yeehaw', 'Coin Bag Shake', 'Treasure Chest Open', 'Spell Cast',
+        'Sleigh Bells', 'Bubbling Water', 'Soda Bottle Fizz', 'Wolf Whistle', 'Sneeze', 'Evil Laugh', 'Yeehaw', 'Slot Machine Payout', 'Treasure Chest Open', 'Spell Cast',
         'Dragon Roar', 'Item Sparkle', 'Rooster Crow', 'Duck Quack', 'Waterfall', 'Rope Swing', 'Alarm Clock', 'Cow Moo']

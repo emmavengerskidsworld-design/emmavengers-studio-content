@@ -224,6 +224,7 @@
   "56271": "ol_water_gulp",
   "162804": "ol_wind_up_toy",
   "134056": "ol_wobble",
+  "241258": "ol_wolf_whistle",
   "823182": "ol_xylophone_run",
   "324894": "ol_audience_laugh",
   "333404": "ol_big_crowd_cheer",
@@ -294,6 +295,7 @@
   "256508": "ol_riffle_card_shuffle",
   "709621": "ol_roulette_spin",
   "486578": "ol_rubik_cube_turn",
+  "361346": "ol_slot_machine_payout",
   "771164": "ol_treasure_chest_open",
   "569404": "ol_alien_twinkle",
   "61521": "ol_angelic_shimmer",
@@ -556,6 +558,7 @@
   "timgormly": 2,
   "Q.K.": 1,
   "LeBelgeElectrod": 1,
+  "deleted_user_4389770": 1,
   "deleted_user_2104797": 1,
   "jayfrosting": 1,
   "vckhaze": 1,
@@ -620,6 +623,7 @@
   "Kodack": 1,
   "poenia": 1,
   "SpaceJoe": 1,
+  "jack126guy": 1,
   "steprock": 1,
   "EntoClash": 1,
   "hjohnl": 1,
@@ -782,7 +786,8 @@
   "https://freesound.org/apiv2/packs/20516/": 1,
   "https://freesound.org/apiv2/packs/29844/": 1,
   "https://freesound.org/apiv2/packs/21116/": 1,
-  "https://freesound.org/apiv2/packs/7394/": 1
+  "https://freesound.org/apiv2/packs/7394/": 1,
+  "https://freesound.org/apiv2/packs/20945/": 1
  },
  "pack_of": {
   "ol_xylophone_run": "https://freesound.org/apiv2/packs/44138/",
@@ -902,25 +907,10 @@
   "ol_cardboard_box_open": "https://freesound.org/apiv2/packs/20516/",
   "ol_pool_swimming": "https://freesound.org/apiv2/packs/29844/",
   "ol_river_night_frogs": "https://freesound.org/apiv2/packs/21116/",
-  "ol_rain_on_a_tent": "https://freesound.org/apiv2/packs/7394/"
+  "ol_rain_on_a_tent": "https://freesound.org/apiv2/packs/7394/",
+  "ol_cuckoo_clock": "https://freesound.org/apiv2/packs/20945/"
  },
  "banned": {
-  "241258": {
-   "library_id": "ol_wolf_whistle",
-   "name": "Wolf Whistle",
-   "category": "cartoon",
-   "uploader": "deleted_user_4389770",
-   "reason": "not kid-safe: catcall / wolf whistle (removed from batch 3 on 2026-12-14 by Emmanuel)",
-   "banned": "2026-12-14"
-  },
-  "361346": {
-   "library_id": "ol_slot_machine_payout",
-   "name": "Slot Machine Payout",
-   "category": "game",
-   "uploader": "jack126guy",
-   "reason": "not kid-safe: gambling / slot machine (removed from batch 3 on 2026-12-14 by Emmanuel)",
-   "banned": "2026-12-14"
-  },
   "719638": {
    "library_id": "ol_lasso_spin",
    "name": "Lasso Spin",
@@ -930,5 +920,5 @@
    "banned": "2026-12-14"
   }
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-15"
 }

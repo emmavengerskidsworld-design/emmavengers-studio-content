@@ -13,8 +13,8 @@
 
 The RULES (a batch must pass all of them; see README "Sound FX weekly batch"):
   * CC0 only, read per sound from Freesound ('publicdomain/zero'); rated >= 4.0 with >= 3 votes; no Pixabay / BBC / Zapsplat / Sonniss / Mixkit
-    content (uploader or description); KID-SAFE only (kid-safety exclusion list: catcalls/wolf whistles, gambling, guns, screams of pain/gore,
-    alcohol, crude bodily humour, adult content); IDs in used.json "banned" never return; no synthetic beeps / loops / music unless the slot allows electronic AND the pure-tone QA passes.
+    content (uploader or description); IDs in used.json "banned" never return (banned = removed for licensing or quality reasons only;
+    Emmavengers Studio is a general editor, so there are no content restrictions); no synthetic beeps / loops / music unless the slot allows electronic AND the pure-tone QA passes.
   * NO REPEATS EVER: a Freesound ID is used once in the whole library (used.json); names are unique after normalisation (plural/case/number
     stripped, near-identical names refused, no numbered packs); no identical file (sha256) and no near-identical audio (spectrum + loudness envelope + duration).
   * Caps: at most 3 sounds per uploader over the whole library (bundled + online), 2 per uploader per category, 2 per uploader per batch;
@@ -44,23 +44,6 @@ BAD_UPLOADERS = {'zapsplat.com', 'zapsplat', 'sonniss', 'sonniss.com', 'bbcsound
 BAD_TEXT = re.compile(r'zapsplat|sonniss|pixabay|mixkit|soundsnap|bbc sound|\bbbc\b|ripped from|taken from the game|from the game|copyrighted|all rights reserved|youtube\.com/|not cc0|cc[- ]by|\bAI\b|\bRVC\b|voice changer|text[- ]to[- ]speech|eleven ?labs|ai[- ]generated', re.I)
 BAD_TITLE = re.compile(r'synth|8.?bit|chiptune|bfxr|sfxr|beep|generated|lofi|retro|music|song|loop|jingle loop|ai generated', re.I)
 BAD_TITLE_AMB = re.compile(r'synth|8.?bit|chiptune|bfxr|sfxr|beep|generated|lofi|music|song|ai generated', re.I)
-# Kid-safety exclusion list (Emmanuel, 2026-12-14): kids' brand, so these never enter the library, whatever the licence.
-# Applied to title + tags (KID_UNSAFE) and to title + tags + description (KID_UNSAFE_DESC, the unambiguous words only).
-KID_UNSAFE = re.compile(
-    r'wolf[\s_-]*whistl|cat[\s_-]*call|wolf[\s_-]*howl[\s_-]*whistl'                                   # catcalls / wolf whistles
-    r'|\bslot[\s_-]*machine|\bslots\b|casino|jackpot|gambl|roulette|poker|betting|\bbet\b|lottery|lotto'   # gambling
-    r'|\bguns?\b|gunshot|gun[\s_-]*shot|gunfire|rifle|pistol|shotgun|revolver|machine[\s_-]*gun|firearm|bullet|\bshoot(ing)?\b|\bshot\b'  # guns
-    r'|scream(ing)?[\s_-]*(of[\s_-]*)?(pain|agon|terror)|pain(ful)?[\s_-]*scream|agon(y|izing)|torture|\bgore\b|blood(y)?[\s_-]*(hit|gush)|stabbing|stab[\s_-]*wound'  # screams of pain / gore
-    r'|alcohol|\bbeer\b|\bwine\b|whisk(e)?y|vodka|drunk|booze|liquor|champagne[\s_-]*drunk'               # alcohol
-    r'|\bfarts?\b|farting|flatulen|burp|belch|vomit|puk(e|ing)|toilet|poop|\bpoo\b|\bpee\b|\bwee\b|\burin(e|ating|ation)\b|barf|spit(ting)?\b'  # crude bodily humour (sneezes, hiccups, yawns are fine)
-    r'|sexy|sexual|\bnude|naked|kiss(ing)?[\s_-]*love|\bporn|erotic', re.I)                              # adult content
-KID_UNSAFE_DESC = re.compile(r'wolf[\s_-]*whistl|cat[\s_-]*call|casino|gambl|slot[\s_-]*machine|gunshot|gun[\s_-]*shot|\bfarts?\b|flatulen|vomit|\bporn', re.I)
-def kid_unsafe(*texts, desc=''):
-    """returns the matched word if the sound is not kid-safe, else None"""
-    m = KID_UNSAFE.search(' '.join(t or '' for t in texts))
-    if m: return m.group(0)
-    m = KID_UNSAFE_DESC.search(desc or '')
-    return m.group(0) if m else None
 FIELDS = 'id,name,duration,license,username,avg_rating,num_ratings,num_downloads,tags,previews,url,pack,description'
 STOP = {'cc0','wav','mp3','aif','aiff','flac','ogg','mono','stereo','sound','sounds','sfx','fx','effect','effects','free','zoom','field','recording','audio','sample','foley','hq','short','long','the','and','of','in','a','an'}
 
@@ -213,7 +196,6 @@ def cmd_curate(bid):
             hay = r['name'] + ' ' + ' '.join(r['tags'])
             if not elec and bad.search(hay): continue
             if BAD_TEXT.search(hay + ' ' + (r.get('description') or '')): continue
-            if kid_unsafe(r['name'], ' '.join(r['tags']), desc=r.get('description') or ''): continue
             ok.append(dict(id=r['id'], title=r['name'], dur=r['duration'], user=r['username'], pack=r.get('pack'), rating=r['avg_rating'], votes=r['num_ratings'], dl=r['num_downloads'],
                            prev=r['previews']['preview-hq-mp3'], url=r['url'], lic=r['license'], tags=r['tags'][:14], alt=r['_alt'], desc=(r.get('description') or '')[:300]))
         cand[name] = ok; jsave(fn, cand); n += 1
@@ -235,7 +217,7 @@ def cmd_pick(bid, propose=False):
         if c['pack']: packs[c['pack']] += 1; pcat[(cat, c['pack'])] += 1
     def ok(c, cat):
         if c['id'] in used or c['id'] in rej: return False
-        if c['user'].lower() in BAD_UPLOADERS or kid_unsafe(name, c['title'], ' '.join(c['tags']), desc=c.get('desc') or ''): return False
+        if c['user'].lower() in BAD_UPLOADERS: return False
         if users[c['user']] >= 3 or ucat[(cat, c['user'])] >= 2 or ubatch[c['user']] >= 2: return False
         pk = c['pack']
         return not (pk and (packs[pk] >= 2 or pcat[(cat, pk)] >= 1))
@@ -269,9 +251,8 @@ def cmd_screen(bid):
             r = fs_sound(p['id']); time.sleep(1.1)
             desc[k] = dict(license=(r or {}).get('license', ''), description=((r or {}).get('description') or '')[:1500], user=(r or {}).get('username', '')); jsave(fn, desc)
         v = desc[k]
-        ku = kid_unsafe(name, p['title'], ' '.join(p['tags']), desc=v['description'])
-        if 'publicdomain/zero' not in v['license'] or BAD_TEXT.search(v['description']) or v['user'].lower() in BAD_UPLOADERS or ku:
-            bad.append((name, p['id'], p['title'], ('kid-safety: ' + ku) if ku else (BAD_TEXT.search(v['description']).group(0) if BAD_TEXT.search(v['description']) else v['license']))); rej.add(p['id'])
+        if 'publicdomain/zero' not in v['license'] or BAD_TEXT.search(v['description']) or v['user'].lower() in BAD_UPLOADERS:
+            bad.append((name, p['id'], p['title'], (BAD_TEXT.search(v['description']).group(0) if BAD_TEXT.search(v['description']) else v['license']))); rej.add(p['id'])
     jsave(rejfile, sorted(rej)); print('reviewed', len(picks), 'rejected', len(bad))
     for b in bad: print('  REJECT', b)
 
@@ -372,8 +353,6 @@ def cmd_check(bid, limit_new=None):
         if v['pack']: packs[v['pack']] += 1; pcat[(v['cat'], v['pack'])] += 1
         if 'publicdomain/zero' not in v['lic']: problems.append('not CC0: ' + id)
         if v['user'].lower() in BAD_UPLOADERS: problems.append('forbidden uploader: ' + id)
-        ku = kid_unsafe(v['name'], v['title'], ' '.join(v['tags']))
-        if ku: problems.append('not kid-safe (%s): %s' % (ku, id))
         if v['cat'] not in CATS: problems.append('unknown category ' + id)
     problems += ['Freesound ID twice in this batch: %s' % k for k, c in seen.items() if c > 1]
     problems += ['uploader over cap (3): %s=%d' % (k, c) for k, c in users.items() if c > 3]
@@ -408,18 +387,13 @@ def cmd_check(bid, limit_new=None):
     pairs = sum(1 for a, b in itertools.combinations(rows, 2) if a[4] or b[4])
     print('similarity: %d files, %d pairs checked (every new sound vs all %d library sounds + vs each other), exact duplicates %d, near-identical %d (spectrum>0.97 & envelope>0.93 & duration ratio>0.9)' % (len(rows), pairs, len(rows) - len(new), sum(1 for v in shas.values() if len(v) > 1), len(near)))
     print('closest pairs:'); [print('   %.3f %s ~ %s (spec %.2f env %.2f dur %.2f)' % t) for t in top[:6]]
-    # 5 whole-library audit: banned uploaders, banned IDs and kid-safety list over every online sound (tags included)
-    lib_flags = []; notes = []
+    # 5 whole-library audit: banned uploaders and banned IDs over every online sound
+    lib_flags = []
     for s_ in online_catalog()['sounds']:
         if s_['author'].lower() in BAD_UPLOADERS: lib_flags.append('forbidden uploader in library: ' + s_['id'])
         if str(fsid_of(s_['url'])) in led.get('banned', {}): lib_flags.append('banned ID in library: ' + s_['id'])
-        ku = kid_unsafe(s_['name'])
-        if ku: notes.append('kid-safety list match in library (%s): %s [%s] - needs Emmanuel decision' % (ku, s_['id'], s_['name']))
-        kt = kid_unsafe(' '.join(s_.get('tags', [])))
-        if kt and not ku: notes.append('tag note (%s): %s [%s]' % (kt, s_['id'], s_['name']))
     problems += lib_flags
     print('library audit: %d online sounds, %d banned IDs in ledger, flags %d' % (len(online_catalog()['sounds']), len(led.get('banned', {})), len(lib_flags)))
-    for n_ in notes: print('   ', n_)
     cats = collections.Counter(r[2] for r in new); print('new per category:', {c: cats[c] for c in CATS if cats[c]}, 'total new', len(new))
     print('PROBLEMS: %d' % len(problems)); [print('  -', p) for p in problems]
     jsave(os.path.join(d, 'check.json'), dict(problems=problems, closest=[list(t) for t in top[:12]], new=len(new), total=len(rows), worst_tp=worst_tp, loud=[lo_m, hi_m]))

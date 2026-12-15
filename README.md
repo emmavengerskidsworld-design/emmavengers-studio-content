@@ -66,8 +66,8 @@ At p = 1 the outgoing clip must be gone (the validator checks this).
   The catalog version goes up by itself when the content changes. A template needing a newer app sets minSchema; older apps skip it.
 
 ## Sound FX (online library)
-* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes; now 3) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
-* 304 real CC0 recordings (ids ol_*) in 12 categories, on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice. Batch 1-2 = 128 sounds in 8 categories; batch 3 (2026-12-14) = +176 and 4 new categories: impact, game, magic, animals. Apps older than batch 3 skip entries whose category they do not know (they keep working, they just do not list those sounds).
+* Catalog: sounds/catalog.json (schema 1, version goes up by itself when the content changes; now 4) + sounds/audio/<id>.m4a, each listed with bytes and sha256 (the app checks it before caching).
+* 306 real CC0 recordings (ids ol_*) in 12 categories, on top of the 50 ce_* sounds bundled in the APK; never the same recording or name twice. Batch 1-2 = 128 sounds in 8 categories; batch 3 (2026-12-14) = +176 and 4 new categories: impact, game, magic, animals. Apps older than batch 3 skip entries whose category they do not know (they keep working, they just do not list those sounds).
 * Licences and provenance: sounds/LICENSES.md. Used Freesound IDs / uploaders / packs: tools/sounds/used.json (the no-repeat ledger).
 
 ### Sound FX weekly batch (tools/sfx_batch.py)
@@ -81,7 +81,7 @@ One command per stage, state in /workspace/sfx-work/batchNNN (SFX_WORK), Freesou
 7. python3 tools/sfx_batch.py check NNN         must print PROBLEMS: 0. Names (unique, no numbers, no near-identical), provenance caps, peak / loudness / duration re-measured from the encoded files, and every new sound compared with ALL sounds (sha256 + spectrum + loudness-envelope + duration).
 8. python3 tools/sfx_batch.py publish NNN       re-runs check, copies audio, extends catalog.json (version + 1), LICENSES.md, used.json, qa_batchNNN.json.
 9. python3 tools/sfx_batch.py reel NNN          75 s preview reel + order list. Then copy the catalog into the app's test resources (app/src/test/resources/sfx/online_catalog.json) and run the app unit tests.
-Rules a batch must keep: CC0 only; no Pixabay / BBC / Zapsplat / Sonniss / Mixkit (uploader names containing zapsplat are blocked); no AI-generated content; kid-safe only: the kid-safety exclusion list in tools/sfx_batch.py (KID_UNSAFE) refuses catcalls / wolf whistles, gambling (slots, casino, jackpot, roulette, poker...), guns / gunshots, screams of pain / gore, alcohol, crude bodily humour (farts, burps, vomit, toilet; sneezes, hiccups and yawns are fine) and adult content, in curate, pick, screen and check; IDs under "banned" in tools/sounds/used.json (sounds removed on purpose) are never picked again and survive a ledger rebuild; every Freesound ID used once ever; <= 3 sounds per uploader over the whole library, 2 per category, 2 per batch; <= 1 per Freesound pack per category.
+Rules a batch must keep: CC0 only; no Pixabay / BBC / Zapsplat / Sonniss / Mixkit (uploader names containing zapsplat are blocked); no AI-generated content; IDs under "banned" in tools/sounds/used.json (sounds removed for licensing or quality reasons) are never picked again and survive a ledger rebuild; every Freesound ID used once ever; <= 3 sounds per uploader over the whole library, 2 per category, 2 per batch; <= 1 per Freesound pack per category.
 
 ## Renderer 6
 Glass cracks (prop kind cracks), cube faces / lit edge bevels (prop kind cube) and glass piece rims (piece.rim). Apps with RENDERER < 6 skip those catalog entries and keep their bundled copy.

@@ -5456,5 +5456,63 @@
   "bytes": 54765,
   "sha256": "6e8c48c8904018c7956773f029ae9db925d86fb2ce711a7fe4044659c1c83dae",
   "replacement_for": "ol_lasso_spin"
+ },
+ "ol_wolf_whistle": {
+  "slot": "Wolf Whistle",
+  "name": "Wolf Whistle",
+  "cat": "cartoon",
+  "fsid": 241258,
+  "title": "Wolf  Whistle.wav",
+  "user": "deleted_user_4389770",
+  "pack": null,
+  "url": "https://freesound.org/people/deleted_user_4389770/sounds/241258/",
+  "lic": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "tags": [
+   "cartoon",
+   "comical",
+   "toon",
+   "whistle",
+   "whistling",
+   "wolf"
+  ],
+  "alt": "wolf whistle",
+  "ms": 875,
+  "tp": -7.79,
+  "I": -16.6,
+  "M": -16.0,
+  "flat": -45.2,
+  "peaks": 11,
+  "active": 1.0,
+  "clipruns": 0,
+  "bytes": 11670,
+  "sha256": "272d6b6ba65af65a39ce6f5e875636927ab654c6c4fb46ba138e260d0922653d"
+ },
+ "ol_slot_machine_payout": {
+  "slot": "Slot Machine",
+  "name": "Slot Machine Payout",
+  "cat": "game",
+  "fsid": 361346,
+  "title": "slot machine payout.wav",
+  "user": "jack126guy",
+  "pack": null,
+  "url": "https://freesound.org/people/jack126guy/sounds/361346/",
+  "lic": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "tags": [
+   "coins",
+   "jackpot",
+   "payout",
+   "slot-machine"
+  ],
+  "alt": "slot machine",
+  "ms": 3819,
+  "tp": -2.43,
+  "I": -17.4,
+  "M": -16.1,
+  "flat": -3.0,
+  "peaks": 117,
+  "active": 1.0,
+  "clipruns": 0,
+  "bytes": 47879,
+  "sha256": "035666880b7969f3c11d89012a0abe84ae9fc1155365b856ec5b2f86422146fc"
  }
 }
