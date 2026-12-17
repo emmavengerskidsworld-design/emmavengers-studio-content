@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": 5,
- "updated": "2026-12-15",
- "digest": "1d32166e6ca9a46bde0bcf7e7a20eda4284556d221533473ce917d65b2b5385d",
+ "version": 6,
+ "updated": "2026-12-17",
+ "digest": "490e1833f4938c78ab66b3164238e6be212f8c02684f82864348a5fb2a67eecb",
  "note": "Emmavengers Studio online Sound FX. Freesound sounds are CC0 1.0: free for commercial use, no credit required. Emmavengers Originals (category originals) are made for Emmavengers with Suno and owned by Emmavengers. Provenance: sounds/LICENSES.md",
  "categories": [
   "originals",
@@ -154,6 +154,32 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_bamboo_stick_whoosh",
+   "name": "Bamboo Stick Whoosh",
+   "category": "whoosh",
+   "tags": [
+    "bamboo",
+    "stick",
+    "whoosh",
+    "staff",
+    "swing",
+    "air",
+    "attack",
+    "fwoosh",
+    "swish",
+    "swoosh"
+   ],
+   "durationMs": 363,
+   "bytes": 4075,
+   "sha256": "6033de2f9866d75b0663ea526a968c08cb98b8ef47468da821f824913ab03c19",
+   "file": "audio/ol_bamboo_stick_whoosh.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Nightflame",
+   "url": "https://freesound.org/people/Nightflame/sounds/422513/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_bamboo_whip",
    "name": "Bamboo Whip",
    "category": "whoosh",
@@ -176,6 +202,26 @@
    "author": "UnderlinedDesigns",
    "url": "https://freesound.org/people/UnderlinedDesigns/sounds/191766/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_bat_swoosh",
+   "name": "Bat Swoosh",
+   "category": "whoosh",
+   "tags": [
+    "bat",
+    "swoosh",
+    "swing",
+    "whoosh"
+   ],
+   "durationMs": 917,
+   "bytes": 12355,
+   "sha256": "e207f80ffcbdc85d69f2187958dafe62d23ca9d741b21138ffb0cfea5b9babd1",
+   "file": "audio/ol_bat_swoosh.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "MrGungus",
+   "url": "https://freesound.org/people/MrGungus/sounds/766542/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_book_close",
@@ -500,6 +546,28 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_jet_flyby",
+   "name": "Jet Flyby",
+   "category": "whoosh",
+   "tags": [
+    "jet",
+    "flyby",
+    "pass",
+    "fly",
+    "flight",
+    "interior"
+   ],
+   "durationMs": 4501,
+   "bytes": 56522,
+   "sha256": "e36641c547e66569c241703ba8e5edda947291f383bcf336f82fb30ad6981ddc",
+   "file": "audio/ol_jet_flyby.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "SylvesterTheTalkingCat",
+   "url": "https://freesound.org/people/SylvesterTheTalkingCat/sounds/515245/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_light_swoosh",
    "name": "Light Swoosh",
    "category": "whoosh",
@@ -552,6 +620,26 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_metal_swoosh",
+   "name": "Metal Swoosh",
+   "category": "whoosh",
+   "tags": [
+    "metal",
+    "swoosh",
+    "whoosh",
+    "rolling"
+   ],
+   "durationMs": 1003,
+   "bytes": 13187,
+   "sha256": "4aa27e5e4efb8b1c6866118ecbd25d97d783aaf2d02ad28d423215db73987cbe",
+   "file": "audio/ol_metal_swoosh.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "HenKonen",
+   "url": "https://freesound.org/people/HenKonen/sounds/682143/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_metallic_swipe",
    "name": "Metallic Swipe",
    "category": "whoosh",
@@ -602,6 +690,27 @@
    "author": "JanIsAGuy",
    "url": "https://freesound.org/people/JanIsAGuy/sounds/432804/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_page_turn",
+   "name": "Page Turn",
+   "category": "whoosh",
+   "tags": [
+    "page",
+    "turn",
+    "turning",
+    "flip",
+    "paper"
+   ],
+   "durationMs": 1579,
+   "bytes": 20339,
+   "sha256": "be84c45a76f8f265f6d7bca8dc0a6833c39887f8f7eb76fe050e55d7fbc317e5",
+   "file": "audio/ol_page_turn.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "davidbain",
+   "url": "https://freesound.org/people/davidbain/sounds/136778/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_paper_flip",
@@ -787,6 +896,32 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_slowed_whoosh",
+   "name": "Slowed Whoosh",
+   "category": "whoosh",
+   "tags": [
+    "slowed",
+    "whoosh",
+    "slow",
+    "electricracket",
+    "frav",
+    "hypercardioid",
+    "mke",
+    "sennheiser",
+    "shotgunmic",
+    "tascam"
+   ],
+   "durationMs": 555,
+   "bytes": 7719,
+   "sha256": "fbb40a7f82df11dd5fd23122dd22fb144d226e93981881f473355e14f7ec4dcd",
+   "file": "audio/ol_slowed_whoosh.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Sadiquecat",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/814916/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_smoke_puff",
    "name": "Smoke Puff",
    "category": "whoosh",
@@ -811,6 +946,30 @@
    "author": "qubodup",
    "url": "https://freesound.org/people/qubodup/sounds/714257/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_stick_swing",
+   "name": "Stick Swing",
+   "category": "whoosh",
+   "tags": [
+    "stick",
+    "swing",
+    "axe",
+    "whoosh",
+    "swinging",
+    "swish",
+    "swoosh",
+    "wind"
+   ],
+   "durationMs": 363,
+   "bytes": 3606,
+   "sha256": "c3b7eb03cbc9bebfeea6eb687c8165e5274ba3ddf3ce8578acc894df9a5a9f9b",
+   "file": "audio/ol_stick_swing.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "ZHRØ",
+   "url": "https://freesound.org/people/ZHR%C3%98/sounds/514162/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_stick_swish",
@@ -885,6 +1044,46 @@
    "author": "PorkMuncher",
    "url": "https://freesound.org/people/PorkMuncher/sounds/263595/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_swipe_scrape",
+   "name": "Swipe Scrape",
+   "category": "whoosh",
+   "tags": [
+    "swipe",
+    "scrape",
+    "metallic"
+   ],
+   "durationMs": 1387,
+   "bytes": 18164,
+   "sha256": "b8d2e422f85d3242580d91763985f55dd2eaf9679e39d6cdb8c93624d17a96b2",
+   "file": "audio/ol_swipe_scrape.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Caitlin_100",
+   "url": "https://freesound.org/people/Caitlin_100/sounds/398404/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_sword_swing",
+   "name": "Sword Swing",
+   "category": "whoosh",
+   "tags": [
+    "sword",
+    "swing",
+    "swoosh",
+    "handle",
+    "weapon"
+   ],
+   "durationMs": 981,
+   "bytes": 13169,
+   "sha256": "671979ba4988c0142b09ebfb0ab4287a4c3ec70af1f83f8b83eac4e7fad3e39f",
+   "file": "audio/ol_sword_swing.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "julianmateo_",
+   "url": "https://freesound.org/people/julianmateo_/sounds/522701/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_sword_unsheath",
@@ -974,6 +1173,24 @@
    "author": "SciFiSounds",
    "url": "https://freesound.org/people/SciFiSounds/sounds/529925/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_whip_zoom_whoosh",
+   "name": "Whip Zoom Whoosh",
+   "category": "whoosh",
+   "tags": [
+    "whip",
+    "whoosh"
+   ],
+   "durationMs": 2133,
+   "bytes": 27266,
+   "sha256": "ac393a718b47f9d0bdc07cdff889a4c08a9f5309fa5833923490a39d07f1ff24",
+   "file": "audio/ol_whip_zoom_whoosh.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "BennettFilmTeacher",
+   "url": "https://freesound.org/people/BennettFilmTeacher/sounds/486234/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_whoosh_sweep",
@@ -1075,6 +1292,27 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_braam_blast",
+   "name": "Braam Blast",
+   "category": "cinematic",
+   "tags": [
+    "braam",
+    "blast",
+    "braams",
+    "cinematic",
+    "dramatic"
+   ],
+   "durationMs": 1344,
+   "bytes": 17624,
+   "sha256": "d345bb7aeab456d5c65cf8289353bf58145e60977df1aceca87606c25d8ef57f",
+   "file": "audio/ol_braam_blast.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "XHALE303",
+   "url": "https://freesound.org/people/XHALE303/sounds/592039/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_braam_hit",
    "name": "Braam Hit",
    "category": "cinematic",
@@ -1123,6 +1361,48 @@
    "author": "bevibeldesign",
    "url": "https://freesound.org/people/bevibeldesign/sounds/350433/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_build_up",
+   "name": "Build Up",
+   "category": "cinematic",
+   "tags": [
+    "build",
+    "buildup",
+    "bassswoosh",
+    "electronic",
+    "noise",
+    "techno",
+    "tone",
+    "wavebuild"
+   ],
+   "durationMs": 5504,
+   "bytes": 67914,
+   "sha256": "a0e57e582f9b91c2c683240b0c6faa402ee96135c9fa7fd09a0422b419e7ae62",
+   "file": "audio/ol_build_up.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "cosmicchill",
+   "url": "https://freesound.org/people/cosmicchill/sounds/138005/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_cello_note",
+   "name": "Cello Note",
+   "category": "cinematic",
+   "tags": [
+    "cello",
+    "note"
+   ],
+   "durationMs": 4117,
+   "bytes": 51236,
+   "sha256": "3edcf63a8969d3bb705f2c8712ff67b85dd3bf4e5a46510aae77ce555eb42845",
+   "file": "audio/ol_cello_note.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "speedyrce",
+   "url": "https://freesound.org/people/speedyrce/sounds/329777/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_choir_ahh",
@@ -1215,6 +1495,55 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_dark_bell_stroke",
+   "name": "Dark Bell Stroke",
+   "category": "cinematic",
+   "tags": [
+    "dark",
+    "bell",
+    "stroke",
+    "doom",
+    "chimes",
+    "clock",
+    "time"
+   ],
+   "durationMs": 5312,
+   "bytes": 65804,
+   "sha256": "ef6394fb279288ddbfcdb4e03c2edd11644eb99b1cb13856ed83258865e2addb",
+   "file": "audio/ol_dark_bell_stroke.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "davinci79",
+   "url": "https://freesound.org/people/davinci79/sounds/61031/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_dark_wind_drone",
+   "name": "Dark Wind Drone",
+   "category": "cinematic",
+   "tags": [
+    "dark",
+    "wind",
+    "drone",
+    "tension",
+    "ghost",
+    "haunted",
+    "mysterious",
+    "spirit",
+    "weird",
+    "whistle"
+   ],
+   "durationMs": 5504,
+   "bytes": 67824,
+   "sha256": "9d8a40ab886231303fe203bd6ceb6d92af125fbf119b7648b49ceabe5967d92d",
+   "file": "audio/ol_dark_wind_drone.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "BlueShrimp-",
+   "url": "https://freesound.org/people/BlueShrimp-/sounds/807221/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_distant_boom",
    "name": "Distant Boom",
    "category": "cinematic",
@@ -1241,6 +1570,32 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_distant_thunder",
+   "name": "Distant Thunder",
+   "category": "cinematic",
+   "tags": [
+    "distant",
+    "thunder",
+    "rumble",
+    "boom",
+    "fieldrecording",
+    "lightning",
+    "rain",
+    "storm",
+    "thunderstorm",
+    "weather"
+   ],
+   "durationMs": 5504,
+   "bytes": 69330,
+   "sha256": "3440ae7a11b96c79526b5f8ac5a4ecb8939673b01440d7f9147233e4d4cf164b",
+   "file": "audio/ol_distant_thunder.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Fission9",
+   "url": "https://freesound.org/people/Fission9/sounds/581124/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_door_creak",
    "name": "Door Creak",
    "category": "cinematic",
@@ -1261,6 +1616,26 @@
    "author": "Lightnessko",
    "url": "https://freesound.org/people/Lightnessko/sounds/390323/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_downlifter",
+   "name": "Downlifter",
+   "category": "cinematic",
+   "tags": [
+    "downlifter",
+    "downshifter",
+    "downsweep",
+    "lunar"
+   ],
+   "durationMs": 5504,
+   "bytes": 68053,
+   "sha256": "957273b434222892714d27018019f6d4cc2ff57149530dc40e0a0da34dbbd3ee",
+   "file": "audio/ol_downlifter.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "maqsim",
+   "url": "https://freesound.org/people/maqsim/sounds/172157/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_dramatic_gong",
@@ -1357,6 +1732,32 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_noise_riser",
+   "name": "Noise Riser",
+   "category": "cinematic",
+   "tags": [
+    "noise",
+    "riser",
+    "white",
+    "build",
+    "delay",
+    "edm",
+    "electro",
+    "fsx",
+    "filter",
+    "filtersweep"
+   ],
+   "durationMs": 3968,
+   "bytes": 49687,
+   "sha256": "36bbaac9618854ce072601d0993ed530580c3ec875e1271fea6062d4dce8a018",
+   "file": "audio/ol_noise_riser.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Stereo Surgeon",
+   "url": "https://freesound.org/people/Stereo%20Surgeon/sounds/261415/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_orchestra_hit",
    "name": "Orchestra Hit",
    "category": "cinematic",
@@ -1398,6 +1799,32 @@
    "author": "Selector",
    "url": "https://freesound.org/people/Selector/sounds/385011/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_piano_string_hit",
+   "name": "Piano String Hit",
+   "category": "cinematic",
+   "tags": [
+    "piano",
+    "string",
+    "hit",
+    "sting",
+    "chord",
+    "hammer",
+    "handinside",
+    "harp",
+    "keys",
+    "magic"
+   ],
+   "durationMs": 619,
+   "bytes": 8459,
+   "sha256": "a0bf77e0b573dead1cb04b4f08c6fb488cb1d5adf67262bcfd00b8491b881dad",
+   "file": "audio/ol_piano_string_hit.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Daphne_in_Wonderland",
+   "url": "https://freesound.org/people/Daphne_in_Wonderland/sounds/148772/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_quick_riser",
@@ -1451,6 +1878,26 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_reversed_crash_cymbal",
+   "name": "Reversed Crash Cymbal",
+   "category": "cinematic",
+   "tags": [
+    "reversed",
+    "crash",
+    "cymbal",
+    "reverse"
+   ],
+   "durationMs": 3072,
+   "bytes": 38675,
+   "sha256": "610decce69ccf2b420381ed586486dda8f8d05bb77cf3b12b8e25b27f1fe3c02",
+   "file": "audio/ol_reversed_crash_cymbal.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "genocidalguitar",
+   "url": "https://freesound.org/people/genocidalguitar/sounds/110218/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_rising_whoosh",
    "name": "Rising Whoosh",
    "category": "cinematic",
@@ -1497,6 +1944,30 @@
    "author": "Rizzard",
    "url": "https://freesound.org/people/Rizzard/sounds/561207/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_suspense_strings",
+   "name": "Suspense Strings",
+   "category": "cinematic",
+   "tags": [
+    "suspense",
+    "strings",
+    "pulse",
+    "ambient",
+    "dark",
+    "eerie",
+    "scary",
+    "stinger"
+   ],
+   "durationMs": 5504,
+   "bytes": 69013,
+   "sha256": "9f75e745033715341840aa26164542348d59a32659fb8fe571d1de2aea00a2f6",
+   "file": "audio/ol_suspense_strings.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "jdagenet",
+   "url": "https://freesound.org/people/jdagenet/sounds/196002/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_taiko_drum",
@@ -1562,6 +2033,26 @@
    "author": "roboroo",
    "url": "https://freesound.org/people/roboroo/sounds/436794/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_ticking_clock",
+   "name": "Ticking Clock",
+   "category": "cinematic",
+   "tags": [
+    "ticking",
+    "clock",
+    "tic",
+    "toc"
+   ],
+   "durationMs": 5291,
+   "bytes": 33022,
+   "sha256": "1e3e5c948a83ca87f22ddfdee653ac876ca58550aa2c14c2e7a59553edb39f55",
+   "file": "audio/ol_ticking_clock.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "olver",
+   "url": "https://freesound.org/people/olver/sounds/130388/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_timpani_roll",
@@ -1681,6 +2172,32 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_vinyl_rewind",
+   "name": "Vinyl Rewind",
+   "category": "cinematic",
+   "tags": [
+    "vinyl",
+    "rewind",
+    "record",
+    "spinback",
+    "reverse",
+    "spin",
+    "stop",
+    "tape",
+    "processed",
+    "scratch"
+   ],
+   "durationMs": 533,
+   "bytes": 7496,
+   "sha256": "0c925160e2c47ac8a6c1240b45dac97b1e55466ad66cc9dad84de44481ce75d1",
+   "file": "audio/ol_vinyl_rewind.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "loganzsound",
+   "url": "https://freesound.org/people/loganzsound/sounds/842582/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_war_horn",
    "name": "War Horn",
    "category": "cinematic",
@@ -1706,6 +2223,32 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_anvil_hammer",
+   "name": "Anvil Hammer",
+   "category": "impact",
+   "tags": [
+    "anvil",
+    "hammer",
+    "blacksmith",
+    "bar",
+    "bpm",
+    "crafts",
+    "forging",
+    "impact",
+    "iron",
+    "labor"
+   ],
+   "durationMs": 1067,
+   "bytes": 14066,
+   "sha256": "ef11e63c31f1aecce141bee2bec28f75a71dde2d66d78420253af85c467e3b80",
+   "file": "audio/ol_anvil_hammer.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "ldezem",
+   "url": "https://freesound.org/people/ldezem/sounds/386099/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_anvil_strike",
    "name": "Anvil Strike",
    "category": "impact",
@@ -1727,6 +2270,199 @@
    "author": "michorvath",
    "url": "https://freesound.org/people/michorvath/sounds/270588/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_arrow_hit_target",
+   "name": "Arrow Hit Target",
+   "category": "impact",
+   "tags": [
+    "arrow",
+    "hit",
+    "target",
+    "impact",
+    "archery",
+    "spamalot",
+    "woosh"
+   ],
+   "durationMs": 2411,
+   "bytes": 30648,
+   "sha256": "c2c8612ee20787f8a10d4e7c51024a80cc2215c44733a72f293366704bef9c37",
+   "file": "audio/ol_arrow_hit_target.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "dleigh",
+   "url": "https://freesound.org/people/dleigh/sounds/321129/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_assault_rifle_shot",
+   "name": "Assault Rifle Shot",
+   "category": "impact",
+   "tags": [
+    "assault",
+    "rifle",
+    "shot",
+    "army",
+    "assaultrifle",
+    "firing",
+    "gun",
+    "military",
+    "warfare",
+    "weapon"
+   ],
+   "durationMs": 1109,
+   "bytes": 14616,
+   "sha256": "d2a36b611f6de2e864f4e9ea8abb5c3d289052f6b36e9185910a375da5d8faba",
+   "file": "audio/ol_assault_rifle_shot.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "SuperPhat",
+   "url": "https://freesound.org/people/SuperPhat/sounds/404560/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_backyard_gate_close",
+   "name": "Backyard Gate Close",
+   "category": "impact",
+   "tags": [
+    "backyard",
+    "gate",
+    "close",
+    "slam",
+    "closing",
+    "sonyicrecorder",
+    "squeak",
+    "squeaky"
+   ],
+   "durationMs": 2155,
+   "bytes": 27508,
+   "sha256": "1af8a5164e2b3c51ca300a9daf7521bffe46e01005b2e166f24ec6a1aefab700",
+   "file": "audio/ol_backyard_gate_close.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "swordofkings128",
+   "url": "https://freesound.org/people/swordofkings128/sounds/404069/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_baking_pan_clang",
+   "name": "Baking Pan Clang",
+   "category": "impact",
+   "tags": [
+    "baking",
+    "pan",
+    "clang",
+    "metal",
+    "hit"
+   ],
+   "durationMs": 491,
+   "bytes": 7197,
+   "sha256": "e16f2457973518c0398c42db85449f90bfb1d628816db42a3a83e2e19730ca28",
+   "file": "audio/ol_baking_pan_clang.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "jasonLON",
+   "url": "https://freesound.org/people/jasonLON/sounds/125404/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_body_fall",
+   "name": "Body Fall",
+   "category": "impact",
+   "tags": [
+    "body",
+    "fall",
+    "drop",
+    "falling",
+    "cartoon",
+    "collapse",
+    "collapsing",
+    "movement",
+    "toon"
+   ],
+   "durationMs": 1408,
+   "bytes": 18195,
+   "sha256": "fd2641f001e4ac25dfb1b3148f7a490997591b9cb30b219321ea5b6ffa94a268",
+   "file": "audio/ol_body_fall.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "DylanTheFish",
+   "url": "https://freesound.org/people/DylanTheFish/sounds/417994/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_books_dropping",
+   "name": "Books Dropping",
+   "category": "impact",
+   "tags": [
+    "books",
+    "dropping",
+    "book",
+    "drop",
+    "fall",
+    "desk",
+    "falling",
+    "floor",
+    "ground",
+    "heavy"
+   ],
+   "durationMs": 853,
+   "bytes": 11301,
+   "sha256": "0c9470f0795dada3e5593cee4cace95a26a5d5cac74999140ec1024093c9d246",
+   "file": "audio/ol_books_dropping.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "deleted_user_3280201",
+   "url": "https://freesound.org/people/deleted_user_3280201/sounds/178611/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_bullet_ricochets",
+   "name": "Bullet Ricochets",
+   "category": "impact",
+   "tags": [
+    "bullet",
+    "ricochets",
+    "ricochet",
+    "bounce",
+    "hit",
+    "metal",
+    "ping"
+   ],
+   "durationMs": 2155,
+   "bytes": 27387,
+   "sha256": "0d7e844204bf3fd648b96b0acef94be3365700f374a4c4c99a8af9f83bc2f370",
+   "file": "audio/ol_bullet_ricochets.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "aust_paul",
+   "url": "https://freesound.org/people/aust_paul/sounds/30932/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_car_door_close",
+   "name": "Car Door Close",
+   "category": "impact",
+   "tags": [
+    "car",
+    "door",
+    "close",
+    "audi",
+    "closing",
+    "fieldrecording",
+    "hit",
+    "slam",
+    "slamming"
+   ],
+   "durationMs": 469,
+   "bytes": 6813,
+   "sha256": "855da687d79e3afaf48a30e2af333f18e93cebc6fa93f4e012243d495b4deca0",
+   "file": "audio/ol_car_door_close.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "monotraum",
+   "url": "https://freesound.org/people/monotraum/sounds/208695/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_car_trunk_slam",
@@ -1803,6 +2539,48 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_cracking_wood",
+   "name": "Cracking Wood",
+   "category": "impact",
+   "tags": [
+    "cracking",
+    "wood",
+    "crack",
+    "break",
+    "snap",
+    "cracked",
+    "tree"
+   ],
+   "durationMs": 2027,
+   "bytes": 26818,
+   "sha256": "4860fd9fe93de3f178135d13c3ff80785338e8b99fe1a57407a52d2dc11efe27",
+   "file": "audio/ol_cracking_wood.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "utsuru",
+   "url": "https://freesound.org/people/utsuru/sounds/183450/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_crate_break",
+   "name": "Crate Break",
+   "category": "impact",
+   "tags": [
+    "crate",
+    "break",
+    "wood"
+   ],
+   "durationMs": 917,
+   "bytes": 12261,
+   "sha256": "87ede40346bc7a585970e7525ca945f49b14008cda34f1c8cdabc70271570aa4",
+   "file": "audio/ol_crate_break.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "kevinkace",
+   "url": "https://freesound.org/people/kevinkace/sounds/66778/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_deep_metal_clang",
    "name": "Deep Metal Clang",
    "category": "impact",
@@ -1852,6 +2630,31 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_firecracker_explosion",
+   "name": "Firecracker Explosion",
+   "category": "impact",
+   "tags": [
+    "firecracker",
+    "explosion",
+    "city",
+    "concrete",
+    "echo",
+    "element",
+    "raw",
+    "reverb",
+    "walls"
+   ],
+   "durationMs": 1344,
+   "bytes": 17581,
+   "sha256": "523fe364ed3d89b9948e9ecb57da5885a1abb3104b0024fa2ddccb314833bffa",
+   "file": "audio/ol_firecracker_explosion.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "unfa",
+   "url": "https://freesound.org/people/unfa/sounds/609588/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_floor_tom_hits",
    "name": "Floor Tom Hits",
    "category": "impact",
@@ -1875,6 +2678,52 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_foot_stomp",
+   "name": "Foot Stomp",
+   "category": "impact",
+   "tags": [
+    "foot",
+    "stomp",
+    "concrete",
+    "hit",
+    "reverb",
+    "stairwell",
+    "stamp"
+   ],
+   "durationMs": 1387,
+   "bytes": 18175,
+   "sha256": "959e66246def230c8b35377f220c64be1db6f33828ef9d2ced8dfcce3ae0ace8",
+   "file": "audio/ol_foot_stomp.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "stomachache",
+   "url": "https://freesound.org/people/stomachache/sounds/46520/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_glass_break",
+   "name": "Glass Break",
+   "category": "impact",
+   "tags": [
+    "glass",
+    "break",
+    "breaking",
+    "accident",
+    "crash",
+    "crush",
+    "window"
+   ],
+   "durationMs": 1493,
+   "bytes": 19318,
+   "sha256": "99ec2d05da59bb4ef1e8fd2ba7d734fabd5a0b86115d9a0f14c1c9d21011e0f9",
+   "file": "audio/ol_glass_break.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "avrahamy",
+   "url": "https://freesound.org/people/avrahamy/sounds/141563/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_glass_shatter",
    "name": "Glass Shatter",
    "category": "impact",
@@ -1895,6 +2744,32 @@
    "author": "krnash",
    "url": "https://freesound.org/people/krnash/sounds/389804/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_gun_cocking",
+   "name": "Gun Cocking",
+   "category": "impact",
+   "tags": [
+    "gun",
+    "cocking",
+    "cock",
+    "airsoft",
+    "ammo",
+    "ammunition",
+    "army",
+    "bullet",
+    "explosive",
+    "fire"
+   ],
+   "durationMs": 384,
+   "bytes": 5616,
+   "sha256": "0c4601c7e99679a8add099f6af5e893c977be13e06e3db312e5bc36ab9f78253",
+   "file": "audio/ol_gun_cocking.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Cloud-10",
+   "url": "https://freesound.org/people/Cloud-10/sounds/545958/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_karate_chop",
@@ -1966,6 +2841,32 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_metal_sheet_hit",
+   "name": "Metal Sheet Hit",
+   "category": "impact",
+   "tags": [
+    "metal",
+    "sheet",
+    "hit",
+    "closed",
+    "drum",
+    "drums",
+    "fieldrecording",
+    "hat",
+    "hihat",
+    "impact"
+   ],
+   "durationMs": 363,
+   "bytes": 4454,
+   "sha256": "f6e0b3741c6a0fa3e733e027e8819b60e56828aced8280254d71e8539804f52b",
+   "file": "audio/ol_metal_sheet_hit.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Stereo Surgeon",
+   "url": "https://freesound.org/people/Stereo%20Surgeon/sounds/262516/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_piano_slam",
    "name": "Piano Slam",
    "category": "impact",
@@ -1992,6 +2893,68 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_pistol_shot",
+   "name": "Pistol Shot",
+   "category": "impact",
+   "tags": [
+    "pistol",
+    "shot",
+    "colt"
+   ],
+   "durationMs": 405,
+   "bytes": 6080,
+   "sha256": "025b77a82d0fad371d78d430a162e9eeb44b03589554178c58e05cc304ee8449",
+   "file": "audio/ol_pistol_shot.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "LeMudCrab",
+   "url": "https://freesound.org/people/LeMudCrab/sounds/163456/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_plate_breaking",
+   "name": "Plate Breaking",
+   "category": "impact",
+   "tags": [
+    "plate",
+    "breaking",
+    "smash",
+    "break",
+    "crash",
+    "dish"
+   ],
+   "durationMs": 1600,
+   "bytes": 21214,
+   "sha256": "0aefdb93f18191c3b31b1b2fe1f725bfe835df2afca59158d17c3e79270b1654",
+   "file": "audio/ol_plate_breaking.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "jerry.berumen",
+   "url": "https://freesound.org/people/jerry.berumen/sounds/511764/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_pot_lid_close",
+   "name": "Pot Lid Close",
+   "category": "impact",
+   "tags": [
+    "pot",
+    "lid",
+    "close",
+    "clang",
+    "cooking"
+   ],
+   "durationMs": 1195,
+   "bytes": 15744,
+   "sha256": "522881a641a0fa276d58fc00ea5e1b4668e5775d6606c44911e6b46fa4626a4c",
+   "file": "audio/ol_pot_lid_close.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "akennedybrewer",
+   "url": "https://freesound.org/people/akennedybrewer/sounds/389172/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_rocks_falling",
    "name": "Rocks Falling",
    "category": "impact",
@@ -2015,6 +2978,28 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_sandbag_pick_up_and_drop",
+   "name": "Sandbag Pick Up and Drop",
+   "category": "impact",
+   "tags": [
+    "sandbag",
+    "pick",
+    "drop",
+    "crash",
+    "impact",
+    "thud"
+   ],
+   "durationMs": 2709,
+   "bytes": 34302,
+   "sha256": "4d02900a4cd80d349f33e30532dc248b004198f376b4455384d46f037860977b",
+   "file": "audio/ol_sandbag_pick_up_and_drop.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "launchsite",
+   "url": "https://freesound.org/people/launchsite/sounds/623691/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_sandbag_punch",
    "name": "Sandbag Punch",
    "category": "impact",
@@ -2034,6 +3019,142 @@
    "author": "martian",
    "url": "https://freesound.org/people/martian/sounds/185539/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_shotgun_blast",
+   "name": "Shotgun Blast",
+   "category": "impact",
+   "tags": [
+    "shotgun",
+    "blast",
+    "game",
+    "reload",
+    "video",
+    "weapon"
+   ],
+   "durationMs": 1152,
+   "bytes": 14932,
+   "sha256": "0cc4485eb83554a5f0989fce376f4d2cfd789197888c78c1888d0f29b859d9bb",
+   "file": "audio/ol_shotgun_blast.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Marregheriti",
+   "url": "https://freesound.org/people/Marregheriti/sounds/266105/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_snare_hit",
+   "name": "Snare Hit",
+   "category": "impact",
+   "tags": [
+    "snare",
+    "hit",
+    "clean"
+   ],
+   "durationMs": 363,
+   "bytes": 4796,
+   "sha256": "c65371ff769105ba1f8c9b96c33d40cf0c9f5a1d5defd4b0dff61a7a21258f7f",
+   "file": "audio/ol_snare_hit.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "hookhead",
+   "url": "https://freesound.org/people/hookhead/sounds/13750/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_snowball_hit",
+   "name": "Snowball Hit",
+   "category": "impact",
+   "tags": [
+    "snowball",
+    "hit",
+    "ball",
+    "crisp",
+    "impact",
+    "snow",
+    "throwing",
+    "window",
+    "winter"
+   ],
+   "durationMs": 747,
+   "bytes": 9999,
+   "sha256": "d7b5eca056bb144052146b664b802fb8a7e54cb6bc98184a83366ea68947e7cb",
+   "file": "audio/ol_snowball_hit.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Olichite",
+   "url": "https://freesound.org/people/Olichite/sounds/238895/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_sword_draw",
+   "name": "Sword Draw",
+   "category": "impact",
+   "tags": [
+    "sword",
+    "draw",
+    "battle",
+    "medieval",
+    "swords"
+   ],
+   "durationMs": 1024,
+   "bytes": 13589,
+   "sha256": "52e8825b7ab7f3ab264cbb0597e554962a81ffcdbb8089cca6456690cd8736b6",
+   "file": "audio/ol_sword_draw.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "fielastro",
+   "url": "https://freesound.org/people/fielastro/sounds/423935/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_sword_hit",
+   "name": "Sword Hit",
+   "category": "impact",
+   "tags": [
+    "sword",
+    "hit",
+    "impact",
+    "battle",
+    "fantasy",
+    "medieval",
+    "strike"
+   ],
+   "durationMs": 2389,
+   "bytes": 30419,
+   "sha256": "f2bf43ce6680f1229c17a23f50e4694af45ead5c9027cda2e5ea0e5390797ecc",
+   "file": "audio/ol_sword_hit.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "freefire66",
+   "url": "https://freesound.org/people/freefire66/sounds/175949/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_sword_impact",
+   "name": "Sword Impact",
+   "category": "impact",
+   "tags": [
+    "sword",
+    "impact",
+    "hit",
+    "bigsword",
+    "blade",
+    "bloodhit",
+    "cutflesh",
+    "game",
+    "gamefx",
+    "gore"
+   ],
+   "durationMs": 789,
+   "bytes": 10727,
+   "sha256": "f3c66229c6bfacffbce5b06f097bfdd6e637ebb974eb57a12e67c2c47678a285",
+   "file": "audio/ol_sword_impact.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "CogFireStudios",
+   "url": "https://freesound.org/people/CogFireStudios/sounds/547042/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_table_slam",
@@ -2061,6 +3182,25 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_tom_hit",
+   "name": "Tom Hit",
+   "category": "impact",
+   "tags": [
+    "tom",
+    "hit",
+    "drum"
+   ],
+   "durationMs": 1195,
+   "bytes": 15506,
+   "sha256": "d8be20b05a8081c2692e02ca724208c049939b218e1dbfc8b9066c272f2bbd9f",
+   "file": "audio/ol_tom_hit.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Trvth",
+   "url": "https://freesound.org/people/Trvth/sounds/488461/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_trash_can_dump",
    "name": "Trash Can Dump",
    "category": "impact",
@@ -2082,6 +3222,29 @@
    "author": "deleted_user_7146007",
    "url": "https://freesound.org/people/deleted_user_7146007/sounds/383461/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_trash_can_lid_open_close",
+   "name": "Trash Can Lid Open Close",
+   "category": "impact",
+   "tags": [
+    "trash",
+    "can",
+    "lid",
+    "open",
+    "close",
+    "bin",
+    "trashcan"
+   ],
+   "durationMs": 3243,
+   "bytes": 40851,
+   "sha256": "f1473935cb22a475cb88a4d8dfb70ccaee64a8edef6078c6f1c9fc840f6e3e64",
+   "file": "audio/ol_trash_can_lid_open_close.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "cfedorek16",
+   "url": "https://freesound.org/people/cfedorek16/sounds/660566/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_wood_smash",
@@ -2108,6 +3271,30 @@
    "author": "sukondi",
    "url": "https://freesound.org/people/sukondi/sounds/553886/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_wooden_chest_close",
+   "name": "Wooden Chest Close",
+   "category": "impact",
+   "tags": [
+    "wooden",
+    "chest",
+    "close",
+    "lid",
+    "box",
+    "closed",
+    "wood",
+    "soft"
+   ],
+   "durationMs": 1259,
+   "bytes": 16744,
+   "sha256": "6c6936f885793ea852ccfe7a78c1ffc46a6546846aa98c215fa3354861c19b68",
+   "file": "audio/ol_wooden_chest_close.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "LewisEmmott5",
+   "url": "https://freesound.org/people/LewisEmmott5/sounds/732683/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_wooden_crate_break",
@@ -2269,6 +3456,30 @@
    "author": "LaurenPonder",
    "url": "https://freesound.org/people/LaurenPonder/sounds/639429/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_desk_bell",
+   "name": "Desk Bell",
+   "category": "notify",
+   "tags": [
+    "desk",
+    "bell",
+    "service",
+    "reception",
+    "bellhop",
+    "ding",
+    "front",
+    "ring"
+   ],
+   "durationMs": 2645,
+   "bytes": 33506,
+   "sha256": "c5edf26deb9c3dd18217501f9544fc8af2be7d0f5cd21d59d025aadd6b3b34ef",
+   "file": "audio/ol_desk_bell.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "tonmayster",
+   "url": "https://freesound.org/people/tonmayster/sounds/685111/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_elevator_ding",
@@ -3165,6 +4376,30 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_crunching_chips",
+   "name": "Crunching Chips",
+   "category": "pop",
+   "tags": [
+    "crunching",
+    "chips",
+    "crunch",
+    "crisps",
+    "break",
+    "crisp",
+    "eating",
+    "snack"
+   ],
+   "durationMs": 363,
+   "bytes": 4783,
+   "sha256": "2c82d6f66589d3841ff74327d6e09be3a8731669e24c1ff31a369f552b0fd09f",
+   "file": "audio/ol_crunching_chips.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "TheDCHeck",
+   "url": "https://freesound.org/people/TheDCHeck/sounds/393816/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_ice_cubes_in_water",
    "name": "Ice Cubes in Water",
    "category": "pop",
@@ -3185,6 +4420,25 @@
    "author": "SkeetMasterFunk69",
    "url": "https://freesound.org/people/SkeetMasterFunk69/sounds/235548/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_jump_in_water",
+   "name": "Jump in Water",
+   "category": "pop",
+   "tags": [
+    "jump",
+    "water",
+    "splash"
+   ],
+   "durationMs": 4501,
+   "bytes": 55844,
+   "sha256": "7fc5a80273485a81d22c986acaa8c389d9c1e5f7231941b4950ea49f9955301c",
+   "file": "audio/ol_jump_in_water.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "yurkobb",
+   "url": "https://freesound.org/people/yurkobb/sounds/280219/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_kiss_smack",
@@ -3258,6 +4512,26 @@
    "author": "deraj",
    "url": "https://freesound.org/people/deraj/sounds/202230/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_loud_chewing",
+   "name": "Loud Chewing",
+   "category": "pop",
+   "tags": [
+    "loud",
+    "chewing",
+    "crunch",
+    "chew"
+   ],
+   "durationMs": 3008,
+   "bytes": 38618,
+   "sha256": "37c2ad29cdc1e83fed7fdc0ead5770b376c7220a61b9e16fd191457bd12cbeb9",
+   "file": "audio/ol_loud_chewing.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Jarebear1223",
+   "url": "https://freesound.org/people/Jarebear1223/sounds/618528/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_marble_drop",
@@ -3524,6 +4798,28 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_water_splash",
+   "name": "Water Splash",
+   "category": "pop",
+   "tags": [
+    "water",
+    "splash",
+    "czech",
+    "pansk",
+    "panska",
+    "bathroom"
+   ],
+   "durationMs": 1941,
+   "bytes": 24930,
+   "sha256": "e371d2710504289d87d988ce6247c5e4e9a56b7ca0c84f75ae5a274089d60f25",
+   "file": "audio/ol_water_splash.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "14FPanska_Nemec_Petr",
+   "url": "https://freesound.org/people/14FPanska_Nemec_Petr/sounds/420223/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_apple_crunch",
    "name": "Apple Crunch",
    "category": "cartoon",
@@ -3569,6 +4865,26 @@
    "author": "jamesmbock",
    "url": "https://freesound.org/people/jamesmbock/sounds/458645/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_balloon_inflate",
+   "name": "Balloon Inflate",
+   "category": "cartoon",
+   "tags": [
+    "balloon",
+    "inflate",
+    "inflating",
+    "blow"
+   ],
+   "durationMs": 1237,
+   "bytes": 16169,
+   "sha256": "7cbe7562d3c2b5dff9f2ce06a80a6546317fbd1c238cec35b85f19c126b4b008",
+   "file": "audio/ol_balloon_inflate.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Gniffelbaf",
+   "url": "https://freesound.org/people/Gniffelbaf/sounds/82130/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_bicycle_horn_honk",
@@ -3635,6 +4951,30 @@
    "author": "magnuswaker",
    "url": "https://freesound.org/people/magnuswaker/sounds/540788/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_cartoon_fall",
+   "name": "Cartoon Fall",
+   "category": "cartoon",
+   "tags": [
+    "cartoon",
+    "fall",
+    "falling",
+    "whistle",
+    "cliff",
+    "slide",
+    "toon",
+    "whee"
+   ],
+   "durationMs": 2027,
+   "bytes": 25742,
+   "sha256": "f7a779fdc3d180fc7bc0525ce47d794d034eda2672e225a9ebebfe97904ba63a",
+   "file": "audio/ol_cartoon_fall.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "plasterbrain",
+   "url": "https://freesound.org/people/plasterbrain/sounds/395443/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_cartoon_pop_up",
@@ -3730,6 +5070,31 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_clown_horn",
+   "name": "Clown Horn",
+   "category": "cartoon",
+   "tags": [
+    "clown",
+    "horn",
+    "alarm",
+    "design",
+    "notification",
+    "one",
+    "ring",
+    "shot",
+    "warning"
+   ],
+   "durationMs": 747,
+   "bytes": 10310,
+   "sha256": "886d418b49b39f631c2499df3983706d20912267b17ac0eb79834d72b60bea42",
+   "file": "audio/ol_clown_horn.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Joao_Janz",
+   "url": "https://freesound.org/people/Joao_Janz/sounds/482657/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_comic_bonk",
    "name": "Comic Bonk",
    "category": "cartoon",
@@ -3771,6 +5136,26 @@
    "author": "Iamgiorgio",
    "url": "https://freesound.org/people/Iamgiorgio/sounds/371784/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_falling_dominoes",
+   "name": "Falling Dominoes",
+   "category": "cartoon",
+   "tags": [
+    "falling",
+    "dominoes",
+    "dominos",
+    "clutter"
+   ],
+   "durationMs": 1301,
+   "bytes": 17252,
+   "sha256": "06291074194feca19a5141515a9e772da8633cb49c6f06c81b1d51d6d734160b",
+   "file": "audio/ol_falling_dominoes.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "gutiyvon",
+   "url": "https://freesound.org/people/gutiyvon/sounds/465579/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_funny_honk",
@@ -3944,6 +5329,32 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_lego_brick_click",
+   "name": "Lego Brick Click",
+   "category": "cartoon",
+   "tags": [
+    "lego",
+    "brick",
+    "click",
+    "building",
+    "blocks",
+    "hiltc",
+    "film",
+    "hoscalegeek",
+    "legobrick",
+    "movie"
+   ],
+   "durationMs": 1088,
+   "bytes": 14545,
+   "sha256": "0e5b1639bb5c970774a8aec5bc37ba096c60c467a7da51d20bab6ffda4e59601",
+   "file": "audio/ol_lego_brick_click.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "18hiltc",
+   "url": "https://freesound.org/people/18hiltc/sounds/203939/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_magic_mallet",
    "name": "Magic Mallet",
    "category": "cartoon",
@@ -4072,6 +5483,26 @@
    "author": "kmyers1316",
    "url": "https://freesound.org/people/kmyers1316/sounds/344593/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_small_boing",
+   "name": "Small Boing",
+   "category": "cartoon",
+   "tags": [
+    "small",
+    "boing",
+    "ball",
+    "bounce"
+   ],
+   "durationMs": 363,
+   "bytes": 3918,
+   "sha256": "e3a6717b88aa160b26670a7f613a0acf8116cd8563572e18917505df82e2f944",
+   "file": "audio/ol_small_boing.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "davidou",
+   "url": "https://freesound.org/people/davidou/sounds/88451/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_sneeze",
@@ -4478,6 +5909,29 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_fail_wah_wah",
+   "name": "Fail Wah Wah",
+   "category": "comedy",
+   "tags": [
+    "fail",
+    "wah",
+    "sad",
+    "trombone",
+    "cartoon",
+    "descending",
+    "failure"
+   ],
+   "durationMs": 1643,
+   "bytes": 21075,
+   "sha256": "d754ed5f7f6c708fc8e60c18e342c4105388a7c3b8ef7196f72868678bb95ed6",
+   "file": "audio/ol_fail_wah_wah.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "YoshikaMiyafuji",
+   "url": "https://freesound.org/people/YoshikaMiyafuji/sounds/835112/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_girl_laugh",
    "name": "Girl Laugh",
    "category": "comedy",
@@ -4663,6 +6117,78 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_small_crowd_cheering",
+   "name": "Small Crowd Cheering",
+   "category": "comedy",
+   "tags": [
+    "small",
+    "crowd",
+    "cheering",
+    "cheer",
+    "applause",
+    "audience",
+    "clap",
+    "clapping",
+    "claps",
+    "group"
+   ],
+   "durationMs": 4501,
+   "bytes": 56615,
+   "sha256": "eb6232efc0bed13ca7b4a1aab813fdd882ad0df1108dead387af209b8218dac3",
+   "file": "audio/ol_small_crowd_cheering.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "misjoc",
+   "url": "https://freesound.org/people/misjoc/sounds/400590/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_small_crowd_laughing",
+   "name": "Small Crowd Laughing",
+   "category": "comedy",
+   "tags": [
+    "small",
+    "crowd",
+    "laughing",
+    "laugh",
+    "audience",
+    "laughter"
+   ],
+   "durationMs": 4501,
+   "bytes": 55941,
+   "sha256": "b6b14c2a884596ae7d2b2a33569f6e4c64c958ac1dea7cccd4e3bb6bb82a962f",
+   "file": "audio/ol_small_crowd_laughing.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "snakebarney",
+   "url": "https://freesound.org/people/snakebarney/sounds/138112/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_snare_rimshot",
+   "name": "Snare Rimshot",
+   "category": "comedy",
+   "tags": [
+    "snare",
+    "rimshot",
+    "rim",
+    "shot",
+    "dum",
+    "tss",
+    "drums",
+    "snaredrum"
+   ],
+   "durationMs": 640,
+   "bytes": 8639,
+   "sha256": "2ac73aa4c314b6cdf61830d65787fb0cd1e124bc5628a0933aee430c17a27151",
+   "file": "audio/ol_snare_rimshot.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "KEVOY",
+   "url": "https://freesound.org/people/KEVOY/sounds/82281/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_snare_roll",
    "name": "Snare Roll",
    "category": "comedy",
@@ -4839,6 +6365,26 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_book_page_flip",
+   "name": "Book Page Flip",
+   "category": "ui",
+   "tags": [
+    "book",
+    "page",
+    "flip",
+    "paper"
+   ],
+   "durationMs": 1301,
+   "bytes": 16867,
+   "sha256": "d579475e20184221390064290798f4f4230c869546a23f686385f1d9ac48cc7c",
+   "file": "audio/ol_book_page_flip.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "carlerichudon10",
+   "url": "https://freesound.org/people/carlerichudon10/sounds/466375/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_breaker_switch",
    "name": "Breaker Switch",
    "category": "ui",
@@ -4883,6 +6429,32 @@
    "author": "rydra_wong",
    "url": "https://freesound.org/people/rydra_wong/sounds/622060/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_cabinet_door_close",
+   "name": "Cabinet Door Close",
+   "category": "ui",
+   "tags": [
+    "cabinet",
+    "door",
+    "close",
+    "closing",
+    "cabinetdoor",
+    "cabinetshut",
+    "closingdoor",
+    "doorslam",
+    "shut",
+    "slam"
+   ],
+   "durationMs": 1152,
+   "bytes": 15338,
+   "sha256": "c3cc131d2aca18d620369a20c23ebcce7dcd081e73620e7de6277685475a0526",
+   "file": "audio/ol_cabinet_door_close.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "jackthemurray",
+   "url": "https://freesound.org/people/jackthemurray/sounds/433587/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_camera_beep",
@@ -4952,6 +6524,31 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_chair_drag",
+   "name": "Chair Drag",
+   "category": "ui",
+   "tags": [
+    "chair",
+    "drag",
+    "dragging",
+    "floor",
+    "furniture",
+    "squeak",
+    "squeaky",
+    "tiled",
+    "wood"
+   ],
+   "durationMs": 1109,
+   "bytes": 14527,
+   "sha256": "84d6945c70ef46a3f935e0e6211a92e27f8f9b91196720060929bc9438b90e7a",
+   "file": "audio/ol_chair_drag.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "lezaarth",
+   "url": "https://freesound.org/people/lezaarth/sounds/232241/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_clothes_rustle",
    "name": "Clothes Rustle",
    "category": "ui",
@@ -5018,6 +6615,28 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_cup_on_saucer",
+   "name": "Cup on Saucer",
+   "category": "ui",
+   "tags": [
+    "cup",
+    "saucer",
+    "dish",
+    "ceramic",
+    "clink",
+    "porcelain"
+   ],
+   "durationMs": 363,
+   "bytes": 4763,
+   "sha256": "c7d0ee3eda9542054afec1435b4d5eb25392efdb6493702f38283ad27573304d",
+   "file": "audio/ol_cup_on_saucer.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "bowlingballout",
+   "url": "https://freesound.org/people/bowlingballout/sounds/568757/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_door_knock",
    "name": "Door Knock",
    "category": "ui",
@@ -5036,6 +6655,27 @@
    "author": "Macif",
    "url": "https://freesound.org/people/Macif/sounds/194365/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_door_opening",
+   "name": "Door Opening",
+   "category": "ui",
+   "tags": [
+    "door",
+    "opening",
+    "open",
+    "dorm",
+    "interior"
+   ],
+   "durationMs": 1792,
+   "bytes": 23190,
+   "sha256": "4420d7f68e8dfcc01fc6dd1f59a9bcc3d584a300cf33b10956db47013f2aff59",
+   "file": "audio/ol_door_opening.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "pagancow",
+   "url": "https://freesound.org/people/pagancow/sounds/15419/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_duct_tape_rip",
@@ -5088,6 +6728,77 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_footsteps_in_icy_snow",
+   "name": "Footsteps in Icy Snow",
+   "category": "ui",
+   "tags": [
+    "footsteps",
+    "icy",
+    "snow",
+    "ice"
+   ],
+   "durationMs": 2411,
+   "bytes": 23349,
+   "sha256": "1504d6a0584a8b4052fb970041ecf1f72017c1e0a23baa84080f8a135a646368",
+   "file": "audio/ol_footsteps_in_icy_snow.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "max_b_jo",
+   "url": "https://freesound.org/people/max_b_jo/sounds/181497/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_footsteps_on_gravel",
+   "name": "Footsteps on Gravel",
+   "category": "ui",
+   "tags": [
+    "footsteps",
+    "gravel",
+    "dirt",
+    "fieldrecording",
+    "footstep",
+    "run",
+    "step",
+    "surface",
+    "walk"
+   ],
+   "durationMs": 2475,
+   "bytes": 30064,
+   "sha256": "5f5b4c9fa3a3366eda2898aa077c57fe6fcd748ad75ed92201a9953c334984cf",
+   "file": "audio/ol_footsteps_on_gravel.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Fission9",
+   "url": "https://freesound.org/people/Fission9/sounds/521588/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_high_heels_footsteps",
+   "name": "High Heels Footsteps",
+   "category": "ui",
+   "tags": [
+    "high",
+    "heels",
+    "footsteps",
+    "creep",
+    "feet",
+    "footstep",
+    "shoe",
+    "shoes",
+    "slow",
+    "slowly"
+   ],
+   "durationMs": 4501,
+   "bytes": 56033,
+   "sha256": "f7291b94beb8a5594fecf8e5fc198b179ce9a876d281c2cc195745e12d32d980",
+   "file": "audio/ol_high_heels_footsteps.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "mefrancis13",
+   "url": "https://freesound.org/people/mefrancis13/sounds/117608/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_keyboard_typing",
    "name": "Keyboard Typing",
    "category": "ui",
@@ -5109,6 +6820,48 @@
    "author": "deleted_user_2902138",
    "url": "https://freesound.org/people/deleted_user_2902138/sounds/192069/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_keys_jingle",
+   "name": "Keys Jingle",
+   "category": "ui",
+   "tags": [
+    "keys",
+    "jingle",
+    "jingling"
+   ],
+   "durationMs": 1685,
+   "bytes": 22539,
+   "sha256": "17b033f061459486c9525d79db35ecb1e2784d7c6ef6f4e82af29816405fa917",
+   "file": "audio/ol_keys_jingle.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "jrssandoval",
+   "url": "https://freesound.org/people/jrssandoval/sounds/68139/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_locked_door_handle",
+   "name": "Locked Door Handle",
+   "category": "ui",
+   "tags": [
+    "locked",
+    "door",
+    "handle",
+    "lock",
+    "attempt",
+    "closed",
+    "shut"
+   ],
+   "durationMs": 597,
+   "bytes": 8402,
+   "sha256": "ccb8337b7efa5298df6a08d72268d605cd1350a3a0c1d1b0fa582aa563e1db89",
+   "file": "audio/ol_locked_door_handle.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "BenjaminNelan",
+   "url": "https://freesound.org/people/BenjaminNelan/sounds/321087/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_metal_gate_open",
@@ -5155,6 +6908,26 @@
    "author": "cookies+policy",
    "url": "https://freesound.org/people/cookies+policy/sounds/556496/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_opening_drawer",
+   "name": "Opening Drawer",
+   "category": "ui",
+   "tags": [
+    "opening",
+    "drawer",
+    "open",
+    "bedroom"
+   ],
+   "durationMs": 1152,
+   "bytes": 15336,
+   "sha256": "4241e133bfb07106a13fba27bdc735a6e69ea08be2d09de31ab0bc7d78f12718",
+   "file": "audio/ol_opening_drawer.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "cMilan",
+   "url": "https://freesound.org/people/cMilan/sounds/426769/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_paper_crumple",
@@ -5204,6 +6977,48 @@
    "author": "indigosierra",
    "url": "https://freesound.org/people/indigosierra/sounds/82610/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_plate_with_cutlery",
+   "name": "Plate with Cutlery",
+   "category": "ui",
+   "tags": [
+    "plate",
+    "with",
+    "cutlery",
+    "fork"
+   ],
+   "durationMs": 469,
+   "bytes": 6761,
+   "sha256": "3b1642e81813556c9ddf47b66caefaf3fb8bd45da81d3bae269b66e871946a0c",
+   "file": "audio/ol_plate_with_cutlery.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "hinzebeat",
+   "url": "https://freesound.org/people/hinzebeat/sounds/275585/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_pouring_water",
+   "name": "Pouring Water",
+   "category": "ui",
+   "tags": [
+    "pouring",
+    "water",
+    "pour",
+    "liquid",
+    "splash",
+    "trickle"
+   ],
+   "durationMs": 1856,
+   "bytes": 24793,
+   "sha256": "f68b091e7e26e7bff4165d7360dbf97c3aee97887241ae3a680275599c74c1ae",
+   "file": "audio/ol_pouring_water.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "bart1234567",
+   "url": "https://freesound.org/people/bart1234567/sounds/319963/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_projector_button",
@@ -5299,6 +7114,32 @@
    "author": "kermite607",
    "url": "https://freesound.org/people/kermite607/sounds/362624/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_running_on_wood",
+   "name": "Running on Wood",
+   "category": "ui",
+   "tags": [
+    "running",
+    "wood",
+    "footsteps",
+    "wooden",
+    "floor",
+    "fast",
+    "feet",
+    "foot",
+    "footstep",
+    "run"
+   ],
+   "durationMs": 4267,
+   "bytes": 57520,
+   "sha256": "dbec24929327931be2ce49f86b05208625e38f311ef502e3e87656da94875d71",
+   "file": "audio/ol_running_on_wood.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "florianreichelt",
+   "url": "https://freesound.org/people/florianreichelt/sounds/459965/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_scissors_snip",
@@ -5486,6 +7327,29 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_window_open",
+   "name": "Window Open",
+   "category": "ui",
+   "tags": [
+    "window",
+    "open",
+    "opening",
+    "close",
+    "closing",
+    "house",
+    "windowopening"
+   ],
+   "durationMs": 2496,
+   "bytes": 31755,
+   "sha256": "23b0fc4966689e8be3757635797c3f21433de82f1988e69e34da5cf49acf9cfc",
+   "file": "audio/ol_window_open.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "SamuelGremaud",
+   "url": "https://freesound.org/people/SamuelGremaud/sounds/437636/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_wooden_drawer_open",
    "name": "Wooden Drawer Open",
    "category": "ui",
@@ -5574,6 +7438,27 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_card_flip",
+   "name": "Card Flip",
+   "category": "game",
+   "tags": [
+    "card",
+    "flip",
+    "playing",
+    "cardgame",
+    "flipcard"
+   ],
+   "durationMs": 811,
+   "bytes": 11113,
+   "sha256": "b145ce90c0aebb22f11d63974c2cbebe18b9ecf1a9955dd68c22e698ab169dc6",
+   "file": "audio/ol_card_flip.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Splashdust",
+   "url": "https://freesound.org/people/Splashdust/sounds/84322/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_chess_piece_bounce",
    "name": "Chess Piece Bounce",
    "category": "game",
@@ -5620,6 +7505,30 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_coin_pickup",
+   "name": "Coin Pickup",
+   "category": "game",
+   "tags": [
+    "coin",
+    "pickup",
+    "collect",
+    "cash",
+    "coins",
+    "currency",
+    "gold",
+    "money"
+   ],
+   "durationMs": 512,
+   "bytes": 7423,
+   "sha256": "c21d7cd799a9a13ccf9f3ff033fb0d72976a7660d3fe28e081beb84ab4bd9f6d",
+   "file": "audio/ol_coin_pickup.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Davidsraba",
+   "url": "https://freesound.org/people/Davidsraba/sounds/347174/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_dice_roll",
    "name": "Dice Roll",
    "category": "game",
@@ -5640,6 +7549,28 @@
    "author": "joanneneedsthesound",
    "url": "https://freesound.org/people/joanneneedsthesound/sounds/177208/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_dice_shake",
+   "name": "Dice Shake",
+   "category": "game",
+   "tags": [
+    "dice",
+    "shake",
+    "shaking",
+    "die",
+    "game",
+    "yatzy"
+   ],
+   "durationMs": 1024,
+   "bytes": 14524,
+   "sha256": "723f7d25daae53277d8cbd2f181b490f2038af2c6d13750fe87c10c4dfd94799",
+   "file": "audio/ol_dice_shake.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "mackxd",
+   "url": "https://freesound.org/people/mackxd/sounds/529816/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_domino_fall",
@@ -5663,6 +7594,26 @@
    "author": "miekyj",
    "url": "https://freesound.org/people/miekyj/sounds/326470/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_game_over_sound",
+   "name": "Game Over Sound",
+   "category": "game",
+   "tags": [
+    "game",
+    "over",
+    "completed",
+    "level"
+   ],
+   "durationMs": 2091,
+   "bytes": 26746,
+   "sha256": "21e7b4abba633765eefadabc9dc14689f7313c776af4cd28bff3d73ddc4e7cb8",
+   "file": "audio/ol_game_over_sound.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Leszek_Szary",
+   "url": "https://freesound.org/people/Leszek_Szary/sounds/133283/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_hit_marker",
@@ -5778,6 +7729,32 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_pinball_hit_ping",
+   "name": "Pinball Hit Ping",
+   "category": "game",
+   "tags": [
+    "pinball",
+    "hit",
+    "ping",
+    "arcade",
+    "beach",
+    "fieldrecording",
+    "greatyarmouth",
+    "hits",
+    "holiday",
+    "seasideresort"
+   ],
+   "durationMs": 1643,
+   "bytes": 21151,
+   "sha256": "f9f683bdb03b52c2afd5dc934fab9b00e8c59a3c846e08aa8c1c57ae664604c3",
+   "file": "audio/ol_pinball_hit_ping.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Yarmonics",
+   "url": "https://freesound.org/people/Yarmonics/sounds/441843/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_power_up",
    "name": "Power Up",
    "category": "game",
@@ -5795,6 +7772,27 @@
    "author": "GameAudio",
    "url": "https://freesound.org/people/GameAudio/sounds/220173/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_power_up_chime",
+   "name": "Power Up Chime",
+   "category": "game",
+   "tags": [
+    "power",
+    "chime",
+    "powerup",
+    "jump",
+    "platformer"
+   ],
+   "durationMs": 363,
+   "bytes": 3167,
+   "sha256": "e96f1f81dba81737fe36275e98ba4b4efecaa56cd29ed13864002ba4034abb00",
+   "file": "audio/ol_power_up_chime.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Cman634",
+   "url": "https://freesound.org/people/Cman634/sounds/198784/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_riffle_card_shuffle",
@@ -5867,6 +7865,30 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_slot_machine_coin_drop",
+   "name": "Slot Machine Coin Drop",
+   "category": "game",
+   "tags": [
+    "slot",
+    "machine",
+    "coin",
+    "drop",
+    "casino",
+    "coins",
+    "payout",
+    "winner"
+   ],
+   "durationMs": 1707,
+   "bytes": 22872,
+   "sha256": "972b1934e1e2ae3791de2a13dc32bbc4253da73c89b4a4c69aec8bbcf5ba0ca9",
+   "file": "audio/ol_slot_machine_coin_drop.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "KerDwyn",
+   "url": "https://freesound.org/people/KerDwyn/sounds/839951/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_slot_machine_payout",
    "name": "Slot Machine Payout",
    "category": "game",
@@ -5911,6 +7933,47 @@
    "author": "steprock",
    "url": "https://freesound.org/people/steprock/sounds/771164/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_unlocking_door_with_key",
+   "name": "Unlocking Door with Key",
+   "category": "game",
+   "tags": [
+    "unlocking",
+    "door",
+    "with",
+    "key",
+    "unlock",
+    "lock"
+   ],
+   "durationMs": 960,
+   "bytes": 12995,
+   "sha256": "dcd6328b23f3a1b6e24289dd78e8fff074fefe067ae311461ae67de7b5d8d3c2",
+   "file": "audio/ol_unlocking_door_with_key.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "baidonovan",
+   "url": "https://freesound.org/people/baidonovan/sounds/187341/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_victory_stinger",
+   "name": "Victory Stinger",
+   "category": "game",
+   "tags": [
+    "victory",
+    "stinger",
+    "badass"
+   ],
+   "durationMs": 1131,
+   "bytes": 14811,
+   "sha256": "fbfc35d073c5113be1687266e061c7dca13fca46953cc41c9bb42bc81ac4054e",
+   "file": "audio/ol_victory_stinger.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "PearceWilsonKing",
+   "url": "https://freesound.org/people/PearceWilsonKing/sounds/249524/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_alien_twinkle",
@@ -6009,6 +8072,25 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_crystal_collect",
+   "name": "Crystal Collect",
+   "category": "magic",
+   "tags": [
+    "crystal",
+    "collect",
+    "gamedev"
+   ],
+   "durationMs": 3008,
+   "bytes": 37911,
+   "sha256": "48a7f59fffd03b11e1d86344d20234ef07c54814f0ab5183a201b170bc28ecb2",
+   "file": "audio/ol_crystal_collect.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "axilirate",
+   "url": "https://freesound.org/people/axilirate/sounds/592346/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_dragon_roar",
    "name": "Dragon Roar",
    "category": "magic",
@@ -6050,6 +8132,77 @@
    "author": "JoelAudio",
    "url": "https://freesound.org/people/JoelAudio/sounds/136542/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_fairy_dust_spell",
+   "name": "Fairy Dust Spell",
+   "category": "magic",
+   "tags": [
+    "fairy",
+    "dust",
+    "spell",
+    "magic",
+    "designed"
+   ],
+   "durationMs": 4416,
+   "bytes": 55145,
+   "sha256": "68cac27ea6538361268665f666254d67cd121ffbb4a231a8ef2e7bf7c5c51384",
+   "file": "audio/ol_fairy_dust_spell.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "zazz.sound.design",
+   "url": "https://freesound.org/people/zazz.sound.design/sounds/683323/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_fairy_flyby",
+   "name": "Fairy Flyby",
+   "category": "magic",
+   "tags": [
+    "fairy",
+    "flyby",
+    "dust",
+    "design",
+    "flutter",
+    "game",
+    "magic",
+    "video"
+   ],
+   "durationMs": 2773,
+   "bytes": 35099,
+   "sha256": "b8d6812ab8dcd4e35d611681da8be57528e52c5ea7e7c9b1fef8add3dbb8a1c8",
+   "file": "audio/ol_fairy_flyby.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "timgormly",
+   "url": "https://freesound.org/people/timgormly/sounds/148047/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_four_tone_chime_up",
+   "name": "Four Tone Chime Up",
+   "category": "magic",
+   "tags": [
+    "four",
+    "tone",
+    "chime",
+    "chimes",
+    "rising",
+    "bell",
+    "ding",
+    "microphone",
+    "ping",
+    "ring"
+   ],
+   "durationMs": 4501,
+   "bytes": 55409,
+   "sha256": "a358087bee47f1b6d5eecb909469e4aca7d3fb0a3724e9d702d16eabf58a0d06",
+   "file": "audio/ol_four_tone_chime_up.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "mpaol2023",
+   "url": "https://freesound.org/people/mpaol2023/sounds/370182/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_healing_glow",
@@ -6101,6 +8254,32 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_magic_spell",
+   "name": "Magic Spell",
+   "category": "magic",
+   "tags": [
+    "magic",
+    "spell",
+    "angel",
+    "bright",
+    "dark",
+    "fantasy",
+    "game",
+    "mage",
+    "necromancer",
+    "rpg"
+   ],
+   "durationMs": 1003,
+   "bytes": 13356,
+   "sha256": "03fd6b00dcaa2c94e6cd106f7a2de0a41939cc0f138a798180c7a27c892c5b74",
+   "file": "audio/ol_magic_spell.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "LilMati",
+   "url": "https://freesound.org/people/LilMati/sounds/659762/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_monster_growl",
    "name": "Monster Growl",
    "category": "magic",
@@ -6120,6 +8299,76 @@
    "author": "yatoimtop",
    "url": "https://freesound.org/people/yatoimtop/sounds/171178/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_poof_of_smoke",
+   "name": "Poof of Smoke",
+   "category": "magic",
+   "tags": [
+    "poof",
+    "smoke",
+    "magic",
+    "change",
+    "cloud",
+    "disappear",
+    "dull",
+    "fluffy",
+    "magician",
+    "muffled"
+   ],
+   "durationMs": 917,
+   "bytes": 12435,
+   "sha256": "b1bebdfbaea843f7eda1dacb95f695b90085ce308b56d927252cff27c7dd76e4",
+   "file": "audio/ol_poof_of_smoke.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Planman",
+   "url": "https://freesound.org/people/Planman/sounds/208111/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_portal_jump",
+   "name": "Portal Jump",
+   "category": "magic",
+   "tags": [
+    "portal",
+    "jump",
+    "phase",
+    "videogame"
+   ],
+   "durationMs": 1557,
+   "bytes": 20147,
+   "sha256": "38965545a1f2f2909ccb65c89465d155bc4a7e5c9aaa3e45df1e017a92faa917",
+   "file": "audio/ol_portal_jump.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Vic5555",
+   "url": "https://freesound.org/people/Vic5555/sounds/494484/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_potion_bubbles",
+   "name": "Potion Bubbles",
+   "category": "magic",
+   "tags": [
+    "potion",
+    "bubbles",
+    "brewing",
+    "bubbly",
+    "magic",
+    "rotteneggs",
+    "witch",
+    "wizard"
+   ],
+   "durationMs": 1109,
+   "bytes": 14900,
+   "sha256": "ca15129d50ec9c19d64767c5e2738db1f66b90cc9f82fc2bb2e65b15f7c2c670",
+   "file": "audio/ol_potion_bubbles.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "magnuswaker",
+   "url": "https://freesound.org/people/magnuswaker/sounds/540074/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_potion_drink",
@@ -6148,6 +8397,30 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_shimmering_success",
+   "name": "Shimmering Success",
+   "category": "magic",
+   "tags": [
+    "shimmering",
+    "success",
+    "shimmer",
+    "userinterface",
+    "accept",
+    "bling",
+    "bright",
+    "highquality"
+   ],
+   "durationMs": 3008,
+   "bytes": 37869,
+   "sha256": "c0d3244a4b41f3170aab4c12b904c058bde9a07ec89eaceda68fe281cb3403e6",
+   "file": "audio/ol_shimmering_success.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Philip_Berger",
+   "url": "https://freesound.org/people/Philip_Berger/sounds/648212/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_space_morph",
    "name": "Space Morph",
    "category": "magic",
@@ -6172,6 +8445,29 @@
    "author": "GameAudio",
    "url": "https://freesound.org/people/GameAudio/sounds/220209/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_sparkle_burst",
+   "name": "Sparkle Burst",
+   "category": "magic",
+   "tags": [
+    "sparkle",
+    "burst",
+    "achievement",
+    "game",
+    "magic",
+    "sparkly",
+    "success"
+   ],
+   "durationMs": 1323,
+   "bytes": 17497,
+   "sha256": "b022be7718f820275826bef0a9b3802b52087e1f5ff99e82f96059f4237629b1",
+   "file": "audio/ol_sparkle_burst.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "SkySpeira",
+   "url": "https://freesound.org/people/SkySpeira/sounds/715067/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_spell_cast",
@@ -6289,6 +8585,56 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_birds_chirping",
+   "name": "Birds Chirping",
+   "category": "animals",
+   "tags": [
+    "birds",
+    "animal",
+    "chirping",
+    "bird",
+    "chirp",
+    "summer",
+    "sunny",
+    "tweet",
+    "tweeting",
+    "warm"
+   ],
+   "durationMs": 3989,
+   "bytes": 49791,
+   "sha256": "9ec206e2204f54488beb56c76ce7d57de1ba6f8ea2d792632eacfc6e072e8a67",
+   "file": "audio/ol_birds_chirping.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "swiftoid",
+   "url": "https://freesound.org/people/swiftoid/sounds/182502/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_cat_hiss",
+   "name": "Cat Hiss",
+   "category": "animals",
+   "tags": [
+    "cat",
+    "animal",
+    "hiss",
+    "hissing",
+    "anger",
+    "fury",
+    "noise",
+    "pet"
+   ],
+   "durationMs": 2325,
+   "bytes": 29569,
+   "sha256": "f25cbcb6d29c0dd61d9ba5b8d16386d1fff53bc7cb767782be622de355914d12",
+   "file": "audio/ol_cat_hiss.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Zabuhailo",
+   "url": "https://freesound.org/people/Zabuhailo/sounds/146960/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_cat_meow",
    "name": "Cat Meow",
    "category": "animals",
@@ -6315,6 +8661,31 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_chicken_cluck",
+   "name": "Chicken Cluck",
+   "category": "animals",
+   "tags": [
+    "chicken",
+    "animal",
+    "cluck",
+    "hen",
+    "bird",
+    "chick",
+    "chip",
+    "chirping",
+    "clucking"
+   ],
+   "durationMs": 725,
+   "bytes": 9979,
+   "sha256": "0611c15f9d258ad80a38f67a47f273ce8a2e97edcca73e4707b7d3691c3bbecd",
+   "file": "audio/ol_chicken_cluck.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "MBPL",
+   "url": "https://freesound.org/people/MBPL/sounds/668804/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_cow_moo",
    "name": "Cow Moo",
    "category": "animals",
@@ -6336,6 +8707,32 @@
    "author": "Mystikuum",
    "url": "https://freesound.org/people/Mystikuum/sounds/401636/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_cricket_chirps",
+   "name": "Cricket Chirps",
+   "category": "animals",
+   "tags": [
+    "cricket",
+    "animal",
+    "chirps",
+    "crickets",
+    "bad",
+    "boring",
+    "chirp",
+    "folly",
+    "joke",
+    "silence"
+   ],
+   "durationMs": 725,
+   "bytes": 10043,
+   "sha256": "451cd4c167b2d1d389ae3609abaf3856f5079488851760ef357c255425116f4b",
+   "file": "audio/ol_cricket_chirps.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Sojan",
+   "url": "https://freesound.org/people/Sojan/sounds/400663/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_crow_caw",
@@ -6384,6 +8781,52 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_dog_growl",
+   "name": "Dog Growl",
+   "category": "animals",
+   "tags": [
+    "dog",
+    "growl",
+    "growling",
+    "animal"
+   ],
+   "durationMs": 2240,
+   "bytes": 28327,
+   "sha256": "d6142f179ece96fcff26c965e7bad012f2ba4185438b21219179d7adfa894178",
+   "file": "audio/ol_dog_growl.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "abhisheky948",
+   "url": "https://freesound.org/people/abhisheky948/sounds/625500/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_donkey_bray",
+   "name": "Donkey Bray",
+   "category": "animals",
+   "tags": [
+    "donkey",
+    "bray",
+    "animal",
+    "animalsounds",
+    "animalvoice",
+    "animalvoices",
+    "animals",
+    "fieldrecording",
+    "meadow",
+    "nature"
+   ],
+   "durationMs": 4117,
+   "bytes": 51275,
+   "sha256": "66817a284bf8e985378b659a0e981ebddba934b5ffae986951f3afbad0e42413",
+   "file": "audio/ol_donkey_bray.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "klausklaerwerk",
+   "url": "https://freesound.org/people/klausklaerwerk/sounds/773007/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_donkey_sneeze",
    "name": "Donkey Sneeze",
    "category": "animals",
@@ -6429,6 +8872,26 @@
    "author": "Mikes-MultiMedia",
    "url": "https://freesound.org/people/Mikes-MultiMedia/sounds/418509/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_elephant_trumpet",
+   "name": "Elephant Trumpet",
+   "category": "animals",
+   "tags": [
+    "elephant",
+    "trumpet",
+    "growls",
+    "animal"
+   ],
+   "durationMs": 2005,
+   "bytes": 25698,
+   "sha256": "c249af6fe59451cd7e355b40f05b7931aec439715b0b6c4d5450c3fbd3c98080",
+   "file": "audio/ol_elephant_trumpet.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "D.jones",
+   "url": "https://freesound.org/people/D.jones/sounds/527845/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_frog_croak",
@@ -6518,6 +8981,51 @@
    "author": "shadoWisp",
    "url": "https://freesound.org/people/shadoWisp/sounds/269571/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_horse_snort",
+   "name": "Horse Snort",
+   "category": "animals",
+   "tags": [
+    "horse",
+    "snort",
+    "animal"
+   ],
+   "durationMs": 512,
+   "bytes": 7420,
+   "sha256": "6020f2a9ca903a9682e1bdc5af377c62563bc01f189f2b7d24be9735d12cfa94",
+   "file": "audio/ol_horse_snort.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "o_ciz",
+   "url": "https://freesound.org/people/o_ciz/sounds/475483/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_owl_hoot",
+   "name": "Owl Hoot",
+   "category": "animals",
+   "tags": [
+    "owl",
+    "animal",
+    "hoot",
+    "ambiance",
+    "ambience",
+    "ambient",
+    "atmosphere",
+    "bird",
+    "fieldrecording",
+    "hoo"
+   ],
+   "durationMs": 3989,
+   "bytes": 49726,
+   "sha256": "9b9266e2562248ed16781adf8d2316f3f9fd2ca8baa0c799f241db6e2b6450f5",
+   "file": "audio/ol_owl_hoot.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Anthousai",
+   "url": "https://freesound.org/people/Anthousai/sounds/398734/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_parrot_squawk",
@@ -6683,6 +9191,27 @@
    "author": "SergioJbs",
    "url": "https://freesound.org/people/SergioJbs/sounds/669872/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_snake_hiss",
+   "name": "Snake Hiss",
+   "category": "animals",
+   "tags": [
+    "snake",
+    "hiss",
+    "animal",
+    "danger",
+    "hissing"
+   ],
+   "durationMs": 2965,
+   "bytes": 37002,
+   "sha256": "3fcdfbd1fca75866883d13053633a052b7692805c218930e553ab560ff4b6252",
+   "file": "audio/ol_snake_hiss.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "schreibsel",
+   "url": "https://freesound.org/people/schreibsel/sounds/540162/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_turkey_gobble",
@@ -6980,6 +9509,58 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_ocean_at_night",
+   "name": "Ocean at Night",
+   "category": "ambience",
+   "tags": [
+    "ocean",
+    "night",
+    "waves",
+    "sea",
+    "beach",
+    "coast",
+    "fieldrecording",
+    "mallorca",
+    "seaside",
+    "shore"
+   ],
+   "durationMs": 6016,
+   "bytes": 74399,
+   "sha256": "0787aa36c757be537e3fbbcba9c379d97a382ffee92e1cc9c2a27464d8f17bf9",
+   "file": "audio/ol_ocean_at_night.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "BonnyOrbit",
+   "url": "https://freesound.org/people/BonnyOrbit/sounds/465435/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_office_ambience",
+   "name": "Office Ambience",
+   "category": "ambience",
+   "tags": [
+    "office",
+    "ambience",
+    "ambiance",
+    "busy",
+    "computer",
+    "normal",
+    "talking",
+    "telephone",
+    "typing",
+    "workday"
+   ],
+   "durationMs": 6016,
+   "bytes": 75056,
+   "sha256": "12f2cd01f21a3fce7d7f697bbb6247d883de14c373d04164c8e06e1ea944f10e",
+   "file": "audio/ol_office_ambience.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "DiArchangeli",
+   "url": "https://freesound.org/people/DiArchangeli/sounds/108695/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_open_field_dusk",
    "name": "Open Field Dusk",
    "category": "ambience",
@@ -7031,6 +9612,26 @@
    "added": "2026-12-14"
   },
   {
+   "id": "ol_rain_on_window",
+   "name": "Rain on Window",
+   "category": "ambience",
+   "tags": [
+    "rain",
+    "window",
+    "inside",
+    "interior"
+   ],
+   "durationMs": 6016,
+   "bytes": 74353,
+   "sha256": "0d03110f44214101990f2554c01c9073ad8c4a5d9a5dd97c8203fd7c67894630",
+   "file": "audio/ol_rain_on_window.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "silencyo",
+   "url": "https://freesound.org/people/silencyo/sounds/81819/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_rain_on_a_tent",
    "name": "Rain on a Tent",
    "category": "ambience",
@@ -7050,6 +9651,53 @@
    "author": "soundmary",
    "url": "https://freesound.org/people/soundmary/sounds/117626/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_restaurant_ambience",
+   "name": "Restaurant Ambience",
+   "category": "ambience",
+   "tags": [
+    "restaurant",
+    "ambience",
+    "asian",
+    "cook",
+    "cooking",
+    "fry",
+    "pots",
+    "canteen",
+    "chat",
+    "dishes"
+   ],
+   "durationMs": 6016,
+   "bytes": 74396,
+   "sha256": "fe29024f94d352e79b0965d645b0e60b7a6736f782d38a632881427938bf571b",
+   "file": "audio/ol_restaurant_ambience.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "gusgus26",
+   "url": "https://freesound.org/people/gusgus26/sounds/414297/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_river_flow",
+   "name": "River Flow",
+   "category": "ambience",
+   "tags": [
+    "river",
+    "flow",
+    "stream",
+    "bridge",
+    "standing"
+   ],
+   "durationMs": 6016,
+   "bytes": 74342,
+   "sha256": "b95f5a248eb3ee08527a2ad9a3b1cc4904d8bd2c1726c0a483dfb3f7dee618d3",
+   "file": "audio/ol_river_flow.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "macdaddyno1",
+   "url": "https://freesound.org/people/macdaddyno1/sounds/349388/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_river_night_frogs",
@@ -7125,6 +9773,26 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ol_stadium_crowd",
+   "name": "Stadium Crowd",
+   "category": "ambience",
+   "tags": [
+    "stadium",
+    "crowd",
+    "people",
+    "sports"
+   ],
+   "durationMs": 6016,
+   "bytes": 74328,
+   "sha256": "e8745c8d6a8541e3c22630de6dd9efe3538d0e08502d684bd46dac7504454503",
+   "file": "audio/ol_stadium_crowd.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "stomachache",
+   "url": "https://freesound.org/people/stomachache/sounds/274516/",
+   "added": "2026-12-17"
+  },
+  {
    "id": "ol_subway_arrival",
    "name": "Subway Arrival",
    "category": "ambience",
@@ -7166,6 +9834,57 @@
    "author": "FlatHill",
    "url": "https://freesound.org/people/FlatHill/sounds/237729/",
    "added": "2026-12-13"
+  },
+  {
+   "id": "ol_train_interior",
+   "name": "Train Interior",
+   "category": "ambience",
+   "tags": [
+    "train",
+    "interior",
+    "inside",
+    "ride",
+    "ambience",
+    "atmosphere",
+    "emu",
+    "engine",
+    "fan"
+   ],
+   "durationMs": 6016,
+   "bytes": 74368,
+   "sha256": "1488c3afdebbdfba6aeefd29251a0b109308073993b716f91c2cdff8874f30bb",
+   "file": "audio/ol_train_interior.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "Yoyodaman234",
+   "url": "https://freesound.org/people/Yoyodaman234/sounds/341208/",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ol_tropical_birds_and_insects",
+   "name": "Tropical Birds and Insects",
+   "category": "ambience",
+   "tags": [
+    "tropical",
+    "birds",
+    "insects",
+    "jungle",
+    "bird",
+    "crickets",
+    "fieldrecording",
+    "forest",
+    "nature",
+    "summer"
+   ],
+   "durationMs": 6016,
+   "bytes": 74346,
+   "sha256": "cc572dcf5c8ef9ef9226f770a678535621663a2ae71fda31f076e4225d126f3b",
+   "file": "audio/ol_tropical_birds_and_insects.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "myrinvp",
+   "url": "https://freesound.org/people/myrinvp/sounds/423711/",
+   "added": "2026-12-17"
   },
   {
    "id": "ol_village_morning",
@@ -7213,6 +9932,29 @@
    "author": "nsmusic",
    "url": "https://freesound.org/people/nsmusic/sounds/321886/",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ol_wind_in_trees",
+   "name": "Wind in Trees",
+   "category": "ambience",
+   "tags": [
+    "wind",
+    "trees",
+    "autumn",
+    "birds",
+    "campsite",
+    "fieldrecording",
+    "nature"
+   ],
+   "durationMs": 6016,
+   "bytes": 74363,
+   "sha256": "7c763b59796129a108af195eaee453804b1661235e9e715f28e6d6724c69f3c9",
+   "file": "audio/ol_wind_in_trees.m4a",
+   "license": "CC0-1.0",
+   "source": "Freesound",
+   "author": "HighPeakEmma",
+   "url": "https://freesound.org/people/HighPeakEmma/sounds/538197/",
+   "added": "2026-12-17"
   }
  ]
 }
