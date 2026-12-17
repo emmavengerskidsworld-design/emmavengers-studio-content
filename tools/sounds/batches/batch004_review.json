@@ -1,0 +1,1282 @@
+{
+ "Headbutt": {
+  "id": 180663,
+  "name": "Headbutt",
+  "cat": "impact",
+  "title": "Headbutt.wav"
+ },
+ "Coconut Crack": {
+  "id": 566360,
+  "name": "Coconut Fall",
+  "cat": "impact",
+  "title": "coconutFalling2.wav"
+ },
+ "Magic Dust Sprinkle": {
+  "id": 683323,
+  "name": "Fairy Dust Spell",
+  "cat": "magic",
+  "title": "Magic Spell Fairy Dust"
+ },
+ "Spell Fail": {
+  "id": 115140,
+  "name": "Failed Spell",
+  "cat": "magic",
+  "title": "FX failed spell.wav"
+ },
+ "Horn Call": {
+  "id": 148645,
+  "name": "Hunting Horn Call",
+  "cat": "cinematic",
+  "title": "hunting-horn-bass.wav"
+ },
+ "Jump Rope Swish": {
+  "id": 461119,
+  "name": "Jumping Rope",
+  "cat": "whoosh",
+  "title": "jumping rope"
+ },
+ "Umbrella Close": {
+  "id": 208890,
+  "name": "Umbrella Closing",
+  "cat": "ui",
+  "title": "umbrella, open, close.wav"
+ },
+ "Bat Swoosh": {
+  "id": 766542,
+  "name": "Bat Swoosh",
+  "cat": "whoosh",
+  "title": "bat swoosh"
+ },
+ "High Heels Footsteps": {
+  "id": 117608,
+  "name": "High Heels Footsteps",
+  "cat": "ui",
+  "title": "High Heels on Wooden Floor"
+ },
+ "Vinyl Rewind": {
+  "id": 842582,
+  "name": "Vinyl Rewind",
+  "cat": "cinematic",
+  "title": "Vinyl Rewind Dark 01"
+ },
+ "Golf Ball Hit": {
+  "id": 622414,
+  "name": "Golf Ball Hit",
+  "cat": "impact",
+  "title": "golf ball hits.wav"
+ },
+ "Slot Machine Lever": {
+  "id": 839951,
+  "name": "Slot Machine Coin Drop",
+  "cat": "game",
+  "title": "slot machine payout-small_gleep"
+ },
+ "Donkey Bray": {
+  "id": 773007,
+  "name": "Donkey Bray",
+  "cat": "animals",
+  "title": "Donkey on a meadow"
+ },
+ "Braam Blast": {
+  "id": 592039,
+  "name": "Braam Blast",
+  "cat": "cinematic",
+  "title": "BRAAMS HIT - 2"
+ },
+ "Downlifter": {
+  "id": 172157,
+  "name": "Downlifter",
+  "cat": "cinematic",
+  "title": "Lunar Downlifter FX 4.wav"
+ },
+ "Reverse Piano": {
+  "id": 396034,
+  "name": "Reverse Piano",
+  "cat": "cinematic",
+  "title": "Piano reverse"
+ },
+ "Chair Fall": {
+  "id": 210443,
+  "name": "Chair Fall",
+  "cat": "impact",
+  "title": "20131202_chair falling on the ground_ZoomH4nXY.wav"
+ },
+ "Bubble Wrap Pop": {
+  "id": 399333,
+  "name": "Bubble Wrap Pop",
+  "cat": "pop",
+  "title": "plastic - bubble wrap - vinyl crackle type sound after letting go of a wad of bubble wrap.wav"
+ },
+ "Toy Drum": {
+  "id": 332390,
+  "name": "Toy Drum Hit",
+  "cat": "cartoon",
+  "title": "toy_drum_hard_hit.wav"
+ },
+ "Horse Gallop": {
+  "id": 175356,
+  "name": "Horse Gallop",
+  "cat": "animals",
+  "title": "Horse Galloping.wav"
+ },
+ "Bin Lid Bang": {
+  "id": 660566,
+  "name": "Trash Can Lid Open Close",
+  "cat": "impact",
+  "title": "Trash can lid; openclose.wav"
+ },
+ "Axe Swing": {
+  "id": 514162,
+  "name": "Stick Swing",
+  "cat": "whoosh",
+  "title": "Swinging axe.mp3"
+ },
+ "Dominoes Falling": {
+  "id": 465579,
+  "name": "Falling Dominoes",
+  "cat": "cartoon",
+  "title": "YVONNE Dominoes.wav"
+ },
+ "Casino Chips": {
+  "id": 201809,
+  "name": "Poker Chips",
+  "cat": "game",
+  "title": "poker_chips5.wav"
+ },
+ "Rubber Band Snap": {
+  "id": 187354,
+  "name": "Rubber Band Snap",
+  "cat": "whoosh",
+  "title": "Rubber Band Snap.wav"
+ },
+ "Cat Hiss": {
+  "id": 146960,
+  "name": "Cat Hiss",
+  "cat": "animals",
+  "title": "catHisses.wav"
+ },
+ "Footsteps on Tile": {
+  "id": 170504,
+  "name": "Sneakers on Tile",
+  "cat": "ui",
+  "title": "Footsteps, Tile, Male Sneakers, Jumping.wav"
+ },
+ "Jump in Water": {
+  "id": 280219,
+  "name": "Jump in Water",
+  "cat": "pop",
+  "title": "jump-into-water.flac"
+ },
+ "Desk Bell": {
+  "id": 685111,
+  "name": "Desk Bell",
+  "cat": "notify",
+  "title": "desk bell center.mp3"
+ },
+ "Frying Pan Clang": {
+  "id": 169928,
+  "name": "Frying Pan Hit",
+  "cat": "impact",
+  "title": "Frying Pan Over The Head"
+ },
+ "Jet Flyby": {
+  "id": 515245,
+  "name": "Jet Flyby",
+  "cat": "whoosh",
+  "title": "A10_Jet_Flyby_fire.mp3"
+ },
+ "Clown Horn": {
+  "id": 482657,
+  "name": "Clown Horn",
+  "cat": "cartoon",
+  "title": "Clown Horn 1_1"
+ },
+ "Dice Shake": {
+  "id": 529816,
+  "name": "Dice Shake",
+  "cat": "game",
+  "title": "dice_shake.wav"
+ },
+ "Elephant Trumpet": {
+  "id": 527845,
+  "name": "Elephant Trumpet",
+  "cat": "animals",
+  "title": "Elephant Trumpets Growls.flac"
+ },
+ "Reverse Crash": {
+  "id": 110218,
+  "name": "Reversed Crash Cymbal",
+  "cat": "cinematic",
+  "title": "reverse crash.wav"
+ },
+ "Doom Bell": {
+  "id": 61031,
+  "name": "Dark Bell Stroke",
+  "cat": "cinematic",
+  "title": "darkbell.wav"
+ },
+ "Pillow Thump": {
+  "id": 344669,
+  "name": "Pillow Punch",
+  "cat": "impact",
+  "title": "Pillow Smash.mp3"
+ },
+ "Basketball Bounce": {
+  "id": 396308,
+  "name": "Basketball Bounce",
+  "cat": "impact",
+  "title": "Basketball bounce.WAV"
+ },
+ "Plane Flyover": {
+  "id": 145365,
+  "name": "Airplane Flyover",
+  "cat": "whoosh",
+  "title": "Low Airplane Fly By"
+ },
+ "Shimmer Pad": {
+  "id": 648212,
+  "name": "Shimmering Success",
+  "cat": "magic",
+  "title": "Ui sounds - Shimmering success"
+ },
+ "Cartoon Fall": {
+  "id": 395443,
+  "name": "Cartoon Fall",
+  "cat": "cartoon",
+  "title": "Cartoon Fall"
+ },
+ "Arcade Button": {
+  "id": 737420,
+  "name": "Arcade Button Press",
+  "cat": "game",
+  "title": "Arcade button press"
+ },
+ "Egg Crack": {
+  "id": 250133,
+  "name": "Egg Crack",
+  "cat": "pop",
+  "title": "Egg cracking.wav"
+ },
+ "Punching Bag Hit": {
+  "id": 766864,
+  "name": "Punching Bag Combo",
+  "cat": "impact",
+  "title": "OBJPBag-Int_FourHitPunchingBag_Zus_OwSFX_Hard"
+ },
+ "Magic Poof": {
+  "id": 208111,
+  "name": "Poof of Smoke",
+  "cat": "magic",
+  "title": "Poof of Smoke"
+ },
+ "Phone Pickup": {
+  "id": 467199,
+  "name": "Phone Pickup",
+  "cat": "ui",
+  "title": "Phone Pickup.wav"
+ },
+ "Card Flip": {
+  "id": 84322,
+  "name": "Card Flip",
+  "cat": "game",
+  "title": "flipCard.wav"
+ },
+ "Snake Hiss": {
+  "id": 540162,
+  "name": "Snake Hiss",
+  "cat": "animals",
+  "title": "Snake hissing.mp3"
+ },
+ "Bullet Ricochet": {
+  "id": 30932,
+  "name": "Bullet Ricochets",
+  "cat": "impact",
+  "title": "bullet ricochet.wav"
+ },
+ "Reverse Hit": {
+  "id": 138124,
+  "name": "Reverse Bass Hit",
+  "cat": "cinematic",
+  "title": "Reverse Dramatic Bass Hit"
+ },
+ "Phone Hang Up": {
+  "id": 434124,
+  "name": "Cell Phone Hang Up",
+  "cat": "ui",
+  "title": "cell phone hang up.wav"
+ },
+ "Crate Drop": {
+  "id": 66778,
+  "name": "Crate Break",
+  "cat": "impact",
+  "title": "Crate Break 2.wav"
+ },
+ "Chime Rise": {
+  "id": 370182,
+  "name": "Four Tone Chime Up",
+  "cat": "magic",
+  "title": "4-tone chime UP"
+ },
+ "Bullet Casing Drop": {
+  "id": 620929,
+  "name": "Shotgun Shells Drop",
+  "cat": "impact",
+  "title": "empty shotgun shells/casings hitting ground bouncing"
+ },
+ "Footsteps in Snow": {
+  "id": 181497,
+  "name": "Footsteps in Icy Snow",
+  "cat": "ui",
+  "title": "Footstep_Snow4"
+ },
+ "Cartoon Bonk": {
+  "id": 458572,
+  "name": "Bonk",
+  "cat": "cartoon",
+  "title": "Bonk.wav"
+ },
+ "Sandbag Drop": {
+  "id": 623691,
+  "name": "Sandbag Pick Up and Drop",
+  "cat": "impact",
+  "title": "sandbag pick up and drop.wav"
+ },
+ "Owl Hoot": {
+  "id": 398734,
+  "name": "Owl Hoot",
+  "cat": "animals",
+  "title": "owl.wav"
+ },
+ "Cello Swell": {
+  "id": 329777,
+  "name": "Cello Note",
+  "cat": "cinematic",
+  "title": "Cello_mono.wav"
+ },
+ "Chest Lid Close": {
+  "id": 732683,
+  "name": "Wooden Chest Close",
+  "cat": "impact",
+  "title": "Wooden Chest Closed Soft"
+ },
+ "Pot Clang": {
+  "id": 389172,
+  "name": "Pot Lid Close",
+  "cat": "impact",
+  "title": "Clsoing pot lid.wav"
+ },
+ "Staff Swing": {
+  "id": 422513,
+  "name": "Bamboo Stick Whoosh",
+  "cat": "whoosh",
+  "title": "Swinging staff whoosh (strong) 04.wav"
+ },
+ "Victory Jingle Short": {
+  "id": 249524,
+  "name": "Victory Stinger",
+  "cat": "game",
+  "title": "Badass Victory"
+ },
+ "Plate Smash": {
+  "id": 511764,
+  "name": "Plate Breaking",
+  "cat": "impact",
+  "title": "plate_breaking.wav"
+ },
+ "Hen Cluck": {
+  "id": 668804,
+  "name": "Chicken Cluck",
+  "cat": "animals",
+  "title": "Chicken clucking 2"
+ },
+ "Book Slam": {
+  "id": 319809,
+  "name": "Book Slam",
+  "cat": "impact",
+  "title": "Book slamming shut 1"
+ },
+ "Church Bell": {
+  "id": 76405,
+  "name": "Old Church Bell",
+  "cat": "notify",
+  "title": "Old Church Bell.wav"
+ },
+ "Balloon Inflate": {
+  "id": 82130,
+  "name": "Balloon Inflate",
+  "cat": "cartoon",
+  "title": "Balloon-Inflate-01.wav"
+ },
+ "Bottle Cap Twist": {
+  "id": 369707,
+  "name": "Bottle Cap Drop",
+  "cat": "pop",
+  "title": "Bottle Cap Drop"
+ },
+ "Harp Pluck": {
+  "id": 490979,
+  "name": "Harp Pluck",
+  "cat": "notify",
+  "title": "harp pluck 3"
+ },
+ "Noise Riser": {
+  "id": 261415,
+  "name": "Noise Riser",
+  "cat": "cinematic",
+  "title": "Percusive Noise Riser.wav"
+ },
+ "Rim Shot Joke": {
+  "id": 82281,
+  "name": "Snare Rimshot",
+  "cat": "comedy",
+  "title": "acoustic snare rimshot.wav"
+ },
+ "Slow Whoosh": {
+  "id": 814916,
+  "name": "Slowed Whoosh",
+  "cat": "whoosh",
+  "title": "Whoosh - Mosquito racket (Slowed down) 1"
+ },
+ "Arrow Flyby": {
+  "id": 789389,
+  "name": "Arrow Flyby",
+  "cat": "whoosh",
+  "title": "Arrow Flyby"
+ },
+ "Potion Fizz": {
+  "id": 540074,
+  "name": "Potion Bubbles",
+  "cat": "magic",
+  "title": "Potion Bubbles"
+ },
+ "Arrow Hit Target": {
+  "id": 321129,
+  "name": "Arrow Hit Target",
+  "cat": "impact",
+  "title": "arrow hitting target.wav"
+ },
+ "Cutlery Clink": {
+  "id": 275585,
+  "name": "Plate with Cutlery",
+  "cat": "ui",
+  "title": "plate with cutlery.wav"
+ },
+ "Sad Trombone Wah": {
+  "id": 835112,
+  "name": "Fail Wah Wah",
+  "cat": "comedy",
+  "title": "Fail Sound (Wa-Wa-Wah, with Staccato)"
+ },
+ "Cricket Chirps": {
+  "id": 400663,
+  "name": "Cricket Chirps",
+  "cat": "animals",
+  "title": "Cricket Chirp"
+ },
+ "Wood Slam": {
+  "id": 379924,
+  "name": "Desk Slam",
+  "cat": "impact",
+  "title": "Slamming on Wooden Desk.mp3"
+ },
+ "Building Blocks": {
+  "id": 203939,
+  "name": "Lego Brick Click",
+  "cat": "cartoon",
+  "title": "Lego Piece Pressed.wav"
+ },
+ "Crowd Stadium": {
+  "id": 274516,
+  "name": "Stadium Crowd",
+  "cat": "ambience",
+  "title": "Stadium Crowd"
+ },
+ "Power Down Sweep": {
+  "id": 169994,
+  "name": "Power Down Sweep",
+  "cat": "cinematic",
+  "title": "Power Down"
+ },
+ "Body Fall": {
+  "id": 417994,
+  "name": "Body Fall",
+  "cat": "impact",
+  "title": "Body fall.wav"
+ },
+ "Punching Impact Heavy": {
+  "id": 490769,
+  "name": "Heavy Punch",
+  "cat": "impact",
+  "title": "Punch 2 - Heavy.ogg"
+ },
+ "Doorbell Classic": {
+  "id": 442280,
+  "name": "Doorbell Classic",
+  "cat": "notify",
+  "title": "DoorBell Shortened"
+ },
+ "Distant Thunder": {
+  "id": 581124,
+  "name": "Distant Thunder",
+  "cat": "cinematic",
+  "title": "Distant Thunder 3"
+ },
+ "Car Pass By": {
+  "id": 171447,
+  "name": "Passing Car",
+  "cat": "whoosh",
+  "title": "Car passing by.wav"
+ },
+ "Cabinet Close": {
+  "id": 433587,
+  "name": "Cabinet Door Close",
+  "cat": "ui",
+  "title": "Cabinet Door Close"
+ },
+ "Book Drop": {
+  "id": 178611,
+  "name": "Books Dropping",
+  "cat": "impact",
+  "title": "Books Dropping"
+ },
+ "Snowball Hit": {
+  "id": 238895,
+  "name": "Snowball Hit",
+  "cat": "impact",
+  "title": "FX_SNOWBALL_HITS_WINDOW_OUTSIDE.wav"
+ },
+ "Fairy Dust": {
+  "id": 148047,
+  "name": "Fairy Flyby",
+  "cat": "magic",
+  "title": "Fairy FlyBy 2.aif"
+ },
+ "Coin Pickup": {
+  "id": 347174,
+  "name": "Coin Pickup",
+  "cat": "game",
+  "title": "Coin Pickup Sound V 0.2"
+ },
+ "Stomp": {
+  "id": 46520,
+  "name": "Foot Stomp",
+  "cat": "impact",
+  "title": "stomp1.WAV"
+ },
+ "Sword Draw": {
+  "id": 423935,
+  "name": "Sword Draw",
+  "cat": "impact",
+  "title": "Draw sword#1.wav"
+ },
+ "Firecracker Pop": {
+  "id": 609588,
+  "name": "Firecracker Explosion",
+  "cat": "impact",
+  "title": "Firecracker Explosion"
+ },
+ "Window Open": {
+  "id": 437636,
+  "name": "Window Open",
+  "cat": "ui",
+  "title": "WINDOW OPENING"
+ },
+ "Heartbeat Slow": {
+  "id": 116642,
+  "name": "Heartbeat",
+  "cat": "cinematic",
+  "title": "HeartBeatNEW.aif"
+ },
+ "Earthquake Rumble": {
+  "id": 222521,
+  "name": "Earthquake Rumble",
+  "cat": "cinematic",
+  "title": "Cracking Earthquake (cracking soil, cracking stone)"
+ },
+ "Window Break": {
+  "id": 448004,
+  "name": "Window Break",
+  "cat": "impact",
+  "title": "break-window.mp3"
+ },
+ "Metal Sheet Bang": {
+  "id": 262516,
+  "name": "Metal Sheet Hit",
+  "cat": "impact",
+  "title": "Metal Sheet Hit"
+ },
+ "Arrow Release": {
+  "id": 384915,
+  "name": "Bow Release",
+  "cat": "whoosh",
+  "title": "Bow Release (Bow and Arrow)"
+ },
+ "Glass Set Down": {
+  "id": 235498,
+  "name": "Glass Jar on Table",
+  "cat": "ui",
+  "title": "glass jar_set on table_2.wav"
+ },
+ "Pinball Flipper": {
+  "id": 441843,
+  "name": "Pinball Hit Ping",
+  "cat": "game",
+  "title": "AH_3 pinball hit ping.wav"
+ },
+ "Metal Whoosh": {
+  "id": 682143,
+  "name": "Metal Swoosh",
+  "cat": "whoosh",
+  "title": "Metal swoosh 1.wav"
+ },
+ "Sparkle Burst": {
+  "id": 715067,
+  "name": "Sparkle Burst",
+  "cat": "magic",
+  "title": "achievement-sparkle"
+ },
+ "Crystal Ring": {
+  "id": 592346,
+  "name": "Crystal Collect",
+  "cat": "magic",
+  "title": "Collect Crystal"
+ },
+ "Piano Sting": {
+  "id": 148772,
+  "name": "Piano String Hit",
+  "cat": "cinematic",
+  "title": "piano_string_hit_short 5"
+ },
+ "Portal Open": {
+  "id": 494484,
+  "name": "Portal Jump",
+  "cat": "magic",
+  "title": "Portal Phase Jump.wav"
+ },
+ "Cowbell Hit": {
+  "id": 75339,
+  "name": "Cowbell Hit",
+  "cat": "notify",
+  "title": "Cowbell2.wav"
+ },
+ "Horse Snort": {
+  "id": 475483,
+  "name": "Horse Snort",
+  "cat": "animals",
+  "title": "Horse(snort)_3.wav"
+ },
+ "Dog Growl": {
+  "id": 625500,
+  "name": "Dog Growl",
+  "cat": "animals",
+  "title": "Animal Dog Growl 01.wav"
+ },
+ "Chips Crunch": {
+  "id": 393816,
+  "name": "Crunching Chips",
+  "cat": "pop",
+  "title": "Crunching Chips.wav"
+ },
+ "Wind Up Release": {
+  "id": 734580,
+  "name": "Mechanical Wind Up",
+  "cat": "cinematic",
+  "title": "Single Medium-Length Wind-up"
+ },
+ "Footsteps on Gravel": {
+  "id": 521588,
+  "name": "Footsteps on Gravel",
+  "cat": "ui",
+  "title": "Hiking Boot Footsteps on Gravel"
+ },
+ "Knuckle Crack": {
+  "id": 323720,
+  "name": "Knuckle Crack",
+  "cat": "pop",
+  "title": "knuckles crack25.wav"
+ },
+ "Swipe Transition": {
+  "id": 398404,
+  "name": "Swipe Scrape",
+  "cat": "whoosh",
+  "title": "Swipe/Scrape"
+ },
+ "Drawer Open": {
+  "id": 426769,
+  "name": "Opening Drawer",
+  "cat": "ui",
+  "title": "Drawer OPEN.wav"
+ },
+ "Axe Chop Wood": {
+  "id": 536528,
+  "name": "Axe Chop",
+  "cat": "impact",
+  "title": "Chop Off Head With Axe.wav"
+ },
+ "Train Interior": {
+  "id": 341208,
+  "name": "Train Interior",
+  "cat": "ambience",
+  "title": "train interior ambience 1a"
+ },
+ "Clock Ticking Tension": {
+  "id": 130388,
+  "name": "Ticking Clock",
+  "cat": "cinematic",
+  "title": "Clock ticking"
+ },
+ "Bottle Break": {
+  "id": 212698,
+  "name": "Glass Bottle Break",
+  "cat": "impact",
+  "title": "Breaking a glass bottle"
+ },
+ "Can Tab Open": {
+  "id": 701082,
+  "name": "Soda Can Tab",
+  "cat": "pop",
+  "title": "Plucking The Tab On A Soda Can"
+ },
+ "Power Up Chime": {
+  "id": 198784,
+  "name": "Power Up Chime",
+  "cat": "game",
+  "title": "Jump sound or Power Up sound"
+ },
+ "Bird Chirp": {
+  "id": 182502,
+  "name": "Birds Chirping",
+  "cat": "animals",
+  "title": "Birds Chirping 02"
+ },
+ "Campfire Night": {
+  "id": 350757,
+  "name": "Campfire",
+  "cat": "ambience",
+  "title": "campfire.wav"
+ },
+ "Boing Spring": {
+  "id": 88451,
+  "name": "Small Boing",
+  "cat": "cartoon",
+  "title": "Boing.wav"
+ },
+ "Marker on Whiteboard": {
+  "id": 335953,
+  "name": "Marker on Whiteboard",
+  "cat": "ui",
+  "title": "marker-whiteboard-short05"
+ },
+ "Crowd Laugh": {
+  "id": 138112,
+  "name": "Small Crowd Laughing",
+  "cat": "comedy",
+  "title": "Small Crowd Laughing"
+ },
+ "Crowd Cheer Yay": {
+  "id": 400590,
+  "name": "Small Crowd Cheering",
+  "cat": "comedy",
+  "title": "Small crowd cheering"
+ },
+ "Gate Slam": {
+  "id": 404069,
+  "name": "Backyard Gate Close",
+  "cat": "impact",
+  "title": "Backyard gate close"
+ },
+ "Water Pour": {
+  "id": 319963,
+  "name": "Pouring Water",
+  "cat": "ui",
+  "title": "pouring water 2015.wav"
+ },
+ "Footsteps on Wood": {
+  "id": 459965,
+  "name": "Running on Wood",
+  "cat": "ui",
+  "title": "Footsteps while running on wood"
+ },
+ "Game Over Sound": {
+  "id": 133283,
+  "name": "Game Over Sound",
+  "cat": "game",
+  "title": "game over"
+ },
+ "Brick Drop": {
+  "id": 325268,
+  "name": "Brick Drop",
+  "cat": "impact",
+  "title": "Brick on soil.wav"
+ },
+ "Birds Morning": {
+  "id": 390563,
+  "name": "Morning Birds",
+  "cat": "ambience",
+  "title": "Morning-Birds.mp3"
+ },
+ "Sword Clash": {
+  "id": 471095,
+  "name": "Sword Clash",
+  "cat": "cinematic",
+  "title": "Sword clash 1.wav"
+ },
+ "Bass Drum Boom": {
+  "id": 339437,
+  "name": "Deep Bass Drum",
+  "cat": "cinematic",
+  "title": "super low bass hit kick drum wAv"
+ },
+ "Metal Slam": {
+  "id": 591380,
+  "name": "Metal Slam",
+  "cat": "impact",
+  "title": "Metal slam"
+ },
+ "Sword Swing": {
+  "id": 522701,
+  "name": "Sword Swing",
+  "cat": "whoosh",
+  "title": "Weapon, Sword, Metal sword, Swing, fast, impact"
+ },
+ "Machine Gun Burst": {
+  "id": 165394,
+  "name": "Machine Gun Burst",
+  "cat": "impact",
+  "title": "Heavy Machine Gun"
+ },
+ "Kick Drum Thump": {
+  "id": 190551,
+  "name": "Hard Kick Drum",
+  "cat": "impact",
+  "title": "Kick_Drum_Hard_#3.wav"
+ },
+ "Tension Drone": {
+  "id": 807221,
+  "name": "Dark Wind Drone",
+  "cat": "cinematic",
+  "title": "Mysterious_Weird_Wind_Drone_Cave_Whistle_Darkness_Ghost_Haunted_Spirit_24bit_48k_2ch_8s"
+ },
+ "Glitch Intro": {
+  "id": 2314,
+  "name": "Glitch Burst",
+  "cat": "cinematic",
+  "title": "glitch096.wav"
+ },
+ "Trailer Whoosh Hit": {
+  "id": 736852,
+  "name": "Whoosh and Hit",
+  "cat": "cinematic",
+  "title": "Transition (hit and whoosh)"
+ },
+ "Tom Hit": {
+  "id": 488461,
+  "name": "Tom Hit",
+  "cat": "impact",
+  "title": "HiTom1Drum.wav"
+ },
+ "Finger Snap": {
+  "id": 496088,
+  "name": "Finger Snap",
+  "cat": "pop",
+  "title": "Finger Snap"
+ },
+ "Rain on Window": {
+  "id": 81819,
+  "name": "Rain on Window",
+  "cat": "ambience",
+  "title": "Silencyo_CC_Rain on Window_Reverberant room_Medium Perspective .aif"
+ },
+ "Gun Cocking": {
+  "id": 545958,
+  "name": "Gun Cocking",
+  "cat": "impact",
+  "title": "Gun Cocking Sound.mp3"
+ },
+ "Snare Hit": {
+  "id": 13750,
+  "name": "Snare Hit",
+  "cat": "impact",
+  "title": "snare 2.aif"
+ },
+ "Light Switch": {
+  "id": 440499,
+  "name": "Light Switch",
+  "cat": "ui",
+  "title": "Light Switch Turn Off Sound"
+ },
+ "Restaurant Chatter": {
+  "id": 414297,
+  "name": "Restaurant Ambience",
+  "cat": "ambience",
+  "title": "Asian Restaurant. wav"
+ },
+ "Wood Crack": {
+  "id": 183450,
+  "name": "Cracking Wood",
+  "cat": "impact",
+  "title": "Wood Crack 5"
+ },
+ "Keys Jingle": {
+  "id": 68139,
+  "name": "Keys Jingle",
+  "cat": "ui",
+  "title": "keys jingle.wav"
+ },
+ "Wind in Trees": {
+  "id": 538197,
+  "name": "Wind in Trees",
+  "cat": "ambience",
+  "title": "Wind in the Trees with Birds.m4a"
+ },
+ "Suspense Pulse": {
+  "id": 196002,
+  "name": "Suspense Strings",
+  "cat": "cinematic",
+  "title": "Suspense_Strings_001.wav"
+ },
+ "Sub Hit": {
+  "id": 346316,
+  "name": "Sub Drop",
+  "cat": "cinematic",
+  "title": "Ramon's Sexy Sub Drop 6000"
+ },
+ "Deep Ambient Rumble": {
+  "id": 258341,
+  "name": "Deep Rumble",
+  "cat": "cinematic",
+  "title": "Rumble · fade in 10s"
+ },
+ "Car Door Close": {
+  "id": 208695,
+  "name": "Car Door Close",
+  "cat": "impact",
+  "title": "car door close.wav"
+ },
+ "Magic Spell": {
+  "id": 659762,
+  "name": "Magic Spell",
+  "cat": "magic",
+  "title": "Magic Spell 05 Remastered.wav"
+ },
+ "Heavy Thud": {
+  "id": 339114,
+  "name": "Cartoon Thud",
+  "cat": "impact",
+  "title": "thud.wav"
+ },
+ "Key Unlock": {
+  "id": 187341,
+  "name": "Unlocking Door with Key",
+  "cat": "game",
+  "title": "Unlocking Door with Key.wav"
+ },
+ "Knock on Wood": {
+  "id": 629987,
+  "name": "Knock on Door",
+  "cat": "impact",
+  "title": "Knocking on Wood Door (1)"
+ },
+ "Punch Impact": {
+  "id": 104183,
+  "name": "Punch Impact",
+  "cat": "impact",
+  "title": "punch.wav"
+ },
+ "Jungle Ambience": {
+  "id": 423711,
+  "name": "Tropical Birds and Insects",
+  "cat": "ambience",
+  "title": "Jungle, Tropical birds and insects"
+ },
+ "Slap": {
+  "id": 444407,
+  "name": "Slap",
+  "cat": "impact",
+  "title": "Slap.wav"
+ },
+ "Shotgun Blast": {
+  "id": 266105,
+  "name": "Shotgun Blast",
+  "cat": "impact",
+  "title": "shotgun.wav"
+ },
+ "Firework Burst": {
+  "id": 117616,
+  "name": "Fireworks Explode",
+  "cat": "impact",
+  "title": "fireworks exploding 1.wav"
+ },
+ "Cinematic Hit": {
+  "id": 560157,
+  "name": "Cinematic Alarm Hit",
+  "cat": "cinematic",
+  "title": "Cinematic Alarm Hit"
+ },
+ "Anvil Hammer": {
+  "id": 386099,
+  "name": "Anvil Hammer",
+  "cat": "impact",
+  "title": "Anvil - Lokomo A 100 kg - Hammer on back 1 time"
+ },
+ "Coin Drop": {
+  "id": 17502,
+  "name": "Coin Drop",
+  "cat": "ui",
+  "title": "Coin dropping.wav"
+ },
+ "Page Turn": {
+  "id": 136778,
+  "name": "Page Turn",
+  "cat": "whoosh",
+  "title": "Page Turn"
+ },
+ "Hit Impact": {
+  "id": 547042,
+  "name": "Sword Impact",
+  "cat": "impact",
+  "title": "Hit Impact Sword 3"
+ },
+ "Chair Squeak": {
+  "id": 232241,
+  "name": "Chair Drag",
+  "cat": "ui",
+  "title": "chair4.wav"
+ },
+ "Rifle Shot": {
+  "id": 404560,
+  "name": "Assault Rifle Shot",
+  "cat": "impact",
+  "title": "AssaultRifle3.wav"
+ },
+ "Door Lock": {
+  "id": 321087,
+  "name": "Locked Door Handle",
+  "cat": "ui",
+  "title": "Door Locked"
+ },
+ "Swoosh Transition": {
+  "id": 585257,
+  "name": "Swoosh Transition",
+  "cat": "whoosh",
+  "title": "swoosh-1.mp3"
+ },
+ "Pistol Shot": {
+  "id": 163456,
+  "name": "Pistol Shot",
+  "cat": "impact",
+  "title": "Pistol Shot"
+ },
+ "Office Ambience": {
+  "id": 108695,
+  "name": "Office Ambience",
+  "cat": "ambience",
+  "title": "Office Ambience.wav"
+ },
+ "Build Up Rise": {
+  "id": 138005,
+  "name": "Build Up",
+  "cat": "cinematic",
+  "title": "Build up Effect 4.wav"
+ },
+ "Running Footsteps": {
+  "id": 316923,
+  "name": "Running Away Footsteps",
+  "cat": "ui",
+  "title": "Footsteps Running Away Fading 1"
+ },
+ "Cup on Saucer": {
+  "id": 568757,
+  "name": "Cup on Saucer",
+  "cat": "ui",
+  "title": "Cup and Saucer"
+ },
+ "Door Open Creak": {
+  "id": 15419,
+  "name": "Door Opening",
+  "cat": "ui",
+  "title": "dorm door opening.wav"
+ },
+ "Hammer Hit": {
+  "id": 416886,
+  "name": "Hammer Hit Foley",
+  "cat": "impact",
+  "title": "Hammer Hitting a Head"
+ },
+ "Glass Break": {
+  "id": 141563,
+  "name": "Glass Break",
+  "cat": "impact",
+  "title": "Glass Break"
+ },
+ "Kick Impact": {
+  "id": 488720,
+  "name": "Fight Kick",
+  "cat": "impact",
+  "title": "Fight - perfect punch/hit/kick/stroke"
+ },
+ "Door Close": {
+  "id": 266682,
+  "name": "Indoor Door Closing",
+  "cat": "ui",
+  "title": "door_close"
+ },
+ "Boom Tail": {
+  "id": 555245,
+  "name": "Bright Boom with Reverb",
+  "cat": "cinematic",
+  "title": "Bright Cinematic Boom (Fast Reverb)"
+ },
+ "Book Page Flip": {
+  "id": 466375,
+  "name": "Book Page Flip",
+  "cat": "ui",
+  "title": "Page flipping.wav"
+ },
+ "Water Splash": {
+  "id": 420223,
+  "name": "Water Splash",
+  "cat": "pop",
+  "title": "37 - 16 Water splash.WAV"
+ },
+ "Metal Clang": {
+  "id": 125404,
+  "name": "Baking Pan Clang",
+  "cat": "impact",
+  "title": "Metallic Clang.aif"
+ },
+ "Airy Whoosh": {
+  "id": 776651,
+  "name": "Airy Whoosh",
+  "cat": "whoosh",
+  "title": "DSGNWhsh_Noisy air whoosh with little reverb and sub note_Anton Bushinskiy_AB FX"
+ },
+ "Crowd Applause": {
+  "id": 277020,
+  "name": "Crowd Applause",
+  "cat": "comedy",
+  "title": "Applause 3.WAV"
+ },
+ "Sword Hit": {
+  "id": 175949,
+  "name": "Sword Hit",
+  "cat": "impact",
+  "title": "My Sword Hit 1.wav.wav"
+ },
+ "Chewing Crunch": {
+  "id": 618528,
+  "name": "Loud Chewing",
+  "cat": "pop",
+  "title": "Loud chewing"
+ },
+ "Gun Reload": {
+  "id": 432141,
+  "name": "Shotgun Reload",
+  "cat": "impact",
+  "title": "Rifle-or-shotgun-reload.wav"
+ },
+ "Whip Whoosh": {
+  "id": 486234,
+  "name": "Whip Zoom Whoosh",
+  "cat": "whoosh",
+  "title": "Whoosh For Whip Zoom"
+ },
+ "Ocean Waves Shore": {
+  "id": 465435,
+  "name": "Ocean at Night",
+  "cat": "ambience",
+  "title": "Ocean beach at night with small waves.wav"
+ },
+ "Dark Ambient Hit": {
+  "id": 201570,
+  "name": "Dark Drum Hit",
+  "cat": "cinematic",
+  "title": "JM_FX_Hit 01a - Dark.wav"
+ },
+ "Bell Ring": {
+  "id": 182879,
+  "name": "Door Bell Ring",
+  "cat": "notify",
+  "title": "Door Bell Rings"
+ },
+ "Gunshot": {
+  "id": 166191,
+  "name": "Layered Gunshot",
+  "cat": "impact",
+  "title": "Gunshot 4.wav"
+ },
+ "Epic Drum Hit": {
+  "id": 328009,
+  "name": "Epic Drum Hit",
+  "cat": "cinematic",
+  "title": "Epic Drum.wav"
+ },
+ "River Stream": {
+  "id": 349388,
+  "name": "River Flow",
+  "cat": "ambience",
+  "title": "River flow in Okutama.MP3"
+ },
+ "_dropped": [
+  "Pipe Organ Chord",
+  "Speedboat Pass",
+  "Genie Appear",
+  "Tuning Fork",
+  "Orchestra Stab Hit",
+  "Arm Swing",
+  "Spell Charge",
+  "Boulder Drop",
+  "Bicycle Pass",
+  "Flag Wave Whoosh",
+  "Suitcase Zip",
+  "Train Pass",
+  "Treasure Reveal",
+  "Cash Register Drawer",
+  "Tennis Ball Hit",
+  "Pigeon Coo",
+  "Watermelon Smash",
+  "Deep Whoosh Pass",
+  "Level Up Shimmer",
+  "Wolf Howl",
+  "Kettle Whistle",
+  "Marble Run",
+  "Helicopter Flyover",
+  "Lion Roar",
+  "Dog Whimper",
+  "Skateboard Roll By",
+  "Monkey Chatter",
+  "Cardboard Box Drop",
+  "Backpack Zip",
+  "Bird Flyby",
+  "Pen Writing",
+  "Gong Hit",
+  "Sweep Transition",
+  "Bass Drop",
+  "Table Hit",
+  "Stinger Hit",
+  "Snare Hit Cinematic",
+  "Long Riser",
+  "Cymbal Crash Hit",
+  "Cannon Shot",
+  "Bowling Strike",
+  "Speed Lines Zip",
+  "Explosion Boom",
+  "Airport Terminal",
+  "Concrete Smash",
+  "Cat Meowing Twice",
+  "Baby Rattle",
+  "Forest Ambience",
+  "Squeak Cartoon",
+  "Chime Bar",
+  "Kitchen Cooking",
+  "Transformation",
+  "Door Slam",
+  "Night Ambience",
+  "Slide Whistle Fall",
+  "Fast Whoosh Pass",
+  "Cricket Chirp Awkward",
+  "Triangle Ring",
+  "Zip Away",
+  "Crowd Gasp"
+ ]
+}

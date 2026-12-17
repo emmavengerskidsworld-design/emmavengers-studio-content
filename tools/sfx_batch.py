@@ -21,7 +21,7 @@ The RULES (a batch must pass all of them; see README "Sound FX weekly batch"):
     at most 1 per Freesound pack per category and 2 per pack overall.
   * QA per sound: silence trimmed, 5 ms fade in, tail fade, max momentary loudness -16 LUFS (ambience -20 LUFS integrated, 6 s), true peak <= -1 dBTP after AAC,
     AAC 96 kbps mono 48 kHz .m4a, duration 0.35-6.5 s, not too quiet, not clipped at the source, not mostly silent, not a near-pure tone.
-Secrets: the Freesound key is read from the app project's local.properties (SFX_APP_REPO) INSIDE this script, sent only as an Authorization header,
+Secrets: the Freesound key is read from the FREESOUND_API_KEY environment variable (or, if unset, the app project's local.properties, SFX_APP_REPO) INSIDE this script, sent only as an Authorization header,
 and is never printed, logged or written anywhere. Previews are the public 128 kbps MP3 previews (no OAuth download), re-encoded to AAC 96 kbps.
 Work files (candidates, raw previews, encoded output) live in SFX_WORK (default /workspace/sfx-work/<batch>) and are not committed.
 """
@@ -54,7 +54,10 @@ STOP = {'cc0','wav','mp3','aif','aiff','flac','ogg','mono','stereo','sound','sou
 
 # ---------------------------------------------------------------- secrets-safe Freesound access
 def _key():
-    k = ''
+    k = os.environ.get('FREESOUND_API_KEY', '').strip()      # preferred: environment secret (never printed)
+    if k:
+        parts = [p for p in re.split(r'[^A-Za-z0-9]+', k) if p]
+        return next((p for p in parts if len(p) == 40), k)
     for l in open(os.path.join(APP, 'local.properties')):
         if l.startswith('freesoundKey'): k = l.split('=', 1)[1].strip()
     parts = [p for p in re.split(r'[^A-Za-z0-9]+', k) if p]
@@ -454,9 +457,9 @@ def cmd_publish(bid):
     print('published %d new sounds | library online %d | catalog version %d | audio bytes %d | ledger: %d Freesound IDs, %d uploaders' % (added, len(cat['sounds']), version, tot, len(led['freesound_ids']), len(led['uploaders'])))
 
 # ---------------------------------------------------------------- reel
-def cmd_reel(bid, outdir='/workspace/studio-shots/sfx-batch3', n=25, seg=3.6, gap=0.5):
+def cmd_reel(bid, outdir=None, n=25, seg=3.6, gap=0.5):
     """~60-90 s preview of 25 highlights, in order, no speech. Highlights = REEL list in the batch spec (names), else round-robin over categories."""
-    B = load_batch(bid); d = work(bid); qa = json.load(open(os.path.join(d, 'qa.json'))); os.makedirs(outdir, exist_ok=True)
+    B = load_batch(bid); d = work(bid); qa = json.load(open(os.path.join(d, 'qa.json'))); outdir = outdir or '/workspace/studio-shots/sfx-batch%d' % int(bid); os.makedirs(outdir, exist_ok=True)
     byname = {v['name']: (k, v) for k, v in qa.items()}
     chosen = [byname[x] for x in getattr(B, 'REEL', []) if x in byname][:n]
     if len(chosen) < n:
@@ -472,8 +475,8 @@ def cmd_reel(bid, outdir='/workspace/studio-shots/sfx-batch3', n=25, seg=3.6, ga
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', '%.2f' % dur, '-i', f, '-af', 'afade=t=out:st=%.2f:d=0.2,apad=pad_dur=%.2f' % (max(0, dur - .2), gap), '-ar', '44100', '-ac', '1', p], check=True)
         parts.append(p); lst.append('%2d. [%5.1fs] %s  (%s)' % (j + 1, t, v['name'], v['cat'])); t += dur + gap
     lf = os.path.join(tmp, 'list.txt'); open(lf, 'w').write(''.join("file '%s'\n" % p for p in parts))
-    mp3 = os.path.join(outdir, 'sfx_batch3_reel.mp3'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lf, '-c:a', 'libmp3lame', '-b:a', '160k', mp3], check=True)
-    open(os.path.join(outdir, 'sfx_batch3_reel_order.txt'), 'w').write('Sound FX batch 3 reel - %d highlights, %.0f s, in this order (time = start)\n' % (len(chosen), t) + '\n'.join(lst) + '\n')
+    mp3 = os.path.join(outdir, 'sfx_batch%s_reel.mp3' % bid); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lf, '-c:a', 'libmp3lame', '-b:a', '160k', mp3], check=True)
+    open(os.path.join(outdir, 'sfx_batch%s_reel_order.txt' % bid), 'w').write('Sound FX batch %d reel - %d highlights, %.0f s, in this order (time = start)\n' % (int(bid), len(chosen), t) + '\n'.join(lst) + '\n')
     print('reel', mp3, '%.0f s' % t, len(chosen), 'sounds')
 
 def cmd_status():
